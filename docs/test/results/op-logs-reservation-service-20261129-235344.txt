@@ -1,0 +1,73 @@
+﻿reservation-service-1  | 2026-11-29T16:51:57.335958213Z 
+reservation-service-1  | 2026-11-29T16:51:57.336008313Z   .   ____          _            __ _ _
+reservation-service-1  | 2026-11-29T16:51:57.336013613Z  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+reservation-service-1  | 2026-11-29T16:51:57.336015913Z ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+reservation-service-1  | 2026-11-29T16:51:57.336017813Z  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+reservation-service-1  | 2026-11-29T16:51:57.336019913Z   '  |____| .__|_| |_|_| |_\__, | / / / /
+reservation-service-1  | 2026-11-29T16:51:57.336022713Z  =========|_|==============|___/=/_/_/_/
+reservation-service-1  | 2026-11-29T16:51:57.336024813Z 
+reservation-service-1  | 2026-11-29T16:51:57.339173213Z  :: Spring Boot ::                (v4.1.1)
+reservation-service-1  | 2026-11-29T16:51:57.339205613Z 
+reservation-service-1  | 2026-11-29T16:51:57.705160310Z 2026-11-29T16:51:57.689Z  INFO 1 --- [RESERVATION-SERVICE] [           main] v.e.r.ReservationServiceApplication      : Starting ReservationServiceApplication v0.0.1-SNAPSHOT using Java 17.0.21.1 with PID 1 (/app/app.jar started by ? in /app)
+reservation-service-1  | 2026-11-29T16:51:57.727259010Z 2026-11-29T16:51:57.725Z  INFO 1 --- [RESERVATION-SERVICE] [           main] v.e.r.ReservationServiceApplication      : No active profile set, falling back to 1 default profile: "default"
+reservation-service-1  | 2026-11-29T16:52:01.109006277Z 2026-11-29T16:52:01.108Z  INFO 1 --- [RESERVATION-SERVICE] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+reservation-service-1  | 2026-11-29T16:52:01.460000721Z 2026-11-29T16:52:01.459Z  INFO 1 --- [RESERVATION-SERVICE] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 328 ms. Found 1 JPA repository interface.
+reservation-service-1  | 2026-11-29T16:52:02.507057551Z 2026-11-29T16:52:02.504Z  INFO 1 --- [RESERVATION-SERVICE] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=dd04d104-14bf-3f32-9bfe-69113fa9905a
+reservation-service-1  | 2026-11-29T16:52:03.710458200Z 2026-11-29T16:52:03.709Z  INFO 1 --- [RESERVATION-SERVICE] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8081 (http)
+reservation-service-1  | 2026-11-29T16:52:03.750606505Z 2026-11-29T16:52:03.746Z  INFO 1 --- [RESERVATION-SERVICE] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+reservation-service-1  | 2026-11-29T16:52:03.750674405Z 2026-11-29T16:52:03.747Z  INFO 1 --- [RESERVATION-SERVICE] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+reservation-service-1  | 2026-11-29T16:52:03.854230618Z 2026-11-29T16:52:03.853Z  INFO 1 --- [RESERVATION-SERVICE] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 5942 ms
+reservation-service-1  | 2026-11-29T16:52:04.995549560Z 2026-11-29T16:52:04.994Z  INFO 1 --- [RESERVATION-SERVICE] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+reservation-service-1  | 2026-11-29T16:52:05.190943384Z 2026-11-29T16:52:05.190Z  INFO 1 --- [RESERVATION-SERVICE] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+reservation-service-1  | 2026-11-29T16:52:06.407448735Z 2026-11-29T16:52:06.406Z  INFO 1 --- [RESERVATION-SERVICE] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+reservation-service-1  | 2026-11-29T16:52:06.549251753Z 2026-11-29T16:52:06.548Z  INFO 1 --- [RESERVATION-SERVICE] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+reservation-service-1  | 2026-11-29T16:52:07.034286799Z 2026-11-29T16:52:07.033Z  INFO 1 --- [RESERVATION-SERVICE] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@4c8afba
+reservation-service-1  | 2026-11-29T16:52:07.039706999Z 2026-11-29T16:52:07.039Z  INFO 1 --- [RESERVATION-SERVICE] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+reservation-service-1  | 2026-11-29T16:52:07.254819604Z 2026-11-29T16:52:07.253Z  INFO 1 --- [RESERVATION-SERVICE] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+reservation-service-1  | 2026-11-29T16:52:07.254844404Z 	Database JDBC URL [jdbc:postgresql://reservation-db:5432/reservation_db]
+reservation-service-1  | 2026-11-29T16:52:07.254848004Z 	Database driver: PostgreSQL JDBC Driver
+reservation-service-1  | 2026-11-29T16:52:07.254854504Z 	Database dialect: PostgreSQLDialect
+reservation-service-1  | 2026-11-29T16:52:07.254856904Z 	Database version: 17.11
+reservation-service-1  | 2026-11-29T16:52:07.254915504Z 	Default catalog/schema: reservation_db/public
+reservation-service-1  | 2026-11-29T16:52:07.254924404Z 	Autocommit mode: undefined/unknown
+reservation-service-1  | 2026-11-29T16:52:07.254927004Z 	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+reservation-service-1  | 2026-11-29T16:52:07.254930004Z 	JDBC fetch size: none
+reservation-service-1  | 2026-11-29T16:52:07.254932304Z 	Pool: DataSourceConnectionProvider
+reservation-service-1  | 2026-11-29T16:52:07.254934504Z 	Minimum pool size: undefined/unknown
+reservation-service-1  | 2026-11-29T16:52:07.254936804Z 	Maximum pool size: undefined/unknown
+reservation-service-1  | 2026-11-29T16:52:09.591274153Z 2026-11-29T16:52:09.590Z  INFO 1 --- [RESERVATION-SERVICE] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+reservation-service-1  | 2026-11-29T16:52:09.752745457Z 2026-11-29T16:52:09.752Z  INFO 1 --- [RESERVATION-SERVICE] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+reservation-service-1  | 2026-11-29T16:52:10.420971171Z 2026-11-29T16:52:10.420Z  INFO 1 --- [RESERVATION-SERVICE] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+reservation-service-1  | 2026-11-29T16:52:12.420213514Z 2026-11-29T16:52:12.419Z  INFO 1 --- [RESERVATION-SERVICE] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name noLocalUsers
+reservation-service-1  | 2026-11-29T16:52:13.452487036Z 2026-11-29T16:52:13.451Z  INFO 1 --- [RESERVATION-SERVICE] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+reservation-service-1  | 2026-11-29T16:52:14.419244556Z 2026-11-29T16:52:14.418Z  INFO 1 --- [RESERVATION-SERVICE] [           main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestClient.
+reservation-service-1  | 2026-11-29T16:52:14.511831458Z 2026-11-29T16:52:14.511Z  WARN 1 --- [RESERVATION-SERVICE] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+reservation-service-1  | 2026-11-29T16:52:14.629454961Z 2026-11-29T16:52:14.628Z  INFO 1 --- [RESERVATION-SERVICE] [           main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+reservation-service-1  | 2026-11-29T16:52:14.674764062Z 2026-11-29T16:52:14.674Z  INFO 1 --- [RESERVATION-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+reservation-service-1  | 2026-11-29T16:52:14.681752162Z 2026-11-29T16:52:14.681Z  INFO 1 --- [RESERVATION-SERVICE] [           main] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+reservation-service-1  | 2026-11-29T16:52:14.709445263Z 2026-11-29T16:52:14.708Z  INFO 1 --- [RESERVATION-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+reservation-service-1  | 2026-11-29T16:52:14.709565463Z 2026-11-29T16:52:14.709Z  INFO 1 --- [RESERVATION-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+reservation-service-1  | 2026-11-29T16:52:14.709981963Z 2026-11-29T16:52:14.709Z  INFO 1 --- [RESERVATION-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+reservation-service-1  | 2026-11-29T16:52:14.710206463Z 2026-11-29T16:52:14.709Z  INFO 1 --- [RESERVATION-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : Application is null : false
+reservation-service-1  | 2026-11-29T16:52:14.710573863Z 2026-11-29T16:52:14.710Z  INFO 1 --- [RESERVATION-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+reservation-service-1  | 2026-11-29T16:52:14.710854663Z 2026-11-29T16:52:14.710Z  INFO 1 --- [RESERVATION-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
+reservation-service-1  | 2026-11-29T16:52:14.711460163Z 2026-11-29T16:52:14.710Z  INFO 1 --- [RESERVATION-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+reservation-service-1  | 2026-11-29T16:52:15.478294852Z 2026-11-29T16:52:15.477Z  INFO 1 --- [RESERVATION-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : The response status is 200
+reservation-service-1  | 2026-11-29T16:52:15.485097750Z 2026-11-29T16:52:15.483Z  INFO 1 --- [RESERVATION-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 30
+reservation-service-1  | 2026-11-29T16:52:15.490493049Z 2026-11-29T16:52:15.488Z  INFO 1 --- [RESERVATION-SERVICE] [           main] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
+reservation-service-1  | 2026-11-29T16:52:15.501984047Z 2026-11-29T16:52:15.499Z  INFO 1 --- [RESERVATION-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1795971135496 with initial instances count: 6
+reservation-service-1  | 2026-11-29T16:52:15.513003845Z 2026-11-29T16:52:15.512Z  INFO 1 --- [RESERVATION-SERVICE] [           main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application RESERVATION-SERVICE with eureka with status UP
+reservation-service-1  | 2026-11-29T16:52:15.513619445Z 2026-11-29T16:52:15.513Z  INFO 1 --- [RESERVATION-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1795971135513, current=UP, previous=STARTING]
+reservation-service-1  | 2026-11-29T16:52:15.517527744Z 2026-11-29T16:52:15.516Z  INFO 1 --- [RESERVATION-SERVICE] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_RESERVATION-SERVICE/RESERVATION-SERVICE:reservation-1: registering service...
+reservation-service-1  | 2026-11-29T16:52:15.582538931Z 2026-11-29T16:52:15.580Z  INFO 1 --- [RESERVATION-SERVICE] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8081 (http) with context path '/'
+reservation-service-1  | 2026-11-29T16:52:15.586746730Z 2026-11-29T16:52:15.586Z  INFO 1 --- [RESERVATION-SERVICE] [           main] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 8081
+reservation-service-1  | 2026-11-29T16:52:15.621747523Z 2026-11-29T16:52:15.621Z  INFO 1 --- [RESERVATION-SERVICE] [           main] v.e.r.ReservationServiceApplication      : Started ReservationServiceApplication in 19.372 seconds (process running for 21.099)
+reservation-service-1  | 2026-11-29T16:52:15.635369420Z 2026-11-29T16:52:15.634Z  INFO 1 --- [RESERVATION-SERVICE] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_RESERVATION-SERVICE/RESERVATION-SERVICE:reservation-1 - registration status: 204
+reservation-service-1  | 2026-11-29T16:52:15.699743507Z 2026-11-29T16:52:15.699Z  INFO 1 --- [RESERVATION-SERVICE] [           main] o.s.a.r.c.CachingConnectionFactory       : Attempting to connect to: [rabbitmq:5672]
+reservation-service-1  | 2026-11-29T16:52:15.872540572Z 2026-11-29T16:52:15.872Z  INFO 1 --- [RESERVATION-SERVICE] [           main] o.s.a.r.c.CachingConnectionFactory       : Created new connection: rabbitConnectionFactory#23674e3d:0/SimpleConnection@37edefb2 [delegate=amqp://soa@172.20.0.3:5672/, localPort=55970]
+reservation-service-1  | 2026-11-29T16:52:15.969093652Z 2026-11-29T16:52:15.968Z  INFO 1 --- [RESERVATION-SERVICE] [           main] v.e.r.messaging.RabbitMqTopologyConfig   : RabbitMQ topology declared: exchange=reservation.events, queue=reservation.audit.queue, routingKey=reservation.confirmed
+reservation-service-1  | 2026-11-29T16:52:15.971573352Z 2026-11-29T16:52:15.970Z  WARN 1 --- [RESERVATION-SERVICE] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+reservation-service-1  | 2026-11-29T16:52:15.971985652Z 2026-11-29T16:52:15.971Z  WARN 1 --- [RESERVATION-SERVICE] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+reservation-service-1  | 2026-11-29T16:52:20.081200120Z 2026-11-29T16:52:20.080Z  INFO 1 --- [RESERVATION-SERVICE] [nio-8081-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+reservation-service-1  | 2026-11-29T16:52:20.081593820Z 2026-11-29T16:52:20.081Z  INFO 1 --- [RESERVATION-SERVICE] [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+reservation-service-1  | 2026-11-29T16:52:20.085536719Z 2026-11-29T16:52:20.084Z  INFO 1 --- [RESERVATION-SERVICE] [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 3 ms

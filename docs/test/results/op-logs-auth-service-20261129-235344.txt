@@ -1,0 +1,92 @@
+﻿auth-service-1  | 2026-11-29T15:00:49.979862631Z 
+auth-service-1  | 2026-11-29T15:00:49.980137631Z   .   ____          _            __ _ _
+auth-service-1  | 2026-11-29T15:00:49.980151331Z  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+auth-service-1  | 2026-11-29T15:00:49.980154131Z ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+auth-service-1  | 2026-11-29T15:00:49.980156531Z  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+auth-service-1  | 2026-11-29T15:00:49.980158831Z   '  |____| .__|_| |_|_| |_\__, | / / / /
+auth-service-1  | 2026-11-29T15:00:49.980161131Z  =========|_|==============|___/=/_/_/_/
+auth-service-1  | 2026-11-29T15:00:49.980163431Z 
+auth-service-1  | 2026-11-29T15:00:49.987623031Z  :: Spring Boot ::                (v4.1.1)
+auth-service-1  | 2026-11-29T15:00:49.987665131Z 
+auth-service-1  | 2026-11-29T15:00:51.216883230Z 2026-11-29T15:00:51.146Z  INFO 1 --- [AUTH-SERVICE] [           main] v.e.authservice.AuthServiceApplication   : Starting AuthServiceApplication v0.0.1-SNAPSHOT using Java 17.0.21.1 with PID 1 (/app/app.jar started by ? in /app)
+auth-service-1  | 2026-11-29T15:00:51.232524130Z 2026-11-29T15:00:51.231Z  INFO 1 --- [AUTH-SERVICE] [           main] v.e.authservice.AuthServiceApplication   : No active profile set, falling back to 1 default profile: "default"
+auth-service-1  | 2026-11-29T15:01:02.724611825Z 2026-11-29T15:01:02.722Z  INFO 1 --- [AUTH-SERVICE] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+auth-service-1  | 2026-11-29T15:01:03.640573878Z 2026-11-29T15:01:03.639Z  INFO 1 --- [AUTH-SERVICE] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 862 ms. Found 1 JPA repository interface.
+auth-service-1  | 2026-11-29T15:01:06.623641424Z 2026-11-29T15:01:06.606Z  INFO 1 --- [AUTH-SERVICE] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=38ba6f9a-e478-3231-b9b9-45809d1aba4e
+auth-service-1  | 2026-11-29T15:01:10.373474402Z 2026-11-29T15:01:10.372Z  INFO 1 --- [AUTH-SERVICE] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8083 (http)
+auth-service-1  | 2026-11-29T15:01:10.497229976Z 2026-11-29T15:01:10.496Z  INFO 1 --- [AUTH-SERVICE] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+auth-service-1  | 2026-11-29T15:01:10.501648575Z 2026-11-29T15:01:10.499Z  INFO 1 --- [AUTH-SERVICE] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+auth-service-1  | 2026-11-29T15:01:10.742325125Z 2026-11-29T15:01:10.741Z  INFO 1 --- [AUTH-SERVICE] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 18856 ms
+auth-service-1  | 2026-11-29T15:01:13.688558512Z 2026-11-29T15:01:13.687Z  INFO 1 --- [AUTH-SERVICE] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+auth-service-1  | 2026-11-29T15:01:14.281462288Z 2026-11-29T15:01:14.280Z  INFO 1 --- [AUTH-SERVICE] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+auth-service-1  | 2026-11-29T15:01:18.222120594Z 2026-11-29T15:01:18.221Z  INFO 1 --- [AUTH-SERVICE] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+auth-service-1  | 2026-11-29T15:01:18.565150094Z 2026-11-29T15:01:18.564Z  INFO 1 --- [AUTH-SERVICE] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+auth-service-1  | 2026-11-29T15:01:20.557919893Z 2026-11-29T15:01:20.557Z  INFO 1 --- [AUTH-SERVICE] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@2a4bd699
+auth-service-1  | 2026-11-29T15:01:20.569278693Z 2026-11-29T15:01:20.567Z  INFO 1 --- [AUTH-SERVICE] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+auth-service-1  | 2026-11-29T15:01:20.934394993Z 2026-11-29T15:01:20.933Z  INFO 1 --- [AUTH-SERVICE] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+auth-service-1  | 2026-11-29T15:01:20.934426293Z 	Database JDBC URL [jdbc:postgresql://auth-db:5432/auth_db]
+auth-service-1  | 2026-11-29T15:01:20.934430593Z 	Database driver: PostgreSQL JDBC Driver
+auth-service-1  | 2026-11-29T15:01:20.934433593Z 	Database dialect: PostgreSQLDialect
+auth-service-1  | 2026-11-29T15:01:20.934436093Z 	Database version: 17.11
+auth-service-1  | 2026-11-29T15:01:20.934439693Z 	Default catalog/schema: auth_db/public
+auth-service-1  | 2026-11-29T15:01:20.934442093Z 	Autocommit mode: undefined/unknown
+auth-service-1  | 2026-11-29T15:01:20.934462993Z 	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+auth-service-1  | 2026-11-29T15:01:20.934466293Z 	JDBC fetch size: none
+auth-service-1  | 2026-11-29T15:01:20.934468793Z 	Pool: DataSourceConnectionProvider
+auth-service-1  | 2026-11-29T15:01:20.934471493Z 	Minimum pool size: undefined/unknown
+auth-service-1  | 2026-11-29T15:01:20.934474093Z 	Maximum pool size: undefined/unknown
+auth-service-1  | 2026-11-29T15:01:27.110937681Z 2026-11-29T15:01:27.110Z  INFO 1 --- [AUTH-SERVICE] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+auth-service-1  | 2026-11-29T15:01:27.414767880Z 2026-11-29T15:01:27.413Z  INFO 1 --- [AUTH-SERVICE] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+auth-service-1  | 2026-11-29T15:01:27.899622578Z 2026-11-29T15:01:27.898Z  INFO 1 --- [AUTH-SERVICE] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+auth-service-1  | 2026-11-29T15:01:29.773613072Z 2026-11-29T15:01:29.772Z  INFO 1 --- [AUTH-SERVICE] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name authServiceUserDetailsService
+auth-service-1  | 2026-11-29T15:01:33.029755152Z 2026-11-29T15:01:33.018Z  INFO 1 --- [AUTH-SERVICE] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+auth-service-1  | 2026-11-29T15:01:35.184826729Z 2026-11-29T15:01:35.184Z  INFO 1 --- [AUTH-SERVICE] [           main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestClient.
+auth-service-1  | 2026-11-29T15:01:35.732955523Z 2026-11-29T15:01:35.731Z  WARN 1 --- [AUTH-SERVICE] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+auth-service-1  | 2026-11-29T15:01:36.192609218Z 2026-11-29T15:01:36.191Z  INFO 1 --- [AUTH-SERVICE] [           main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+auth-service-1  | 2026-11-29T15:01:36.311231317Z 2026-11-29T15:01:36.310Z  INFO 1 --- [AUTH-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+auth-service-1  | 2026-11-29T15:01:36.334736517Z 2026-11-29T15:01:36.331Z  INFO 1 --- [AUTH-SERVICE] [           main] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+auth-service-1  | 2026-11-29T15:01:36.378587016Z 2026-11-29T15:01:36.377Z  INFO 1 --- [AUTH-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+auth-service-1  | 2026-11-29T15:01:36.383264016Z 2026-11-29T15:01:36.382Z  INFO 1 --- [AUTH-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+auth-service-1  | 2026-11-29T15:01:36.383682116Z 2026-11-29T15:01:36.383Z  INFO 1 --- [AUTH-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+auth-service-1  | 2026-11-29T15:01:36.385141816Z 2026-11-29T15:01:36.383Z  INFO 1 --- [AUTH-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : Application is null : false
+auth-service-1  | 2026-11-29T15:01:36.386423316Z 2026-11-29T15:01:36.385Z  INFO 1 --- [AUTH-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+auth-service-1  | 2026-11-29T15:01:36.392346516Z 2026-11-29T15:01:36.387Z  INFO 1 --- [AUTH-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
+auth-service-1  | 2026-11-29T15:01:36.393271416Z 2026-11-29T15:01:36.390Z  INFO 1 --- [AUTH-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+auth-service-1  | 2026-11-29T15:01:40.683519620Z 2026-11-29T15:01:40.680Z  INFO 1 --- [AUTH-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : The response status is 200
+auth-service-1  | 2026-11-29T15:01:40.704161507Z 2026-11-29T15:01:40.699Z  INFO 1 --- [AUTH-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 30
+auth-service-1  | 2026-11-29T15:01:40.722985995Z 2026-11-29T15:01:40.720Z  INFO 1 --- [AUTH-SERVICE] [           main] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
+auth-service-1  | 2026-11-29T15:01:40.729207791Z 2026-11-29T15:01:40.728Z  INFO 1 --- [AUTH-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1795964500725 with initial instances count: 1
+auth-service-1  | 2026-11-29T15:01:40.746435680Z 2026-11-29T15:01:40.745Z  INFO 1 --- [AUTH-SERVICE] [           main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application AUTH-SERVICE with eureka with status UP
+auth-service-1  | 2026-11-29T15:01:40.754957575Z 2026-11-29T15:01:40.754Z  INFO 1 --- [AUTH-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1795964500754, current=UP, previous=STARTING]
+auth-service-1  | 2026-11-29T15:01:40.759548772Z 2026-11-29T15:01:40.758Z  INFO 1 --- [AUTH-SERVICE] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_AUTH-SERVICE/AUTH-SERVICE:auth-1: registering service...
+auth-service-1  | 2026-11-29T15:01:40.955071449Z 2026-11-29T15:01:40.954Z  INFO 1 --- [AUTH-SERVICE] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8083 (http) with context path '/'
+auth-service-1  | 2026-11-29T15:01:40.991695226Z 2026-11-29T15:01:40.982Z  INFO 1 --- [AUTH-SERVICE] [           main] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 8083
+auth-service-1  | 2026-11-29T15:01:41.067311578Z 2026-11-29T15:01:41.062Z  INFO 1 --- [AUTH-SERVICE] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_AUTH-SERVICE/AUTH-SERVICE:auth-1 - registration status: 204
+auth-service-1  | 2026-11-29T15:01:41.192873799Z 2026-11-29T15:01:41.182Z  INFO 1 --- [AUTH-SERVICE] [           main] v.e.authservice.AuthServiceApplication   : Started AuthServiceApplication in 54.678 seconds (process running for 57.026)
+auth-service-1  | 2026-11-29T15:01:43.216958323Z 2026-11-29T15:01:43.216Z  WARN 1 --- [AUTH-SERVICE] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+auth-service-1  | 2026-11-29T15:01:43.217270123Z 2026-11-29T15:01:43.216Z  WARN 1 --- [AUTH-SERVICE] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+auth-service-1  | 2026-11-29T15:01:43.599052682Z 2026-11-29T15:01:43.595Z  INFO 1 --- [AUTH-SERVICE] [nio-8083-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+auth-service-1  | 2026-11-29T15:01:43.599077882Z 2026-11-29T15:01:43.595Z  INFO 1 --- [AUTH-SERVICE] [nio-8083-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+auth-service-1  | 2026-11-29T15:01:43.601376781Z 2026-11-29T15:01:43.600Z  INFO 1 --- [AUTH-SERVICE] [nio-8083-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 4 ms
+auth-service-1  | 2026-11-29T15:06:36.564027443Z 2026-11-29T15:06:36.563Z  INFO 1 --- [AUTH-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+auth-service-1  | 2026-11-29T15:11:36.564773056Z 2026-11-29T15:11:36.564Z  INFO 1 --- [AUTH-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+auth-service-1  | 2026-11-29T15:16:36.565440396Z 2026-11-29T15:16:36.564Z  INFO 1 --- [AUTH-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+auth-service-1  | 2026-11-29T15:21:36.566060451Z 2026-11-29T15:21:36.565Z  INFO 1 --- [AUTH-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+auth-service-1  | 2026-11-29T15:26:36.566811820Z 2026-11-29T15:26:36.566Z  INFO 1 --- [AUTH-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+auth-service-1  | 2026-11-29T15:31:36.567572353Z 2026-11-29T15:31:36.567Z  INFO 1 --- [AUTH-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+auth-service-1  | 2026-11-29T15:36:36.568289189Z 2026-11-29T15:36:36.567Z  INFO 1 --- [AUTH-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+auth-service-1  | 2026-11-29T15:41:36.569665454Z 2026-11-29T15:41:36.568Z  INFO 1 --- [AUTH-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+auth-service-1  | 2026-11-29T15:46:36.576108078Z 2026-11-29T15:46:36.571Z  INFO 1 --- [AUTH-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+auth-service-1  | 2026-11-29T15:51:36.577212167Z 2026-11-29T15:51:36.576Z  INFO 1 --- [AUTH-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+auth-service-1  | 2026-11-29T15:56:36.577965316Z 2026-11-29T15:56:36.577Z  INFO 1 --- [AUTH-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+auth-service-1  | 2026-11-29T16:01:36.578758623Z 2026-11-29T16:01:36.578Z  INFO 1 --- [AUTH-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+auth-service-1  | 2026-11-29T16:06:36.579555262Z 2026-11-29T16:06:36.579Z  INFO 1 --- [AUTH-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+auth-service-1  | 2026-11-29T16:11:36.580270685Z 2026-11-29T16:11:36.579Z  INFO 1 --- [AUTH-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+auth-service-1  | 2026-11-29T16:16:36.581442190Z 2026-11-29T16:16:36.580Z  INFO 1 --- [AUTH-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+auth-service-1  | 2026-11-29T16:21:36.582375216Z 2026-11-29T16:21:36.581Z  INFO 1 --- [AUTH-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+auth-service-1  | 2026-11-29T16:26:36.583332500Z 2026-11-29T16:26:36.582Z  INFO 1 --- [AUTH-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+auth-service-1  | 2026-11-29T16:31:36.584317542Z 2026-11-29T16:31:36.583Z  INFO 1 --- [AUTH-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+auth-service-1  | 2026-11-29T16:36:36.585131821Z 2026-11-29T16:36:36.584Z  INFO 1 --- [AUTH-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+auth-service-1  | 2026-11-29T16:41:36.586027368Z 2026-11-29T16:41:36.585Z  INFO 1 --- [AUTH-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+auth-service-1  | 2026-11-29T16:46:36.586625554Z 2026-11-29T16:46:36.586Z  INFO 1 --- [AUTH-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+auth-service-1  | 2026-11-29T16:51:36.587695325Z 2026-11-29T16:51:36.586Z  INFO 1 --- [AUTH-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration

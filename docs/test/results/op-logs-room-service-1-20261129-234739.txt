@@ -1,0 +1,97 @@
+﻿room-service-1-1  | 2026-11-29T15:00:53.758629990Z 
+room-service-1-1  | 2026-11-29T15:00:53.758745990Z   .   ____          _            __ _ _
+room-service-1-1  | 2026-11-29T15:00:53.758754090Z  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+room-service-1-1  | 2026-11-29T15:00:53.758757290Z ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+room-service-1-1  | 2026-11-29T15:00:53.758759690Z  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+room-service-1-1  | 2026-11-29T15:00:53.758761790Z   '  |____| .__|_| |_|_| |_\__, | / / / /
+room-service-1-1  | 2026-11-29T15:00:53.758763990Z  =========|_|==============|___/=/_/_/_/
+room-service-1-1  | 2026-11-29T15:00:53.758766190Z 
+room-service-1-1  | 2026-11-29T15:00:53.761414090Z  :: Spring Boot ::                (v4.1.1)
+room-service-1-1  | 2026-11-29T15:00:53.761480690Z 
+room-service-1-1  | 2026-11-29T15:00:54.284873281Z 2026-11-29T15:00:54.252Z  INFO 1 --- [ROOM-SERVICE] [           main] v.e.roomservice.RoomServiceApplication   : Starting RoomServiceApplication v0.0.1-SNAPSHOT using Java 17.0.21.1 with PID 1 (/app/app.jar started by ? in /app)
+room-service-1-1  | 2026-11-29T15:00:54.297226181Z 2026-11-29T15:00:54.296Z  INFO 1 --- [ROOM-SERVICE] [           main] v.e.roomservice.RoomServiceApplication   : No active profile set, falling back to 1 default profile: "default"
+room-service-1-1  | 2026-11-29T15:01:05.652915374Z 2026-11-29T15:01:05.652Z  INFO 1 --- [ROOM-SERVICE] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+room-service-1-1  | 2026-11-29T15:01:06.398583636Z 2026-11-29T15:01:06.397Z  INFO 1 --- [ROOM-SERVICE] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 651 ms. Found 1 JPA repository interface.
+room-service-1-1  | 2026-11-29T15:01:09.976396985Z 2026-11-29T15:01:09.975Z  INFO 1 --- [ROOM-SERVICE] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=7f1727b2-a22f-3825-acad-ad0200aafd44
+room-service-1-1  | 2026-11-29T15:01:14.115720823Z 2026-11-29T15:01:14.115Z  INFO 1 --- [ROOM-SERVICE] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+room-service-1-1  | 2026-11-29T15:01:14.230205199Z 2026-11-29T15:01:14.229Z  INFO 1 --- [ROOM-SERVICE] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+room-service-1-1  | 2026-11-29T15:01:14.235789198Z 2026-11-29T15:01:14.235Z  INFO 1 --- [ROOM-SERVICE] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+room-service-1-1  | 2026-11-29T15:01:14.505207542Z 2026-11-29T15:01:14.504Z  INFO 1 --- [ROOM-SERVICE] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 19723 ms
+room-service-1-1  | 2026-11-29T15:01:18.692205194Z 2026-11-29T15:01:18.691Z  INFO 1 --- [ROOM-SERVICE] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+room-service-1-1  | 2026-11-29T15:01:19.486595694Z 2026-11-29T15:01:19.485Z  INFO 1 --- [ROOM-SERVICE] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+room-service-1-1  | 2026-11-29T15:01:23.049690092Z 2026-11-29T15:01:23.048Z  INFO 1 --- [ROOM-SERVICE] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+room-service-1-1  | 2026-11-29T15:01:23.313043392Z 2026-11-29T15:01:23.312Z  INFO 1 --- [ROOM-SERVICE] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+room-service-1-1  | 2026-11-29T15:01:24.232424290Z 2026-11-29T15:01:24.231Z  INFO 1 --- [ROOM-SERVICE] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@20a116a0
+room-service-1-1  | 2026-11-29T15:01:24.266536390Z 2026-11-29T15:01:24.265Z  INFO 1 --- [ROOM-SERVICE] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+room-service-1-1  | 2026-11-29T15:01:24.972118688Z 2026-11-29T15:01:24.971Z  INFO 1 --- [ROOM-SERVICE] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+room-service-1-1  | 2026-11-29T15:01:24.972279888Z 	Database JDBC URL [jdbc:postgresql://room-db:5432/room_db]
+room-service-1-1  | 2026-11-29T15:01:24.972294888Z 	Database driver: PostgreSQL JDBC Driver
+room-service-1-1  | 2026-11-29T15:01:24.972298188Z 	Database dialect: PostgreSQLDialect
+room-service-1-1  | 2026-11-29T15:01:24.972300288Z 	Database version: 17.11
+room-service-1-1  | 2026-11-29T15:01:24.972303588Z 	Default catalog/schema: room_db/public
+room-service-1-1  | 2026-11-29T15:01:24.972305988Z 	Autocommit mode: undefined/unknown
+room-service-1-1  | 2026-11-29T15:01:24.972328688Z 	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+room-service-1-1  | 2026-11-29T15:01:24.972331988Z 	JDBC fetch size: none
+room-service-1-1  | 2026-11-29T15:01:24.972388088Z 	Pool: DataSourceConnectionProvider
+room-service-1-1  | 2026-11-29T15:01:24.972394088Z 	Minimum pool size: undefined/unknown
+room-service-1-1  | 2026-11-29T15:01:24.972396988Z 	Maximum pool size: undefined/unknown
+room-service-1-1  | 2026-11-29T15:01:29.256916974Z 2026-11-29T15:01:29.256Z  INFO 1 --- [ROOM-SERVICE] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+room-service-1-1  | 2026-11-29T15:01:29.611859573Z 2026-11-29T15:01:29.611Z  INFO 1 --- [ROOM-SERVICE] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+room-service-1-1  | 2026-11-29T15:01:29.977271971Z 2026-11-29T15:01:29.975Z  INFO 1 --- [ROOM-SERVICE] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+room-service-1-1  | 2026-11-29T15:01:32.993393352Z 2026-11-29T15:01:32.992Z  WARN 1 --- [ROOM-SERVICE] [           main] .s.a.UserDetailsServiceAutoConfiguration : 
+room-service-1-1  | 2026-11-29T15:01:32.993426352Z 
+room-service-1-1  | 2026-11-29T15:01:32.993431952Z Using generated security password: 6438feab-c17e-484c-9883-5b2d088d66e7
+room-service-1-1  | 2026-11-29T15:01:32.993436552Z 
+room-service-1-1  | 2026-11-29T15:01:32.993440052Z This generated password is for development use only. Your security configuration must be updated before running your application in production.
+room-service-1-1  | 2026-11-29T15:01:32.993444952Z 
+room-service-1-1  | 2026-11-29T15:01:33.039017652Z 2026-11-29T15:01:33.037Z  INFO 1 --- [ROOM-SERVICE] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+room-service-1-1  | 2026-11-29T15:01:37.183916908Z 2026-11-29T15:01:37.182Z  INFO 1 --- [ROOM-SERVICE] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+room-service-1-1  | 2026-11-29T15:01:41.482745016Z 2026-11-29T15:01:41.477Z  INFO 1 --- [ROOM-SERVICE] [           main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestClient.
+room-service-1-1  | 2026-11-29T15:01:41.659754305Z 2026-11-29T15:01:41.658Z  WARN 1 --- [ROOM-SERVICE] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+room-service-1-1  | 2026-11-29T15:01:41.864396075Z 2026-11-29T15:01:41.863Z  INFO 1 --- [ROOM-SERVICE] [           main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+room-service-1-1  | 2026-11-29T15:01:41.931401133Z 2026-11-29T15:01:41.930Z  INFO 1 --- [ROOM-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+room-service-1-1  | 2026-11-29T15:01:41.939834928Z 2026-11-29T15:01:41.939Z  INFO 1 --- [ROOM-SERVICE] [           main] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+room-service-1-1  | 2026-11-29T15:01:41.958014716Z 2026-11-29T15:01:41.957Z  INFO 1 --- [ROOM-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+room-service-1-1  | 2026-11-29T15:01:41.958080516Z 2026-11-29T15:01:41.957Z  INFO 1 --- [ROOM-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+room-service-1-1  | 2026-11-29T15:01:41.958328416Z 2026-11-29T15:01:41.957Z  INFO 1 --- [ROOM-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+room-service-1-1  | 2026-11-29T15:01:41.959075216Z 2026-11-29T15:01:41.958Z  INFO 1 --- [ROOM-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : Application is null : false
+room-service-1-1  | 2026-11-29T15:01:41.959462816Z 2026-11-29T15:01:41.958Z  INFO 1 --- [ROOM-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+room-service-1-1  | 2026-11-29T15:01:41.959800815Z 2026-11-29T15:01:41.959Z  INFO 1 --- [ROOM-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
+room-service-1-1  | 2026-11-29T15:01:41.960022115Z 2026-11-29T15:01:41.959Z  INFO 1 --- [ROOM-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+room-service-1-1  | 2026-11-29T15:01:43.625787165Z 2026-11-29T15:01:43.625Z  INFO 1 --- [ROOM-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : The response status is 200
+room-service-1-1  | 2026-11-29T15:01:43.634975259Z 2026-11-29T15:01:43.631Z  INFO 1 --- [ROOM-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 30
+room-service-1-1  | 2026-11-29T15:01:43.640971956Z 2026-11-29T15:01:43.639Z  INFO 1 --- [ROOM-SERVICE] [           main] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
+room-service-1-1  | 2026-11-29T15:01:43.649947250Z 2026-11-29T15:01:43.649Z  INFO 1 --- [ROOM-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1795964503647 with initial instances count: 1
+room-service-1-1  | 2026-11-29T15:01:43.671046237Z 2026-11-29T15:01:43.668Z  INFO 1 --- [ROOM-SERVICE] [           main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application ROOM-SERVICE with eureka with status UP
+room-service-1-1  | 2026-11-29T15:01:43.675472934Z 2026-11-29T15:01:43.670Z  INFO 1 --- [ROOM-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1795964503670, current=UP, previous=STARTING]
+room-service-1-1  | 2026-11-29T15:01:43.687122327Z 2026-11-29T15:01:43.680Z  INFO 1 --- [ROOM-SERVICE] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_ROOM-SERVICE/ROOM-SERVICE:room-1: registering service...
+room-service-1-1  | 2026-11-29T15:01:43.800070655Z 2026-11-29T15:01:43.798Z  INFO 1 --- [ROOM-SERVICE] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+room-service-1-1  | 2026-11-29T15:01:43.802529354Z 2026-11-29T15:01:43.801Z  INFO 1 --- [ROOM-SERVICE] [           main] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 8080
+room-service-1-1  | 2026-11-29T15:01:43.845381427Z 2026-11-29T15:01:43.844Z  INFO 1 --- [ROOM-SERVICE] [           main] v.e.roomservice.RoomServiceApplication   : Started RoomServiceApplication in 53.175 seconds (process running for 58.402)
+room-service-1-1  | 2026-11-29T15:01:43.963350352Z 2026-11-29T15:01:43.962Z  INFO 1 --- [ROOM-SERVICE] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_ROOM-SERVICE/ROOM-SERVICE:room-1 - registration status: 204
+room-service-1-1  | 2026-11-29T15:01:44.715152179Z 2026-11-29T15:01:44.711Z  INFO 1 --- [ROOM-SERVICE] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+room-service-1-1  | 2026-11-29T15:01:44.715740878Z 2026-11-29T15:01:44.715Z  INFO 1 --- [ROOM-SERVICE] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+room-service-1-1  | 2026-11-29T15:01:44.726529171Z 2026-11-29T15:01:44.723Z  INFO 1 --- [ROOM-SERVICE] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 8 ms
+room-service-1-1  | 2026-11-29T15:01:45.653820426Z 2026-11-29T15:01:45.653Z  WARN 1 --- [ROOM-SERVICE] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+room-service-1-1  | 2026-11-29T15:01:45.654162526Z 2026-11-29T15:01:45.653Z  WARN 1 --- [ROOM-SERVICE] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+room-service-1-1  | 2026-11-29T15:06:41.962929987Z 2026-11-29T15:06:41.962Z  INFO 1 --- [ROOM-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+room-service-1-1  | 2026-11-29T15:11:41.963577373Z 2026-11-29T15:11:41.963Z  INFO 1 --- [ROOM-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+room-service-1-1  | 2026-11-29T15:16:41.964219173Z 2026-11-29T15:16:41.963Z  INFO 1 --- [ROOM-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+room-service-1-1  | 2026-11-29T15:21:41.966002080Z 2026-11-29T15:21:41.964Z  INFO 1 --- [ROOM-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+room-service-1-1  | 2026-11-29T15:26:41.966751412Z 2026-11-29T15:26:41.966Z  INFO 1 --- [ROOM-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+room-service-1-1  | 2026-11-29T15:31:41.967581720Z 2026-11-29T15:31:41.967Z  INFO 1 --- [ROOM-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+room-service-1-1  | 2026-11-29T15:36:41.968568559Z 2026-11-29T15:36:41.968Z  INFO 1 --- [ROOM-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+room-service-1-1  | 2026-11-29T15:41:41.969710654Z 2026-11-29T15:41:41.968Z  INFO 1 --- [ROOM-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+room-service-1-1  | 2026-11-29T15:46:41.970729419Z 2026-11-29T15:46:41.970Z  INFO 1 --- [ROOM-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+room-service-1-1  | 2026-11-29T15:51:41.971925337Z 2026-11-29T15:51:41.971Z  INFO 1 --- [ROOM-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+room-service-1-1  | 2026-11-29T15:56:41.973104070Z 2026-11-29T15:56:41.972Z  INFO 1 --- [ROOM-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+room-service-1-1  | 2026-11-29T16:01:41.974335551Z 2026-11-29T16:01:41.973Z  INFO 1 --- [ROOM-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+room-service-1-1  | 2026-11-29T16:06:41.975181287Z 2026-11-29T16:06:41.974Z  INFO 1 --- [ROOM-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+room-service-1-1  | 2026-11-29T16:11:41.976121859Z 2026-11-29T16:11:41.975Z  INFO 1 --- [ROOM-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+room-service-1-1  | 2026-11-29T16:16:41.977208213Z 2026-11-29T16:16:41.976Z  INFO 1 --- [ROOM-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+room-service-1-1  | 2026-11-29T16:21:41.978281177Z 2026-11-29T16:21:41.977Z  INFO 1 --- [ROOM-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+room-service-1-1  | 2026-11-29T16:26:41.979341378Z 2026-11-29T16:26:41.978Z  INFO 1 --- [ROOM-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+room-service-1-1  | 2026-11-29T16:31:41.980651148Z 2026-11-29T16:31:41.979Z  INFO 1 --- [ROOM-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+room-service-1-1  | 2026-11-29T16:36:41.981514366Z 2026-11-29T16:36:41.980Z  INFO 1 --- [ROOM-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+room-service-1-1  | 2026-11-29T16:41:41.982180942Z 2026-11-29T16:41:41.981Z  INFO 1 --- [ROOM-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+room-service-1-1  | 2026-11-29T16:46:41.982847353Z 2026-11-29T16:46:41.982Z  INFO 1 --- [ROOM-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration

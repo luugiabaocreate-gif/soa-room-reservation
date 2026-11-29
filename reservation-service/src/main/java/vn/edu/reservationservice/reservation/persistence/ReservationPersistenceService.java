@@ -14,11 +14,14 @@ import vn.edu.reservationservice.reservation.RoomScheduleConflictException;
 public class ReservationPersistenceService {
 
     private final ReservationRepository reservationRepository;
+    private final RoomScheduleLock roomScheduleLock;
 
     public ReservationPersistenceService(
-            ReservationRepository reservationRepository
+            ReservationRepository reservationRepository,
+            RoomScheduleLock roomScheduleLock
     ) {
         this.reservationRepository = reservationRepository;
+        this.roomScheduleLock = roomScheduleLock;
     }
 
     /**
@@ -30,6 +33,10 @@ public class ReservationPersistenceService {
             ReservationRequest request,
             RoomResponse room
     ) {
+        // Concurrent requests for the same room queue here, so the overlap
+        // check below always sees reservations committed by the other request.
+        roomScheduleLock.lockRoom(request.roomId());
+
         boolean hasConflict = reservationRepository.existsOverlappingReservation(
                 request.roomId(),
                 ReservationStatus.CONFIRMED,

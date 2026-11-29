@@ -27,6 +27,17 @@ public interface ReservationRepository extends JpaRepository<ReservationEntity, 
     );
 
     /**
+     * Transaction-scoped PostgreSQL advisory lock keyed by roomId. Calling the
+     * function in FROM guarantees it is executed and returns exactly one row,
+     * so the void result is mapped to a plain 1. See RoomScheduleLock.
+     */
+    @Query(
+            value = "select 1 from pg_advisory_xact_lock(:roomId)",
+            nativeQuery = true
+    )
+    Integer acquireRoomScheduleLock(@Param("roomId") Long roomId);
+
+    /**
      * Returns only external Room ids with an overlap. This lets the public
      * availability API avoid exposing another requester's reservation details.
      */

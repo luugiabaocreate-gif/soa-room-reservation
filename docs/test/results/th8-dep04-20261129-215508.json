@@ -1,0 +1,293 @@
+﻿{
+    "room2Rejoined":  true,
+    "transitionErrors":  0,
+    "consecutiveRoom1Successes":  10,
+    "steps":  [
+                  "docker compose stop room-service-2 -\u003e exit 0",
+                  "docker compose start room-service-2 -\u003e exit 0"
+              ],
+    "probes":  [
+                   {
+                       "at":  "2026-11-29T21:55:36.8146937+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:55:41.3558544+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:55:42.8889326+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:55:47.4471979+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:55:48.9676275+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:55:53.5013992+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:55:55.0710700+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:55:59.5964978+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:56:01.1307348+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:56:05.6549251+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:56:35.5101449+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:56:37.5395040+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:56:39.5623613+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:56:41.5877105+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:56:43.6185996+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:56:45.6490805+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:56:47.6811536+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:56:49.7019292+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:56:51.7261744+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:56:53.7515915+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:56:55.7799581+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:56:57.8096518+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:56:59.8318098+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:57:01.8605533+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:57:03.8907539+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:57:05.9174112+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:57:07.9471227+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:57:09.9737426+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:57:12.0117427+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:57:14.0486598+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:57:16.0856447+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:57:18.1220139+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:57:20.1487440+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:57:22.1855805+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:57:24.2682833+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:57:26.3060068+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:57:28.3608946+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:57:30.4023799+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:57:32.4294949+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:57:34.4754236+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:57:36.5006360+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:57:38.5229905+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:57:40.5411887+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:57:42.5739001+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:57:44.6031060+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:57:46.6228265+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-1",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-1\",\"port\":\"8080\",\"status\":\"UP\"}"
+                   },
+                   {
+                       "at":  "2026-11-29T21:57:48.7718811+07:00",
+                       "status":  200,
+                       "instanceId":  "ROOM-SERVICE:room-2",
+                       "body":  "{\"service\":\"Room Service\",\"serviceId\":\"ROOM-SERVICE\",\"instanceId\":\"ROOM-SERVICE:room-2\",\"port\":\"8084\",\"status\":\"UP\"}"
+                   }
+               ]
+}

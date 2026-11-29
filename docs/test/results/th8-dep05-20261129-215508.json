@@ -1,0 +1,29 @@
+﻿{
+    "probe":  {
+                  "at":  "2026-11-29T21:58:04.0448044+07:00",
+                  "status":  503,
+                  "instanceId":  "",
+                  "body":  "{\"status\":503,\"code\":\"ROOM_SERVICE_UNAVAILABLE\",\"message\":\"Không thể khám phá một Room Service instance vì Room Service đang tạm thời không phản hồi. Vui lòng thử lại sau.\",\"timestamp\":\"2026-11-29T14:58:04.040984617Z\",\"path\":\"/api/v1/discovery/room-provider\"}"
+              },
+    "reservationsAfter":  3,
+    "reservationsBefore":  3,
+    "createReservation":  {
+                              "at":  "2026-11-29T21:58:16.6403406+07:00",
+                              "method":  "POST",
+                              "path":  "/api/v1/reservations",
+                              "status":  503,
+                              "body":  "{\"status\":503,\"code\":\"ROOM_SERVICE_UNAVAILABLE\",\"message\":\"Không thể xác minh phòng có id 1 vì Room Service đang tạm thời không phản hồi. Vui lòng thử lại sau.\",\"timestamp\":\"2026-11-29T14:58:16.637412435Z\",\"path\":\"/api/v1/reservations\"}",
+                              "json":  {
+                                           "status":  503,
+                                           "code":  "ROOM_SERVICE_UNAVAILABLE",
+                                           "message":  "Không thể xác minh phòng có id 1 vì Room Service đang tạm thời không phản hồi. Vui lòng thử lại sau.",
+                                           "timestamp":  "2026-11-29T14:58:16.637412435Z",
+                                           "path":  "/api/v1/reservations"
+                                       }
+                          },
+    "businessRecoverySeconds":  35,
+    "steps":  [
+                  "docker compose stop room-service-1 room-service-2 -\u003e exit 0",
+                  "docker compose start room-service-1 room-service-2 -\u003e exit 0"
+              ]
+}

@@ -1,0 +1,41 @@
+﻿{
+    "afterRestart":  {
+                         "status":  200,
+                         "found":  true,
+                         "record":  {
+                                        "id":  5,
+                                        "roomId":  1,
+                                        "roomCode":  "A101",
+                                        "requesterId":  "STUDENT-001",
+                                        "requesterName":  "Student One",
+                                        "purpose":  "TH8 DEP06 persistence check",
+                                        "startTime":  "2035-01-21T11:00:00",
+                                        "endTime":  "2035-01-21T12:00:00",
+                                        "attendeeCount":  10,
+                                        "status":  "CONFIRMED"
+                                    }
+                     },
+    "created":  {
+                    "at":  "2026-11-29T21:59:35.1158829+07:00",
+                    "method":  "POST",
+                    "path":  "/api/v1/reservations",
+                    "status":  201,
+                    "body":  "{\"id\":5,\"roomId\":1,\"roomCode\":\"A101\",\"requesterId\":\"STUDENT-001\",\"requesterName\":\"Student One\",\"purpose\":\"TH8 DEP06 persistence check\",\"startTime\":\"2035-01-21T11:00:00\",\"endTime\":\"2035-01-21T12:00:00\",\"attendeeCount\":10,\"status\":\"CONFIRMED\"}",
+                    "json":  {
+                                 "id":  5,
+                                 "roomId":  1,
+                                 "roomCode":  "A101",
+                                 "requesterId":  "STUDENT-001",
+                                 "requesterName":  "Student One",
+                                 "purpose":  "TH8 DEP06 persistence check",
+                                 "startTime":  "2035-01-21T11:00:00",
+                                 "endTime":  "2035-01-21T12:00:00",
+                                 "attendeeCount":  10,
+                                 "status":  "CONFIRMED"
+                             }
+                },
+    "steps":  [
+                  "docker compose restart reservation-db -\u003e exit 0",
+                  "docker compose restart reservation-service -\u003e exit 0"
+              ]
+}

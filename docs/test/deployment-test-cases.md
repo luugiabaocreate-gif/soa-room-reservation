@@ -2,16 +2,16 @@
 
 > **Nguyên tắc evidence:** Không đánh dấu PASS trước khi chạy trên Docker Desktop của nhóm. Mỗi case lưu timestamp, command, screenshot/response/log thật vào `docs/test/results/`. Không lưu `.env`, full JWT hoặc password.
 
-| Mã | Mục tiêu | Thao tác | Kết quả đạt | Evidence cần lưu |
-|---|---|---|---|---|
-| DEP01 | Khởi động repeatable | `.\Start-Project.cmd` | `PROJECT READY`; `docker compose ps` thấy toàn stack running/healthy | ảnh terminal + `ps` + Eureka dashboard |
-| DEP02 | Application health | Gọi 7 endpoint `/actuator/health` | Mỗi endpoint trả `{"status":"UP"}` | JSON/terminal output |
-| DEP03 | Registry/discovery | Mở Eureka; chạy TH7 20-request probe | Có 5 Service ID và 2 `ROOM-SERVICE`; probe quan sát cả room-1/room-2 | Dashboard + TH7 CSV/JSON |
-| DEP04 | Một Room instance failure/recovery | `stop room-service-2`; chờ registry; gọi probe/Reservation; `start room-service-2` | room-1 tiếp tục xử lý; room-2 đăng ký lại sau start | command, response, Eureka trước/sau, log liên quan |
-| DEP05 | All Room provider failure controlled | Stop cả 2 Room; gọi discovery probe hoặc Reservation flow; start lại một Room | 503 `ROOM_SERVICE_UNAVAILABLE`, không treo/không ghi Reservation sai; provider quay lại sau start | response/error body + Reservation/Room logs |
-| DEP06 | Persistence | Ghi lại Room/Reservation hợp lệ; restart DB/service hoặc `down` rồi `up` **không `-v`** | Record còn sau recovery | trước/sau screenshot/API response + `docker compose ps` |
-| DEP07 | Whole stack recovery | `docker compose down`; sau đó `.\Start-Project.cmd -SkipBuild` | Health/Eureka/UI phục hồi; data case DEP06 vẫn tồn tại | terminal + health + Eureka + business check |
-| CONC01 | Không đặt trùng khi request đồng thời | Gửi song song N `POST /api/v1/reservations` cùng phòng, cùng khung giờ | Đúng **1** × `201`, còn lại `409 ROOM_SCHEDULE_CONFLICT` | JSON toàn bộ response |
+| Mã     | Mục tiêu                              | Thao tác                                                                                | Kết quả đạt                                                                                       | Evidence cần lưu                                        |
+| ------ | ------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| DEP01  | Khởi động repeatable                  | `.\Start-Project.cmd`                                                                   | `PROJECT READY`; `docker compose ps` thấy toàn stack running/healthy                              | ảnh terminal + `ps` + Eureka dashboard                  |
+| DEP02  | Application health                    | Gọi 7 endpoint `/actuator/health`                                                       | Mỗi endpoint trả `{"status":"UP"}`                                                                | JSON/terminal output                                    |
+| DEP03  | Registry/discovery                    | Mở Eureka; chạy TH7 20-request probe                                                    | Có 5 Service ID và 2 `ROOM-SERVICE`; probe quan sát cả room-1/room-2                              | Dashboard + TH7 CSV/JSON                                |
+| DEP04  | Một Room instance failure/recovery    | `stop room-service-2`; chờ registry; gọi probe/Reservation; `start room-service-2`      | room-1 tiếp tục xử lý; room-2 đăng ký lại sau start                                               | command, response, Eureka trước/sau, log liên quan      |
+| DEP05  | All Room provider failure controlled  | Stop cả 2 Room; gọi discovery probe hoặc Reservation flow; start lại một Room           | 503 `ROOM_SERVICE_UNAVAILABLE`, không treo/không ghi Reservation sai; provider quay lại sau start | response/error body + Reservation/Room logs             |
+| DEP06  | Persistence                           | Ghi lại Room/Reservation hợp lệ; restart DB/service hoặc `down` rồi `up` **không `-v`** | Record còn sau recovery                                                                           | trước/sau screenshot/API response + `docker compose ps` |
+| DEP07  | Whole stack recovery                  | `docker compose down`; sau đó `.\Start-Project.cmd -SkipBuild`                          | Health/Eureka/UI phục hồi; data case DEP06 vẫn tồn tại                                            | terminal + health + Eureka + business check             |
+| CONC01 | Không đặt trùng khi request đồng thời | Gửi song song N `POST /api/v1/reservations` cùng phòng, cùng khung giờ                  | Đúng **1** × `201`, còn lại `409 ROOM_SCHEDULE_CONFLICT`                                          | JSON toàn bộ response                                   |
 
 ---
 
@@ -87,13 +87,13 @@ Script ghi mỗi case thành `docs/test/results/th8-<case>-<timestamp>.json` (t�
 
 ## Mẫu ghi kết quả
 
-| Mã | Thời gian | Kết quả thực tế | PASS/FAIL | Link evidence | Ghi chú nguyên nhân nếu FAIL |
-|---|---|---|---|---|---|
-| DEP01 |  |  |  |  |  |
-| DEP02 |  |  |  |  |  |
-| DEP03 |  |  |  |  |  |
-| DEP04 |  |  |  |  |  |
-| DEP05 |  |  |  |  |  |
-| DEP06 |  |  |  |  |  |
-| DEP07 |  |  |  |  |  |
-| CONC01 |  |  |  |  |  |
+| Mã     | Thời gian        | Kết quả thực tế                                                                                  | PASS/FAIL | Link evidence                                                                                                     | Ghi chú nguyên nhân nếu FAIL                                             |
+| ------ | ---------------- | ------------------------------------------------------------------------------------------------ | --------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| DEP01  | 2026-11-29 21:40 | 12/12 container running + healthy                                                                | PASS      | [readiness](results/th8-readiness-20261129-214058.json), [compose ps](results/th8-compose-ps-20261129-214058.txt) |                                                                          |
+| DEP02  | 2026-11-29 21:40 | 7/7 `/actuator/health` trả `UP`                                                                  | PASS      | [readiness](results/th8-readiness-20261129-214058.json)                                                           |                                                                          |
+| DEP03  | 2026-11-29 21:40 | Eureka có 5 Service ID, 2 instance `ROOM-SERVICE`                                                | PASS      | [readiness](results/th8-readiness-20261129-214058.json)                                                           |                                                                          |
+| DEP04  | 2026-11-29 21:57 | room-1 phục vụ 10 probe liên tiếp khi room-2 dừng; room-2 đăng ký lại                            | PASS      | [dep04](results/th8-dep04-20261129-215508.json)                                                                   |                                                                          |
+| DEP05  | 2026-11-29 21:59 | Probe và POST đều `503 ROOM_SERVICE_UNAVAILABLE`; Reservation 3 → 3; phục hồi nghiệp vụ sau 35 s | PASS      | [dep05](results/th8-dep05-20261129-215508.json)                                                                   | Lần chạy 21:40 probe trả 504 → đã sửa (FA13)                             |
+| DEP06  | 2026-11-29 22:00 | Reservation id=5 còn sau restart `reservation-db` + `reservation-service`                        | PASS      | [dep06](results/th8-dep06-20261129-215508.json)                                                                   | Lần chạy 21:40 dừng do Gateway chưa định tuyến được Room → đã sửa (FA14) |
+| DEP07  | 2026-11-29 22:02 | 12/12 healthy sau `down`/`up` (không `-v`); id=5 vẫn còn                                         | PASS      | [dep07](results/th8-dep07-20261129-215508.json)                                                                   |                                                                          |
+| CONC01 | 2026-11-29 22:03 | 10 POST song song cùng phòng/khung giờ → 1 × 201, 9 × 409                                        | PASS      | [conc01](results/th8-conc01-20261129-215508.json)                                                                 |                                                                          |

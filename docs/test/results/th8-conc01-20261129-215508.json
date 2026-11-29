@@ -1,0 +1,153 @@
+﻿{
+    "created":  1,
+    "responses":  [
+                      {
+                          "at":  "2026-11-29T22:03:02.8506093+07:00",
+                          "method":  "POST",
+                          "path":  "/api/v1/reservations",
+                          "status":  409,
+                          "body":  "{\"code\":\"ROOM_SCHEDULE_CONFLICT\",\"status\":409,\"path\":\"/api/v1/reservations\",\"timestamp\":\"2026-11-29T15:03:02.627468875Z\",\"message\":\"Phòng có id=1 đã có đăng ký trùng khung giờ\"}",
+                          "json":  {
+                                       "code":  "ROOM_SCHEDULE_CONFLICT",
+                                       "status":  409,
+                                       "path":  "/api/v1/reservations",
+                                       "timestamp":  "2026-11-29T15:03:02.627468875Z",
+                                       "message":  "Phòng có id=1 đã có đăng ký trùng khung giờ"
+                                   }
+                      },
+                      {
+                          "at":  "2026-11-29T22:03:02.8526127+07:00",
+                          "method":  "POST",
+                          "path":  "/api/v1/reservations",
+                          "status":  409,
+                          "body":  "{\"code\":\"ROOM_SCHEDULE_CONFLICT\",\"status\":409,\"path\":\"/api/v1/reservations\",\"timestamp\":\"2026-11-29T15:03:02.778014176Z\",\"message\":\"Phòng có id=1 đã có đăng ký trùng khung giờ\"}",
+                          "json":  {
+                                       "code":  "ROOM_SCHEDULE_CONFLICT",
+                                       "status":  409,
+                                       "path":  "/api/v1/reservations",
+                                       "timestamp":  "2026-11-29T15:03:02.778014176Z",
+                                       "message":  "Phòng có id=1 đã có đăng ký trùng khung giờ"
+                                   }
+                      },
+                      {
+                          "at":  "2026-11-29T22:03:02.8536105+07:00",
+                          "method":  "POST",
+                          "path":  "/api/v1/reservations",
+                          "status":  201,
+                          "body":  "{\"id\":6,\"roomId\":1,\"roomCode\":\"A101\",\"requesterId\":\"STUDENT-001\",\"requesterName\":\"Student One\",\"purpose\":\"TH8 CONC01 parallel request 3\",\"startTime\":\"2034-01-15T12:00:00\",\"endTime\":\"2034-01-15T13:00:00\",\"attendeeCount\":10,\"status\":\"CONFIRMED\"}",
+                          "json":  {
+                                       "id":  6,
+                                       "roomId":  1,
+                                       "roomCode":  "A101",
+                                       "requesterId":  "STUDENT-001",
+                                       "requesterName":  "Student One",
+                                       "purpose":  "TH8 CONC01 parallel request 3",
+                                       "startTime":  "2034-01-15T12:00:00",
+                                       "endTime":  "2034-01-15T13:00:00",
+                                       "attendeeCount":  10,
+                                       "status":  "CONFIRMED"
+                                   }
+                      },
+                      {
+                          "at":  "2026-11-29T22:03:02.8546129+07:00",
+                          "method":  "POST",
+                          "path":  "/api/v1/reservations",
+                          "status":  409,
+                          "body":  "{\"code\":\"ROOM_SCHEDULE_CONFLICT\",\"status\":409,\"path\":\"/api/v1/reservations\",\"timestamp\":\"2026-11-29T15:03:02.593871275Z\",\"message\":\"Phòng có id=1 đã có đăng ký trùng khung giờ\"}",
+                          "json":  {
+                                       "code":  "ROOM_SCHEDULE_CONFLICT",
+                                       "status":  409,
+                                       "path":  "/api/v1/reservations",
+                                       "timestamp":  "2026-11-29T15:03:02.593871275Z",
+                                       "message":  "Phòng có id=1 đã có đăng ký trùng khung giờ"
+                                   }
+                      },
+                      {
+                          "at":  "2026-11-29T22:03:02.8556107+07:00",
+                          "method":  "POST",
+                          "path":  "/api/v1/reservations",
+                          "status":  409,
+                          "body":  "{\"code\":\"ROOM_SCHEDULE_CONFLICT\",\"status\":409,\"path\":\"/api/v1/reservations\",\"timestamp\":\"2026-11-29T15:03:02.736603976Z\",\"message\":\"Phòng có id=1 đã có đăng ký trùng khung giờ\"}",
+                          "json":  {
+                                       "code":  "ROOM_SCHEDULE_CONFLICT",
+                                       "status":  409,
+                                       "path":  "/api/v1/reservations",
+                                       "timestamp":  "2026-11-29T15:03:02.736603976Z",
+                                       "message":  "Phòng có id=1 đã có đăng ký trùng khung giờ"
+                                   }
+                      },
+                      {
+                          "at":  "2026-11-29T22:03:02.8577064+07:00",
+                          "method":  "POST",
+                          "path":  "/api/v1/reservations",
+                          "status":  409,
+                          "body":  "{\"code\":\"ROOM_SCHEDULE_CONFLICT\",\"status\":409,\"path\":\"/api/v1/reservations\",\"timestamp\":\"2026-11-29T15:03:02.704420076Z\",\"message\":\"Phòng có id=1 đã có đăng ký trùng khung giờ\"}",
+                          "json":  {
+                                       "code":  "ROOM_SCHEDULE_CONFLICT",
+                                       "status":  409,
+                                       "path":  "/api/v1/reservations",
+                                       "timestamp":  "2026-11-29T15:03:02.704420076Z",
+                                       "message":  "Phòng có id=1 đã có đăng ký trùng khung giờ"
+                                   }
+                      },
+                      {
+                          "at":  "2026-11-29T22:03:02.8587076+07:00",
+                          "method":  "POST",
+                          "path":  "/api/v1/reservations",
+                          "status":  409,
+                          "body":  "{\"code\":\"ROOM_SCHEDULE_CONFLICT\",\"status\":409,\"path\":\"/api/v1/reservations\",\"timestamp\":\"2026-11-29T15:03:02.753367576Z\",\"message\":\"Phòng có id=1 đã có đăng ký trùng khung giờ\"}",
+                          "json":  {
+                                       "code":  "ROOM_SCHEDULE_CONFLICT",
+                                       "status":  409,
+                                       "path":  "/api/v1/reservations",
+                                       "timestamp":  "2026-11-29T15:03:02.753367576Z",
+                                       "message":  "Phòng có id=1 đã có đăng ký trùng khung giờ"
+                                   }
+                      },
+                      {
+                          "at":  "2026-11-29T22:03:02.8654051+07:00",
+                          "method":  "POST",
+                          "path":  "/api/v1/reservations",
+                          "status":  409,
+                          "body":  "{\"code\":\"ROOM_SCHEDULE_CONFLICT\",\"status\":409,\"path\":\"/api/v1/reservations\",\"timestamp\":\"2026-11-29T15:03:02.677221376Z\",\"message\":\"Phòng có id=1 đã có đăng ký trùng khung giờ\"}",
+                          "json":  {
+                                       "code":  "ROOM_SCHEDULE_CONFLICT",
+                                       "status":  409,
+                                       "path":  "/api/v1/reservations",
+                                       "timestamp":  "2026-11-29T15:03:02.677221376Z",
+                                       "message":  "Phòng có id=1 đã có đăng ký trùng khung giờ"
+                                   }
+                      },
+                      {
+                          "at":  "2026-11-29T22:03:02.8674070+07:00",
+                          "method":  "POST",
+                          "path":  "/api/v1/reservations",
+                          "status":  409,
+                          "body":  "{\"code\":\"ROOM_SCHEDULE_CONFLICT\",\"status\":409,\"path\":\"/api/v1/reservations\",\"timestamp\":\"2026-11-29T15:03:02.579338075Z\",\"message\":\"Phòng có id=1 đã có đăng ký trùng khung giờ\"}",
+                          "json":  {
+                                       "code":  "ROOM_SCHEDULE_CONFLICT",
+                                       "status":  409,
+                                       "path":  "/api/v1/reservations",
+                                       "timestamp":  "2026-11-29T15:03:02.579338075Z",
+                                       "message":  "Phòng có id=1 đã có đăng ký trùng khung giờ"
+                                   }
+                      },
+                      {
+                          "at":  "2026-11-29T22:03:02.8694113+07:00",
+                          "method":  "POST",
+                          "path":  "/api/v1/reservations",
+                          "status":  409,
+                          "body":  "{\"code\":\"ROOM_SCHEDULE_CONFLICT\",\"status\":409,\"path\":\"/api/v1/reservations\",\"timestamp\":\"2026-11-29T15:03:02.648962475Z\",\"message\":\"Phòng có id=1 đã có đăng ký trùng khung giờ\"}",
+                          "json":  {
+                                       "code":  "ROOM_SCHEDULE_CONFLICT",
+                                       "status":  409,
+                                       "path":  "/api/v1/reservations",
+                                       "timestamp":  "2026-11-29T15:03:02.648962475Z",
+                                       "message":  "Phòng có id=1 đã có đăng ký trùng khung giờ"
+                                   }
+                      }
+                  ],
+    "roomId":  1,
+    "conflicts":  9,
+    "slot":  "2034-01-15T12:00:00"
+}

@@ -530,6 +530,8 @@ Không dùng `docker compose down -v` khi kiểm tra data persistence. Tài li�
 - [`docs/operation/operation-guide.md`](docs/operation/operation-guide.md) — runbook khởi động/dừng/log/restart.
 - [`docs/operation/failure-analysis.md`](docs/operation/failure-analysis.md) — sự cố thường gặp, nguyên nhân, cách xử lý.
 - [`docs/test/deployment-test-cases.md`](docs/test/deployment-test-cases.md) — 8 tình huống evidence TH8 (DEP01–DEP07, CONC01).
+- [`docs/architecture/microservices-design.md`](docs/architecture/microservices-design.md) — Bài kiểm tra 2, câu 2.1: sơ đồ tích hợp/triển khai, bảng mô tả dịch vụ, quy trình nghiệp vụ.
+- [`docs/testing/operation-test.md`](docs/testing/operation-test.md) — Bài kiểm tra 2, câu 2.5: Actuator, log, test case vận hành, phân tích sự cố.
 
 Chạy tự động các case phục hồi và đặt trùng đồng thời (script tự stop/start, không bao giờ `-v`):
 

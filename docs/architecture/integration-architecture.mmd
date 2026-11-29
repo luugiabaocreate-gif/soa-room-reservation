@@ -1,0 +1,39 @@
+flowchart TB
+    U["Người dùng (trình duyệt)"] --> UI["Web UI · nginx :5173"]
+    UI -->|"HTTP + Bearer JWT"| GW["API Gateway :8088<br/>định tuyến lb://SERVICE-ID"]
+
+    GW -->|"/api/v1/auth/**"| AUTH
+    GW -->|"/api/v1|v2/reservations/**"| RES
+    GW -->|"/api/v1|v2/rooms/**"| R1
+
+    RES["RESERVATION-SERVICE :8081<br/><b>Consumer</b> · đăng ký phòng"]
+    AUTH["AUTH-SERVICE :8083<br/><b>Provider</b> · đăng nhập, cấp JWT"]
+    subgraph ROOMS["ROOM-SERVICE · 2 instance cùng Service ID"]
+        direction LR
+        R1["room-service-1 :8080<br/><b>Provider</b>"]
+        R2["room-service-2 :8084<br/><b>Provider</b>"]
+    end
+    AUD["AUDIT-SERVICE :8082<br/>Consumer sự kiện"]
+
+    RES -->|"(1) xin machine token · REST"| AUTH
+    RES ==>|"(2) GET /api/v1/rooms/{id} · REST<br/>qua Service ID + LoadBalancer"| ROOMS
+    RES -->|"(3) reservation.confirmed · AMQP"| MQ[["RabbitMQ"]]
+    MQ --> AUD
+
+    AUTH --- ADB[("auth_db")]
+    RES --- RSDB[("reservation_db")]
+    ROOMS --- RDB[("room_db · dùng chung")]
+
+    EU["Eureka Service Registry :8761"]
+    GW -. "tra cứu" .-> EU
+    RES -. "đăng ký + tra cứu" .-> EU
+    AUTH -. "đăng ký" .-> EU
+    ROOMS -. "đăng ký" .-> EU
+    AUD -. "đăng ký" .-> EU
+
+    classDef consumer fill:#e7f1fb,stroke:#2f6fb0,stroke-width:2px;
+    classDef provider fill:#e5f4e4,stroke:#3c8a3c;
+    classDef infra fill:#f0efec,stroke:#888;
+    class RES,AUD consumer;
+    class AUTH,R1,R2 provider;
+    class EU,GW,MQ,UI infra;

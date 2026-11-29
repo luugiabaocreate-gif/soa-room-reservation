@@ -248,6 +248,32 @@ public class RoomService {
         );
     }
 
+    /**
+     * TH3 PATCH: merge only the supplied fields onto the current Room, then
+     * apply exactly the same uniqueness and computer-count rules as PUT.
+     */
+    @Transactional
+    public Room patchRoom(Long id, RoomPatchRequest patch) {
+        if (patch == null || patch.isEmpty()) {
+            throw new IllegalArgumentException("PATCH phải có ít nhất một trường cần cập nhật");
+        }
+
+        RoomEntity entity = findRoomEntity(id);
+        RoomRequest merged = new RoomRequest(
+                patch.code() != null ? patch.code() : entity.getCode(),
+                patch.building() != null ? patch.building() : entity.getBuilding(),
+                patch.floor() != null ? patch.floor() : entity.getFloor(),
+                patch.type() != null ? patch.type() : entity.getType(),
+                patch.capacity() != null ? patch.capacity() : entity.getCapacity(),
+                patch.totalComputers() != null ? patch.totalComputers() : entity.getTotalComputers(),
+                patch.workingComputers() != null ? patch.workingComputers() : entity.getWorkingComputers(),
+                patch.brokenComputers() != null ? patch.brokenComputers() : entity.getBrokenComputers(),
+                patch.status() != null ? patch.status() : entity.getStatus()
+        );
+
+        return updateRoom(id, merged);
+    }
+
     private void validateComputerNumbers(RoomRequest request) {
         if (request.type() == RoomType.THEORY && request.totalComputers() > 0) {
             throw new IllegalArgumentException(

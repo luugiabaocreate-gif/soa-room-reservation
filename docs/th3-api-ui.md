@@ -89,3 +89,22 @@ Sau khi chạy từng service:
 | Reservation | `http://localhost:8081/v3/api-docs` | `http://localhost:8081/swagger-ui.html` |
 
 Swagger UI hiển thị đồng thời nhóm endpoint v1 và v2.
+
+## Bổ sung: `PATCH /api/v1/rooms/{id}` — cập nhật một phần
+
+| | PUT `/api/v1/rooms/{id}` | PATCH `/api/v1/rooms/{id}` |
+|---|---|---|
+| Body | Toàn bộ Room (mọi trường bắt buộc) | Chỉ các trường cần đổi; trường `null`/vắng mặt giữ nguyên |
+| Quy tắc nghiệp vụ | Mã phòng duy nhất; máy hoạt động + máy hỏng ≤ tổng máy; phòng THEORY không có máy | Áp dụng **đúng các quy tắc đó trên bản ghi sau khi merge** |
+| Quyền | `ROOM_MANAGER`, `ADMIN` | `ROOM_MANAGER`, `ADMIN` |
+| Body rỗng `{}` | — | `400 BAD_REQUEST` |
+
+```http
+PATCH /api/v1/rooms/1
+Authorization: Bearer <JWT ROOM_MANAGER>
+Content-Type: application/json
+
+{ "status": "MAINTENANCE" }
+```
+
+Kết quả: `200 OK` với Room đầy đủ, chỉ `status` thay đổi. Gửi `{ "workingComputers": 44 }` cho phòng 45 máy đang có 3 máy hỏng → `400` vì 44 + 3 > 45.

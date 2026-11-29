@@ -54,6 +54,8 @@ public class SecurityConfig {
                         .hasAnyRole("ROOM_MANAGER", "ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/v1/rooms/**")
                         .hasAnyRole("ROOM_MANAGER", "ADMIN")
+                        .requestMatchers(HttpMethod.PATCH, "/api/v1/rooms/**")
+                        .hasAnyRole("ROOM_MANAGER", "ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/api/v1/rooms/**")
                         .hasAnyRole("ROOM_MANAGER", "ADMIN")
                         .requestMatchers("/api/v1/rooms/**", "/api/v2/rooms/**")

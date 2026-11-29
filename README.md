@@ -34,9 +34,9 @@ Nói ngắn gọn: **Room quản lý phòng; Reservation quản lý lịch đăn
 | Mốc | Năng lực đã triển khai | Câu hỏi phải trả lời được khi bảo vệ |
 |---|---|---|
 | **TH1** | Room CRUD, validation, error response, search | Vì sao Room là owner duy nhất của dữ liệu phòng? |
-| **TH2** | Reservation, gọi REST Room đồng bộ, retry/fallback, RabbitMQ Audit | Reservation tạo được vì sao vẫn phải gọi Room? Khi Room/RabbitMQ chết thì sao? |
-| **TH3** | API v2 filter/sort/pagination, Swagger/OpenAPI, CORS, Web UI | UI lấy dữ liệu qua API thế nào, không đọc database ra sao? |
-| **TH4** | PostgreSQL/JPA, DB riêng theo service, local transaction, persistence after restart | Vì sao `room_id` không có foreign key vật lý sang `room_db`? |
+| **TH2** | Reservation, gọi REST Room đồng bộ, retry/fallback, RabbitMQ Audit; **Consumer thứ hai bằng Node.js + Express** ([so sánh framework](docs/th2-framework-comparison.md)) | Reservation tạo được vì sao vẫn phải gọi Room? Khi Room/RabbitMQ chết thì sao? REST có đồng nghĩa Spring Boot không? |
+| **TH3** | API v2 filter/sort/pagination, PUT vs PATCH, Swagger/OpenAPI, CORS, Web UI | UI lấy dữ liệu qua API thế nào, không đọc database ra sao? |
+| **TH4** | PostgreSQL/JPA, DB riêng theo service, local transaction, khóa chống đặt trùng đồng thời, persistence after restart | Vì sao `room_id` không có foreign key vật lý sang `room_db`? Hai người cùng bấm đặt một phòng thì sao? |
 | **TH5** | Auth Service, BCrypt, JWT 15 phút, RBAC, ownership, service token | Khác nhau giữa 401/403? Vì sao Student không giả requesterId? Vì sao service không forward token người dùng? |
 | **TH6** | Consumer Reservation tích hợp Room Provider thành flow xác nhận Reservation xuyên service; contract, sequence diagram, error/timeout tests | Consumer gọi Provider nào? Dữ liệu nào được trust? Khi Provider 404/409/503 thì Reservation có được ghi không? |
 | **Campus Operations** | Login Portal tách riêng Operations Application; role workspace; Availability read capability; cancellation lifecycle/event; Room Operations UI | Vì sao availability thuộc Reservation Service? UI làm gì và không được làm gì? Vì sao hủy không delete record? |
@@ -295,7 +295,8 @@ Response là JWT subject `reservation-service`, role `SERVICE_RESERVATION`, audi
 | `GET /api/v1/rooms`, `GET /api/v2/rooms` | Bearer JWT; v2 nhận filter/page/sort | Authenticated | list/page Room |
 | `GET /api/v1/rooms/{id}` | `id`, Bearer JWT | Authenticated hoặc machine identity đúng audience | Room |
 | `POST /api/v1/rooms` | `code`, building, floor, type, capacity, computer counts, status | `ROOM_MANAGER` hoặc `ADMIN` | `201` Room |
-| `PUT /api/v1/rooms/{id}` | id + Room body | `ROOM_MANAGER` hoặc `ADMIN` | updated Room |
+| `PUT /api/v1/rooms/{id}` | id + Room body đầy đủ | `ROOM_MANAGER` hoặc `ADMIN` | updated Room |
+| `PATCH /api/v1/rooms/{id}` | id + chỉ các trường cần đổi, ví dụ `{"status":"MAINTENANCE"}` | `ROOM_MANAGER` hoặc `ADMIN` | updated Room; quy tắc nghiệp vụ kiểm tra lại trên bản ghi sau merge |
 | `DELETE /api/v1/rooms/{id}` | id | `ROOM_MANAGER` hoặc `ADMIN` | `204` |
 
 ```json
@@ -528,7 +529,20 @@ Không dùng `docker compose down -v` khi kiểm tra data persistence. Tài li�
 - [`docs/deployment/deployment-design.md`](docs/deployment/deployment-design.md) — deployment architecture, dependency và ownership.
 - [`docs/operation/operation-guide.md`](docs/operation/operation-guide.md) — runbook khởi động/dừng/log/restart.
 - [`docs/operation/failure-analysis.md`](docs/operation/failure-analysis.md) — sự cố thường gặp, nguyên nhân, cách xử lý.
-- [`docs/test/deployment-test-cases.md`](docs/test/deployment-test-cases.md) — 7 tình huống evidence TH8.
+- [`docs/test/deployment-test-cases.md`](docs/test/deployment-test-cases.md) — 8 tình huống evidence TH8 (DEP01–DEP07, CONC01).
+
+Chạy tự động các case phục hồi và đặt trùng đồng thời (script tự stop/start, không bao giờ `-v`):
+
+```powershell
+.\tests\deployment\scripts\Invoke-TH8ReadinessEvidence.ps1
+.\tests\deployment\scripts\Invoke-TH8RecoveryEvidence.ps1
+```
+
+Consumer so sánh TH2 (Node.js + Express) là profile tùy chọn, không thuộc stack 12 container mặc định:
+
+```powershell
+docker compose --profile th2-compare up -d --build room-lookup-express
+```
 
 
 ---
@@ -598,6 +612,7 @@ stateDiagram-v2
 |---|---|---|
 | HMAC JWT shared secret local | OAuth2/OIDC, asymmetric keys/JWKS, key rotation | Không để mọi resource service cầm shared signing secret dài hạn |
 | Client credential local | Identity Provider + managed client credentials + mTLS/TLS | Quản lý secret, revoke/rotate machine identity đúng chuẩn |
+| Advisory lock theo `roomId` chống đặt trùng | Exclusion constraint `tsrange` + `btree_gist` ở mức schema | Ràng buộc ngay trong DB, không phụ thuộc mọi code path đều gọi lock |
 | RabbitMQ event sau commit | Transactional outbox + idempotent consumer + persistent audit store | Giảm event gap khi DB commit nhưng broker unavailable |
 | CORS localhost origin | HTTPS, allowlist production origin, CSP, security headers review | Browser production khác local dev |
 | BCrypt demo accounts | Account lifecycle, reset password, MFA/rate limit/lockout policy | Security vận hành thực tế |

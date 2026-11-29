@@ -113,9 +113,10 @@ public class GlobalExceptionHandler {
             RoomServiceUnavailableException exception,
             HttpServletRequest request
     ) {
-        // TH2/TH6: a provider that is reachable but too slow is a timeout (504),
-        // a provider that is down or not discoverable is unavailable (503).
-        if (hasCause(exception, SocketTimeoutException.class)) {
+        // TH2/TH6: a provider that accepted the connection but answered too
+        // slowly is a timeout (504). A connect timeout means the instance is
+        // gone (e.g. stale Eureka entry after docker stop) -> unavailable (503).
+        if (isReadTimeout(exception)) {
             return buildError(
                     HttpStatus.GATEWAY_TIMEOUT,
                     "ROOM_SERVICE_TIMEOUT",
@@ -249,11 +250,13 @@ public class GlobalExceptionHandler {
         );
     }
 
-    private static boolean hasCause(Throwable exception, Class<? extends Throwable> type) {
+    private static boolean isReadTimeout(Throwable exception) {
         Throwable current = exception;
         while (current != null) {
-            if (type.isInstance(current)) {
-                return true;
+            if (current instanceof SocketTimeoutException timeout) {
+                String message = timeout.getMessage();
+                // HttpURLConnection: "Connect timed out" vs "Read timed out".
+                return message == null || !message.toLowerCase(java.util.Locale.ROOT).contains("connect");
             }
             current = current.getCause() == current ? null : current.getCause();
         }

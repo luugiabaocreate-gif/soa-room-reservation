@@ -1,62 +1,99 @@
-# One-command Local Run
+# One-command Local Run — TH8
 
 ## Mục tiêu
 
-Khởi động cả SOA Room Reservation bằng một lệnh, không cần mở terminal riêng cho Docker, Auth, Room, Reservation, Audit và Web UI.
+TH8 đóng gói **toàn bộ stack chạy local** vào một Docker Compose topology: static Web UI, API Gateway, Eureka, Auth, hai Room instance, Reservation, Audit, RabbitMQ và ba PostgreSQL database. Không còn cần chạy Vite hoặc từng Spring Boot service bằng nhiều terminal trong quy trình bình thường.
 
 ```powershell
 .\Start-Project.cmd
 ```
 
+Lệnh này tương đương với quy trình Docker Compose chuẩn nhưng có thêm kiểm tra secret, Actuator health và Eureka registration. Lệnh Compose thuần vẫn là:
+
+```powershell
+docker compose up -d --build
+```
+
+## Chuẩn bị một lần
+
+1. Cài Docker Desktop và chờ trạng thái **Engine running**.
+2. Tại root repository, tạo file `.env` local:
+
+   ```powershell
+   Copy-Item .env.example .env
+   notepad .env
+   ```
+
+3. Thay hai placeholder bắt buộc, không commit file `.env`:
+   - `JWT_SECRET`: Base64 secret dài 32 byte cho local demo.
+   - `RESERVATION_SERVICE_CLIENT_SECRET`: chuỗi random dài cho Reservation → Auth.
+
+`WEB_UI_ORIGIN=http://localhost:5173` và `VITE_API_GATEWAY_BASE_URL=http://localhost:8088` là profile Docker local. Khi public UI/Gateway, phải đổi thành **URL thật**; không dùng `localhost` trong browser build public.
+
 ## Launcher làm gì?
 
-`Start-Project.cmd` gọi `scripts/Start-Project.ps1` với PowerShell execution policy chỉ áp dụng cho process hiện tại. Nó:
+`Start-Project.cmd` gọi `scripts/Start-Project.ps1`. Nó:
 
-1. xác minh Docker Engine đang chạy;
-2. load/validate root `.env` qua `Import-LocalEnv.ps1`;
-3. chạy `docker compose -f docker-compose.yml -f docker-compose.th7.yml up -d --build`;
-4. kiểm tra health HTTP của Eureka, Gateway, Auth, Room 1, Room 2, Reservation và Audit;
-5. kiểm tra Eureka có đúng 5 Service ID và ít nhất 2 instance `ROOM-SERVICE`;
-6. nếu Web UI chưa chạy, chạy `npm ci` khi cần và khởi động Vite ở `http://localhost:5173` trong background;
-7. chỉ in `PROJECT READY` khi toàn bộ điều kiện trên đạt.
+1. xác minh Docker Engine;
+2. load và kiểm tra `.env`;
+3. chạy `docker compose up -d --build`;
+4. chờ `/actuator/health` của Registry, Gateway, Auth, Room 1, Room 2, Reservation, Audit;
+5. chờ Eureka có 5 Service ID và ít nhất 2 `ROOM-SERVICE` instance;
+6. chờ static Web UI HTTP trả 2xx;
+7. chỉ in `PROJECT READY` khi các điều kiện trên đạt.
 
-Log của Vite và PID do launcher quản lý nằm ở `.runtime/`, thư mục này bị Git ignore.
+| Thành phần | URL local mặc định |
+|---|---|
+| Web UI | `http://localhost:5173` |
+| API Gateway health | `http://localhost:8088/actuator/health` |
+| Eureka Dashboard | `http://localhost:8761` |
+| RabbitMQ Management | `http://localhost:15672` |
 
 ## Tham số
 
 ```powershell
-# Bỏ build Docker để start nhanh khi code backend không đổi.
+# Không build lại image nếu source không đổi.
 .\Start-Project.cmd -SkipBuild
 
-# Chỉ chạy infrastructure/backend, không chạy Vite.
+# Chỉ chạy hạ tầng/backend: dùng khi UI đang deploy ở Render.
 .\Start-Project.cmd -NoWebUi
 
-# Tăng timeout startup (mặc định 300 giây).
+# Cho máy chậm thêm thời gian Spring Boot/JPA/Eureka khởi động.
 .\Start-Project.cmd -TimeoutSeconds 600
 ```
 
-## Dừng toàn bộ stack
+## Dừng stack đúng cách
 
 ```powershell
 .\Stop-Project.cmd
 ```
 
-Lệnh này dừng process tree Vite do launcher tạo, rồi thực hiện:
+Hoặc:
 
-```text
-docker compose -f docker-compose.yml -f docker-compose.th7.yml down --remove-orphans
+```powershell
+docker compose down --remove-orphans
 ```
 
-Nó không dùng `-v`, vì vậy volumes PostgreSQL/RabbitMQ được giữ lại.
+Hai lệnh **không dùng `-v`**, vì vậy named volumes của PostgreSQL/RabbitMQ vẫn còn. Không dùng `docker compose down -v` khi đang cần chứng minh dữ liệu tồn tại sau restart.
 
-## Khi launcher báo lỗi
+## Lệnh vận hành cần nhớ
 
-| Thông báo | Cách xử lý |
-|---|---|
-| Docker Engine unavailable | Mở Docker Desktop và chờ `Engine running`. |
-| `.env`/secret placeholder | Tạo `.env` từ `.env.example`, thay `JWT_SECRET` và `RESERVATION_SERVICE_CLIENT_SECRET`. |
-| Một service không ready | Xem `docker compose -f docker-compose.yml -f docker-compose.th7.yml logs <service> --tail 120`. |
-| Eureka registration timeout | Mở `http://localhost:8761`, kiểm tra các service `UP`; xem logs `reservation-service`, `room-service-1`, `room-service-2`. |
-| Web UI không lên | Xem `.runtime/logs/web-ui.out.log` và `.runtime/logs/web-ui.err.log`; kiểm tra Node.js 18+ và port 5173. |
+```powershell
+# Trạng thái và health của container
+docker compose ps
 
-Chạy native bằng `mvnw.cmd spring-boot:run` vẫn hợp lệ cho chẩn đoán một service, nhưng không phải quy trình thường ngày.
+# Log toàn stack
+docker compose logs --tail 150
+
+# Bám log một service
+docker compose logs -f reservation-service
+
+# Dừng rồi khôi phục riêng một Room instance
+docker compose stop room-service-2
+docker compose start room-service-2
+
+# Restart một service (không xóa volume)
+docker compose restart reservation-service
+```
+
+Xem hướng dẫn vận hành đầy đủ tại [`operation/operation-guide.md`](operation/operation-guide.md).

@@ -1,0 +1,44 @@
+# TH8 — Phân tích sự cố và cách xử lý an toàn
+
+Tài liệu này không thay log bằng phỏng đoán. Khi có lỗi, luôn theo thứ tự: **quan sát → giới hạn phạm vi → xem log đúng service → sửa nguyên nhân → kiểm tra health/Eureka/business flow lại**.
+
+| Mã | Dấu hiệu | Nguyên nhân thường gặp | Chẩn đoán | Cách xử lý an toàn |
+|---|---|---|---|---|
+| FA01 | `docker compose up` báo thiếu biến | Chưa có `.env` hoặc thiếu secret | `Test-Path .env`; xem message Compose | `Copy-Item .env.example .env`, thay hai placeholder; không commit `.env`. |
+| FA02 | Bind port failed | Port host đã có process khác dùng | `netstat -ano \| findstr :8088` | Dừng process chiếm port hoặc đổi **host port** trong `.env`; không đổi Docker DNS nội bộ. |
+| FA03 | Service `running` nhưng `unhealthy` | Spring/JPA chưa ready hoặc dependency chưa có | `docker compose logs --tail 150 <service>`; gọi `/actuator/health` | Đợi start period trước; kiểm tra DB/Rabbit/Registry. Không chỉ restart lặp vô hạn. |
+| FA04 | Service không xuất hiện Eureka | Sai `EUREKA_DEFAULT_ZONE`, Registry chưa healthy, network lỗi | Log service + `service-registry`; xem dashboard | Trong Compose phải là `http://service-registry:8761/eureka/`, không phải `localhost`. Restart service sau khi Registry healthy. |
+| FA05 | Reservation trả `ROOM_SERVICE_UNAVAILABLE` | Không còn Room Provider UP hoặc consumer không resolve | Eureka phải còn `ROOM-SERVICE`; xem Reservation/Room logs | Start `room-service-1`/`room-service-2`, chờ registration. Không tạo Reservation giả khi Room unavailable. |
+| FA06 | UI báo `NETWORK_ERROR` | Gateway down, build UI dùng URL sai, hoặc CORS origin sai | Mở Gateway health; DevTools Network/Console; kiểm tra `.env` | Local: UI `5173` + Gateway `8088`. Public: set build-time `VITE_API_GATEWAY_BASE_URL` thành Gateway public thật, set `WEB_UI_ORIGIN` là actual UI origin, rồi rebuild/recreate. |
+| FA07 | Auth/Room không kết nối PostgreSQL | DB chưa healthy, sai credentials/URL hoặc volume state lỗi | `docker compose ps`; log service + DB | Kiểm tra `*_DB_URL` nội bộ phải dùng `*-db:5432`; xác minh `.env`; không xóa volume trước khi backup/đánh giá data. |
+| FA08 | Audit không nhận event | RabbitMQ chưa healthy, queue/credential/network lỗi | `docker compose logs audit-service rabbitmq reservation-service` | Khôi phục RabbitMQ, rồi test một Reservation mới. Nêu rõ event publish sau local commit; chưa có transactional outbox. |
+| FA09 | Dữ liệu “mất” sau thao tác dọn Docker | Đã dùng `down -v` hoặc xóa named volume | `docker volume ls`; lịch sử command | Named volume đã xóa thì data local không tự quay lại. Dừng stack bằng `down` không `-v`; backup trước thao tác phá hủy. |
+| FA10 | Một Room instance stop nhưng vẫn thấy trong Eureka một lúc | Eureka eviction/heartbeat có độ trễ | Dashboard, timestamp/log registration | Chờ registry cập nhật trước khi kết luận failover. Đây là đặc tính discovery, không phải bằng chứng Provider vẫn xử lý được. |
+
+## Quy trình 5 phút khi demo lỗi
+
+```powershell
+# 1. Tình trạng containers
+docker compose ps
+
+# 2. Health rõ ràng
+curl.exe http://localhost:8088/actuator/health
+
+# 3. Tìm lỗi gần nhất
+docker compose logs --tail 150
+
+# 4. Chỉ nhìn service liên quan
+docker compose logs --tail 150 reservation-service room-service-1 room-service-2
+
+# 5. Khôi phục có chủ đích
+docker compose restart <service-name>
+```
+
+
+## Điều không được làm để “chữa cháy”
+
+- Không xóa volume (`down -v`) khi chưa hiểu nguyên nhân và chưa backup/test persistence.
+- Không nhét secret vào Dockerfile, source code hoặc issue/screenshot.
+- Không đổi `localhost` thành IP ngẫu nhiên giữa containers; dùng service name Docker hoặc Eureka Service ID đúng tầng.
+- Không bật Actuator health details công khai để “dễ debug”. Đọc Docker log có kiểm soát thay vì làm lộ hạ tầng.
+- Không kết luận “hệ thống ổn” chỉ vì container xanh; phải nhìn Actuator, Eureka và business flow.

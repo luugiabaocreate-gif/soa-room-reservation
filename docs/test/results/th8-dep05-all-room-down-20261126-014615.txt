@@ -1,0 +1,18 @@
+﻿HTTP/1.1 401 Unauthorized
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+Content-Type: application/json;charset=UTF-8
+Content-Length: 179
+Date: Wed, 25 Nov 2026 18:46:18 GMT
+
+{"message":"Cß║ºn ─æ─âng nhß║¡p bß║▒ng Bearer JWT ─æß╗â gß╗ìi API n├áy","timestamp":"2026-11-25T18:46:18.647833250Z","path":"/error","status":401,"code":"AUTHENTICATION_REQUIRED"}

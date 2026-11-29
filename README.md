@@ -1,4 +1,4 @@
-# SOA Room Reservation — TH1 đến TH7 + Campus Operations
+# SOA Room Reservation — TH1 đến TH8 + Campus Operations
 
 > **Một hệ thống quản lý phòng học và đăng ký sử dụng phòng theo hướng dịch vụ (service-oriented), không phải một tập hợp CRUD rời rạc.**
 >
@@ -41,6 +41,7 @@ Nói ngắn gọn: **Room quản lý phòng; Reservation quản lý lịch đăn
 | **TH6** | Consumer Reservation tích hợp Room Provider thành flow xác nhận Reservation xuyên service; contract, sequence diagram, error/timeout tests | Consumer gọi Provider nào? Dữ liệu nào được trust? Khi Provider 404/409/503 thì Reservation có được ghi không? |
 | **Campus Operations** | Login Portal tách riêng Operations Application; role workspace; Availability read capability; cancellation lifecycle/event; Room Operations UI | Vì sao availability thuộc Reservation Service? UI làm gì và không được làm gì? Vì sao hủy không delete record? |
 | **TH7** | Eureka Registry, logical Service ID, discovery/load balancing, hai Room instance, API Gateway | Vì sao Registry không phải Gateway? Consumer nào gọi Provider qua Service ID? Một/all Room instance dừng thì sao? |
+| **TH8** | Docker image/Compose, environment/volume, Actuator health, logs, restart/recovery và deployment documentation | Container chạy có đồng nghĩa application/business flow sẵn sàng không? Vì sao container gọi nhau bằng Docker DNS thay vì `localhost`? |
 
 ---
 
@@ -489,74 +490,46 @@ soa-room-reservation/
 
 ---
 
-# 11. Chạy toàn bộ dự án bằng một lệnh
+# 11. TH8 — Triển khai và vận hành bằng một lệnh
 
-> Từ TH7, cách chạy mặc định không còn là mở năm terminal rồi chạy từng service. Backend chạy bằng Docker Compose, Web UI chạy Vite nền; launcher chỉ báo **PROJECT READY** khi health endpoint và Eureka đã xác nhận đầy đủ service cần thiết.
+> TH8 biến source TH1–TH7 thành một deployment lặp lại được. `docker-compose.yml` nay chứa **toàn bộ** local topology: Web UI, API Gateway, Eureka, Auth, hai Room instance, Reservation, Audit, RabbitMQ và ba PostgreSQL database. Các database dùng named volume; mỗi Spring Boot service có Actuator health check; container giao tiếp bằng Docker DNS/service name, không dùng `localhost` để gọi container khác.
 
-## 11.1 Chuẩn bị một lần trên mỗi máy
-
-- Docker Desktop đang chạy, Node.js 18+ đã cài.
-- Tạo `.env` từ file mẫu và thay hai secret placeholder. Không commit `.env`.
+## 11.1 Khởi động
 
 ```powershell
 Copy-Item .env.example .env
-notepad .env
-```
-
-Nếu máy đã dùng các port PostgreSQL mặc định, đổi **host port** trong `.env` (ví dụ `ROOM_DB_PORT=5436`, `RESERVATION_DB_PORT=5437`). Docker service nội bộ vẫn dùng `room-db:5432` / `reservation-db:5432`, nên kiến trúc không thay đổi.
-
-## 11.2 Một lệnh khởi động toàn bộ stack
-
-Tại thư mục root của repository:
-
-```powershell
+# thay JWT_SECRET và RESERVATION_SERVICE_CLIENT_SECRET trong .env
 .\Start-Project.cmd
 ```
 
-Launcher tự động:
+Launcher chỉ in `PROJECT READY` sau khi Actuator và Eureka đạt trạng thái yêu cầu. Lệnh Compose thuần tương đương:
 
-1. kiểm tra Docker Engine và `.env`/secret;
-2. build + khởi động Compose với `docker-compose.yml` và `docker-compose.th7.yml`;
-3. đợi Registry, Gateway, Auth, hai Room instance, Reservation và Audit trả health `200`;
-4. đợi Eureka có đủ 5 Service ID và hai `ROOM-SERVICE` instance;
-5. cài `web-ui/node_modules` nếu chưa có rồi chạy Vite nền tại `:5173`.
-
-Chỉ mở UI khi terminal in:
-
-```text
-PROJECT READY
+```powershell
+docker compose up -d --build
 ```
 
-| Thành phần | URL |
+| Thành phần | URL local mặc định |
 |---|---|
 | Web UI | http://localhost:5173 |
 | API Gateway health | http://localhost:8088/actuator/health |
 | Eureka Dashboard | http://localhost:8761 |
-| RabbitMQ UI | http://localhost:15672 |
+| RabbitMQ Management | http://localhost:15672 |
 
-Khi source backend không đổi và chỉ muốn start nhanh bằng image hiện có:
-
-```powershell
-.\Start-Project.cmd -SkipBuild
-```
-
-Khi chỉ cần backend, không mở Vite:
-
-```powershell
-.\Start-Project.cmd -NoWebUi
-```
-
-## 11.3 Một lệnh dừng toàn bộ stack
+## 11.2 Dừng và vận hành
 
 ```powershell
 .\Stop-Project.cmd
+docker compose ps
+docker compose logs -f reservation-service
 ```
 
-Lệnh này dừng Vite do launcher tạo và chạy Compose `down --remove-orphans`; **không dùng `-v`**, nên PostgreSQL/RabbitMQ volumes không bị xóa.
+Không dùng `docker compose down -v` khi kiểm tra data persistence. Tài liệu TH8 đầy đủ nằm tại:
 
-## 11.4 Chạy từng service chỉ dành cho chẩn đoán
+- [`docs/deployment/deployment-design.md`](docs/deployment/deployment-design.md) — deployment architecture, dependency và ownership.
+- [`docs/operation/operation-guide.md`](docs/operation/operation-guide.md) — runbook khởi động/dừng/log/restart.
+- [`docs/operation/failure-analysis.md`](docs/operation/failure-analysis.md) — sự cố thường gặp, nguyên nhân, cách xử lý.
+- [`docs/test/deployment-test-cases.md`](docs/test/deployment-test-cases.md) — 7 tình huống evidence TH8.
 
-Các lệnh `mvnw.cmd spring-boot:run` riêng lẻ vẫn hữu ích khi debug một service. Chúng không còn là quy trình khởi động thường ngày. Xem [`docs/th7-runbook.md`](docs/th7-runbook.md) khi cần chạy native/manual để quan sát riêng từng instance.
 
 ---
 
@@ -713,3 +686,10 @@ Nâng cấp này không thêm một "microservice cho đủ số lượng". Nó 
 TH7 bổ sung `service-registry` (Eureka :8761) và `api-gateway` (:8088). `AUTH-SERVICE`, `ROOM-SERVICE`, `RESERVATION-SERVICE`, `AUDIT-SERVICE` và Gateway tự đăng ký vào Eureka. Reservation Service dùng logical Service ID `ROOM-SERVICE`/`AUTH-SERVICE` với Spring Cloud LoadBalancer thay vì phụ thuộc hard-coded provider port. Hai Room instance (`room-1`, `room-2`) chia sẻ `room_db` để minh chứng scale-out đúng với stateful business service.
 
 Browser gọi Gateway qua một URL; Gateway route bằng `lb://SERVICE-ID`, còn từng downstream service vẫn giữ kiểm tra JWT/RBAC/ownership. Xem [thiết kế TH7](docs/th7-service-registry.md) và [runbook TH7](docs/th7-runbook.md).
+
+
+---
+
+## TH8 — Deployment and Operations
+
+TH8 hợp nhất hạ tầng và application topology vào `docker-compose.yml`, container hóa cả Web UI và mọi Spring Boot component, thêm application-level Docker health checks dựa trên `/actuator/health`, `restart: unless-stopped`, log rotation, Docker bridge network và deployment/operation/failure/test documentation. Chi tiết xem [`docs/deployment/deployment-design.md`](docs/deployment/deployment-design.md).

@@ -65,3 +65,11 @@ management:
   endpoint:
     health:
       show-details: never
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: ${spring.application.name}
+    instance: ${INSTANCE_ID:${server.port}}

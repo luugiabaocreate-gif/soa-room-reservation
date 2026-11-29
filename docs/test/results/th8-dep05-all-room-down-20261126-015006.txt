@@ -1,0 +1,4 @@
+﻿recordedAt=2026-11-26T01:50:47.3989507+07:00
+httpStatus=401
+responseBody=
+{"message":"Cần đăng nhập bằng Bearer JWT để gọi API này","timestamp":"2026-11-25T18:50:47.360640152Z","path":"/error","status":401,"code":"AUTHENTICATION_REQUIRED"}

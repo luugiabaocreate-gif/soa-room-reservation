@@ -1,25 +1,42 @@
+﻿# TH8 deployment topology. One command starts the UI, Gateway, Eureka,
+# business services, RabbitMQ and their persistent PostgreSQL databases:
+#   docker compose up -d --build
+# Container-to-container traffic uses Docker DNS service names, never localhost.
+
+x-default-logging: &default-logging
+  driver: local
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+x-spring-health: &spring-health
+  interval: 10s
+  timeout: 5s
+  retries: 18
+  start_period: 60s
+
 services:
   rabbitmq:
     image: rabbitmq:4-management
-    container_name: soa-rabbitmq
-    hostname: soa-rabbitmq
     environment:
       RABBITMQ_DEFAULT_USER: ${RABBITMQ_USERNAME:-soa}
       RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-soa-local-dev}
     ports:
-      - "5672:5672"
-      - "15672:15672"
+      - "${RABBITMQ_AMQP_PORT:-5672}:5672"
+      - "${RABBITMQ_MANAGEMENT_PORT:-15672}:15672"
     volumes:
       - rabbitmq_data:/var/lib/rabbitmq
+    restart: unless-stopped
     healthcheck:
       test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
       interval: 10s
       timeout: 5s
-      retries: 5
+      retries: 12
+    logging: *default-logging
+    networks: [soa-network]
 
   room-db:
     image: postgres:17-alpine
-    container_name: soa-room-db
     environment:
       POSTGRES_DB: ${ROOM_DB_NAME:-room_db}
       POSTGRES_USER: ${ROOM_DB_USERNAME:-room_user}
@@ -28,15 +45,17 @@ services:
       - "${ROOM_DB_PORT:-5433}:5432"
     volumes:
       - room_db_data:/var/lib/postgresql/data
+    restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
       interval: 10s
       timeout: 5s
-      retries: 5
+      retries: 12
+    logging: *default-logging
+    networks: [soa-network]
 
   reservation-db:
     image: postgres:17-alpine
-    container_name: soa-reservation-db
     environment:
       POSTGRES_DB: ${RESERVATION_DB_NAME:-reservation_db}
       POSTGRES_USER: ${RESERVATION_DB_USERNAME:-reservation_user}
@@ -45,15 +64,17 @@ services:
       - "${RESERVATION_DB_PORT:-5434}:5432"
     volumes:
       - reservation_db_data:/var/lib/postgresql/data
+    restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
       interval: 10s
       timeout: 5s
-      retries: 5
+      retries: 12
+    logging: *default-logging
+    networks: [soa-network]
 
   auth-db:
     image: postgres:17-alpine
-    container_name: soa-auth-db
     environment:
       POSTGRES_DB: ${AUTH_DB_NAME:-auth_db}
       POSTGRES_USER: ${AUTH_DB_USERNAME:-auth_user}
@@ -62,14 +83,219 @@ services:
       - "${AUTH_DB_PORT:-5435}:5432"
     volumes:
       - auth_db_data:/var/lib/postgresql/data
+    restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
       interval: 10s
       timeout: 5s
-      retries: 5
+      retries: 12
+    logging: *default-logging
+    networks: [soa-network]
+
+  service-registry:
+    build: ./service-registry
+    environment:
+      SERVER_PORT: 8761
+    ports:
+      - "${SERVICE_REGISTRY_PORT:-8761}:8761"
+    restart: unless-stopped
+    healthcheck:
+      <<: *spring-health
+      test: ["CMD-SHELL", "curl --fail --silent http://localhost:8761/actuator/health || exit 1"]
+    logging: *default-logging
+    networks: [soa-network]
+
+  auth-service:
+    build: ./auth-service
+    depends_on:
+      auth-db:
+        condition: service_healthy
+      service-registry:
+        condition: service_healthy
+    environment:
+      SERVER_PORT: 8083
+      INSTANCE_ID: auth-1
+      EUREKA_DEFAULT_ZONE: http://service-registry:8761/eureka/
+      AUTH_DB_URL: jdbc:postgresql://auth-db:5432/${AUTH_DB_NAME:-auth_db}
+      AUTH_DB_USERNAME: ${AUTH_DB_USERNAME:-auth_user}
+      AUTH_DB_PASSWORD: ${AUTH_DB_PASSWORD:-auth_local_dev}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      RESERVATION_SERVICE_CLIENT_SECRET: ${RESERVATION_SERVICE_CLIENT_SECRET:?Set RESERVATION_SERVICE_CLIENT_SECRET in .env}
+      WEB_UI_ORIGIN: ${WEB_UI_ORIGIN:-http://localhost:5173}
+    ports:
+      - "${AUTH_SERVICE_PORT:-8083}:8083"
+    restart: unless-stopped
+    healthcheck:
+      <<: *spring-health
+      test: ["CMD-SHELL", "curl --fail --silent http://localhost:8083/actuator/health || exit 1"]
+    logging: *default-logging
+    networks: [soa-network]
+
+  room-service-1:
+    build: ./room-service
+    depends_on:
+      room-db:
+        condition: service_healthy
+      service-registry:
+        condition: service_healthy
+    environment:
+      SERVER_PORT: 8080
+      INSTANCE_ID: room-1
+      EUREKA_DEFAULT_ZONE: http://service-registry:8761/eureka/
+      ROOM_DB_URL: jdbc:postgresql://room-db:5432/${ROOM_DB_NAME:-room_db}
+      ROOM_DB_USERNAME: ${ROOM_DB_USERNAME:-room_user}
+      ROOM_DB_PASSWORD: ${ROOM_DB_PASSWORD:-room_local_dev}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      WEB_UI_ORIGIN: ${WEB_UI_ORIGIN:-http://localhost:5173}
+    ports:
+      - "${ROOM_SERVICE_1_PORT:-8080}:8080"
+    restart: unless-stopped
+    healthcheck:
+      <<: *spring-health
+      test: ["CMD-SHELL", "curl --fail --silent http://localhost:8080/actuator/health || exit 1"]
+    logging: *default-logging
+    networks: [soa-network]
+
+  room-service-2:
+    build: ./room-service
+    depends_on:
+      room-db:
+        condition: service_healthy
+      service-registry:
+        condition: service_healthy
+    environment:
+      SERVER_PORT: 8084
+      INSTANCE_ID: room-2
+      EUREKA_DEFAULT_ZONE: http://service-registry:8761/eureka/
+      ROOM_DB_URL: jdbc:postgresql://room-db:5432/${ROOM_DB_NAME:-room_db}
+      ROOM_DB_USERNAME: ${ROOM_DB_USERNAME:-room_user}
+      ROOM_DB_PASSWORD: ${ROOM_DB_PASSWORD:-room_local_dev}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      WEB_UI_ORIGIN: ${WEB_UI_ORIGIN:-http://localhost:5173}
+    ports:
+      - "${ROOM_SERVICE_2_PORT:-8084}:8084"
+    restart: unless-stopped
+    healthcheck:
+      <<: *spring-health
+      test: ["CMD-SHELL", "curl --fail --silent http://localhost:8084/actuator/health || exit 1"]
+    logging: *default-logging
+    networks: [soa-network]
+
+  reservation-service:
+    build: ./reservation-service
+    depends_on:
+      reservation-db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      service-registry:
+        condition: service_healthy
+      auth-service:
+        condition: service_healthy
+      room-service-1:
+        condition: service_healthy
+      room-service-2:
+        condition: service_healthy
+    environment:
+      SERVER_PORT: 8081
+      INSTANCE_ID: reservation-1
+      EUREKA_DEFAULT_ZONE: http://service-registry:8761/eureka/
+      RESERVATION_DB_URL: jdbc:postgresql://reservation-db:5432/${RESERVATION_DB_NAME:-reservation_db}
+      RESERVATION_DB_USERNAME: ${RESERVATION_DB_USERNAME:-reservation_user}
+      RESERVATION_DB_PASSWORD: ${RESERVATION_DB_PASSWORD:-reservation_local_dev}
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_USERNAME: ${RABBITMQ_USERNAME:-soa}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:-soa-local-dev}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      RESERVATION_SERVICE_CLIENT_SECRET: ${RESERVATION_SERVICE_CLIENT_SECRET:?Set RESERVATION_SERVICE_CLIENT_SECRET in .env}
+      WEB_UI_ORIGIN: ${WEB_UI_ORIGIN:-http://localhost:5173}
+    ports:
+      - "${RESERVATION_SERVICE_PORT:-8081}:8081"
+    restart: unless-stopped
+    healthcheck:
+      <<: *spring-health
+      test: ["CMD-SHELL", "curl --fail --silent http://localhost:8081/actuator/health || exit 1"]
+    logging: *default-logging
+    networks: [soa-network]
+
+  audit-service:
+    build: ./audit-service
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      service-registry:
+        condition: service_healthy
+    environment:
+      SERVER_PORT: 8082
+      INSTANCE_ID: audit-1
+      EUREKA_DEFAULT_ZONE: http://service-registry:8761/eureka/
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_USERNAME: ${RABBITMQ_USERNAME:-soa}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:-soa-local-dev}
+    ports:
+      - "${AUDIT_SERVICE_PORT:-8082}:8082"
+    restart: unless-stopped
+    healthcheck:
+      <<: *spring-health
+      test: ["CMD-SHELL", "curl --fail --silent http://localhost:8082/actuator/health || exit 1"]
+    logging: *default-logging
+    networks: [soa-network]
+
+  api-gateway:
+    build: ./api-gateway
+    depends_on:
+      service-registry:
+        condition: service_healthy
+      auth-service:
+        condition: service_healthy
+      room-service-1:
+        condition: service_healthy
+      room-service-2:
+        condition: service_healthy
+      reservation-service:
+        condition: service_healthy
+      audit-service:
+        condition: service_healthy
+    environment:
+      SERVER_PORT: 8088
+      INSTANCE_ID: gateway-1
+      EUREKA_DEFAULT_ZONE: http://service-registry:8761/eureka/
+      WEB_UI_ORIGIN: ${WEB_UI_ORIGIN:-http://localhost:5173}
+    ports:
+      - "${API_GATEWAY_PORT:-8088}:8088"
+    restart: unless-stopped
+    healthcheck:
+      <<: *spring-health
+      test: ["CMD-SHELL", "curl --fail --silent http://localhost:8088/actuator/health || exit 1"]
+    logging: *default-logging
+    networks: [soa-network]
+
+  web-ui:
+    build:
+      context: ./web-ui
+      args:
+        VITE_API_GATEWAY_BASE_URL: ${VITE_API_GATEWAY_BASE_URL:-http://localhost:8088}
+    depends_on:
+      api-gateway:
+        condition: service_healthy
+    ports:
+      - "${WEB_UI_PORT:-5173}:80"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+    logging: *default-logging
+    networks: [soa-network]
 
 volumes:
   rabbitmq_data:
   room_db_data:
   reservation_db_data:
   auth_db_data:
+
+networks:
+  soa-network:
+    driver: bridge

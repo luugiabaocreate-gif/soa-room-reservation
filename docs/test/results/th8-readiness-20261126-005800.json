@@ -1,0 +1,75 @@
+﻿{
+    "recordedAt":  "2026-11-26T00:58:00.0845222+07:00",
+    "health":  [
+                   {
+                       "name":  "service-registry",
+                       "uri":  "http://localhost:8761/actuator/health",
+                       "httpStatus":  null,
+                       "actuatorStatus":  "UNREACHABLE",
+                       "success":  false,
+                       "error":  "The property \u0027status\u0027 cannot be found on this object. Verify that the property exists."
+                   },
+                   {
+                       "name":  "api-gateway",
+                       "uri":  "http://localhost:8088/actuator/health",
+                       "httpStatus":  null,
+                       "actuatorStatus":  "UNREACHABLE",
+                       "success":  false,
+                       "error":  "The property \u0027status\u0027 cannot be found on this object. Verify that the property exists."
+                   },
+                   {
+                       "name":  "auth-service",
+                       "uri":  "http://localhost:8083/actuator/health",
+                       "httpStatus":  null,
+                       "actuatorStatus":  "UNREACHABLE",
+                       "success":  false,
+                       "error":  "The property \u0027status\u0027 cannot be found on this object. Verify that the property exists."
+                   },
+                   {
+                       "name":  "room-service-1",
+                       "uri":  "http://localhost:8080/actuator/health",
+                       "httpStatus":  null,
+                       "actuatorStatus":  "UNREACHABLE",
+                       "success":  false,
+                       "error":  "The property \u0027status\u0027 cannot be found on this object. Verify that the property exists."
+                   },
+                   {
+                       "name":  "room-service-2",
+                       "uri":  "http://localhost:8084/actuator/health",
+                       "httpStatus":  null,
+                       "actuatorStatus":  "UNREACHABLE",
+                       "success":  false,
+                       "error":  "The property \u0027status\u0027 cannot be found on this object. Verify that the property exists."
+                   },
+                   {
+                       "name":  "reservation-service",
+                       "uri":  "http://localhost:8081/actuator/health",
+                       "httpStatus":  null,
+                       "actuatorStatus":  "UNREACHABLE",
+                       "success":  false,
+                       "error":  "The property \u0027status\u0027 cannot be found on this object. Verify that the property exists."
+                   },
+                   {
+                       "name":  "audit-service",
+                       "uri":  "http://localhost:8082/actuator/health",
+                       "httpStatus":  null,
+                       "actuatorStatus":  "UNREACHABLE",
+                       "success":  false,
+                       "error":  "The property \u0027status\u0027 cannot be found on this object. Verify that the property exists."
+                   }
+               ],
+    "eureka":  {
+                   "serviceIds":  [
+                                      "API-GATEWAY",
+                                      "AUDIT-SERVICE",
+                                      "AUTH-SERVICE",
+                                      "RESERVATION-SERVICE",
+                                      "ROOM-SERVICE"
+                                  ],
+                   "roomInstanceCount":  2,
+                   "missingRequiredIds":  [
+
+                                          ]
+               },
+    "readinessPassed":  false
+}

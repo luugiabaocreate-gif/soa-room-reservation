@@ -5,8 +5,14 @@ RUN mvn -B -DskipTests dependency:go-offline
 COPY src ./src
 RUN mvn -B -DskipTests package
 
-FROM eclipse-temurin:17-jre
+FROM eclipse-temurin:17-jre-jammy
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends curl \
+    && rm -rf /var/lib/apt/lists/* \
+    && mkdir -p /app \
+    && chown -R 10001:0 /app
 WORKDIR /app
-COPY --from=build /workspace/target/*.jar /app/app.jar
+COPY --from=build --chown=10001:0 /workspace/target/*.jar /app/app.jar
+USER 10001
 EXPOSE 8080
 ENTRYPOINT ["java", "-jar", "/app/app.jar"]

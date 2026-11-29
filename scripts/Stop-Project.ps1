@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Stops the Web UI process created by Start-Project and the complete Docker stack.
+Stops the complete TH8 Docker Compose deployment without deleting persistent data.
 
 .USAGE
 From the repository root:
@@ -13,30 +13,20 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 $RepositoryRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
-$WebUiPidFile = Join-Path $RepositoryRoot '.runtime\web-ui.pid'
 
 try {
-    if (Test-Path $WebUiPidFile) {
-        $processId = [int](Get-Content -Raw $WebUiPidFile)
-        $process = Get-Process -Id $processId -ErrorAction SilentlyContinue
-        if ($null -ne $process) {
-            Write-Host "Stopping Web UI process tree (PID $processId)" -ForegroundColor Cyan
-            & taskkill.exe /PID $processId /T /F *> $null
-        }
-        Remove-Item -Force $WebUiPidFile
-    }
-    else {
-        Write-Host 'No Web UI PID file found; leaving any manually started UI process untouched.' -ForegroundColor DarkGray
+    if ($null -eq (Get-Command 'docker' -ErrorAction SilentlyContinue)) {
+        throw 'Cannot find Docker CLI. Start Docker Desktop and run this command again.'
     }
 
     Set-Location $RepositoryRoot
-    Write-Host 'Stopping Docker Compose stack (data volumes are preserved)' -ForegroundColor Cyan
-    & docker compose -f docker-compose.yml -f docker-compose.th7.yml down --remove-orphans
+    Write-Host 'Stopping TH8 Docker Compose stack (named volumes are preserved)' -ForegroundColor Cyan
+    & docker compose down --remove-orphans
     if ($LASTEXITCODE -ne 0) {
         throw "Docker Compose failed with exit code $LASTEXITCODE."
     }
 
-    Write-Host 'PROJECT STOPPED. PostgreSQL/RabbitMQ volumes were not deleted.' -ForegroundColor Green
+    Write-Host 'PROJECT STOPPED. PostgreSQL and RabbitMQ volumes were not deleted.' -ForegroundColor Green
 }
 catch {
     Write-Error $_.Exception.Message

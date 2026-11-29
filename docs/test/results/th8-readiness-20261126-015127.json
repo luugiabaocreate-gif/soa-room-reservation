@@ -1,0 +1,147 @@
+﻿{
+    "recordedAt":  "2026-11-26T01:51:27.8920496+07:00",
+    "compose":  {
+                    "services":  [
+                                     {
+                                         "service":  "rabbitmq",
+                                         "state":  "running",
+                                         "health":  "healthy",
+                                         "success":  true
+                                     },
+                                     {
+                                         "service":  "room-db",
+                                         "state":  "running",
+                                         "health":  "healthy",
+                                         "success":  true
+                                     },
+                                     {
+                                         "service":  "reservation-db",
+                                         "state":  "running",
+                                         "health":  "healthy",
+                                         "success":  true
+                                     },
+                                     {
+                                         "service":  "auth-db",
+                                         "state":  "running",
+                                         "health":  "healthy",
+                                         "success":  true
+                                     },
+                                     {
+                                         "service":  "service-registry",
+                                         "state":  "running",
+                                         "health":  "healthy",
+                                         "success":  true
+                                     },
+                                     {
+                                         "service":  "auth-service",
+                                         "state":  "running",
+                                         "health":  "healthy",
+                                         "success":  true
+                                     },
+                                     {
+                                         "service":  "room-service-1",
+                                         "state":  "running",
+                                         "health":  "healthy",
+                                         "success":  true
+                                     },
+                                     {
+                                         "service":  "room-service-2",
+                                         "state":  "running",
+                                         "health":  "healthy",
+                                         "success":  true
+                                     },
+                                     {
+                                         "service":  "reservation-service",
+                                         "state":  "running",
+                                         "health":  "healthy",
+                                         "success":  true
+                                     },
+                                     {
+                                         "service":  "audit-service",
+                                         "state":  "running",
+                                         "health":  "healthy",
+                                         "success":  true
+                                     },
+                                     {
+                                         "service":  "api-gateway",
+                                         "state":  "running",
+                                         "health":  "healthy",
+                                         "success":  true
+                                     },
+                                     {
+                                         "service":  "web-ui",
+                                         "state":  "running",
+                                         "health":  "healthy",
+                                         "success":  true
+                                     }
+                                 ],
+                    "unhealthyOrMissingServices":  [
+
+                                                   ]
+                },
+    "health":  [
+                   {
+                       "name":  "service-registry",
+                       "uri":  "http://localhost:8761/actuator/health",
+                       "httpStatus":  200,
+                       "actuatorStatus":  "UP",
+                       "success":  true
+                   },
+                   {
+                       "name":  "api-gateway",
+                       "uri":  "http://localhost:8088/actuator/health",
+                       "httpStatus":  200,
+                       "actuatorStatus":  "UP",
+                       "success":  true
+                   },
+                   {
+                       "name":  "auth-service",
+                       "uri":  "http://localhost:8083/actuator/health",
+                       "httpStatus":  200,
+                       "actuatorStatus":  "UP",
+                       "success":  true
+                   },
+                   {
+                       "name":  "room-service-1",
+                       "uri":  "http://localhost:8080/actuator/health",
+                       "httpStatus":  200,
+                       "actuatorStatus":  "UP",
+                       "success":  true
+                   },
+                   {
+                       "name":  "room-service-2",
+                       "uri":  "http://localhost:8084/actuator/health",
+                       "httpStatus":  200,
+                       "actuatorStatus":  "UP",
+                       "success":  true
+                   },
+                   {
+                       "name":  "reservation-service",
+                       "uri":  "http://localhost:8081/actuator/health",
+                       "httpStatus":  200,
+                       "actuatorStatus":  "UP",
+                       "success":  true
+                   },
+                   {
+                       "name":  "audit-service",
+                       "uri":  "http://localhost:8082/actuator/health",
+                       "httpStatus":  200,
+                       "actuatorStatus":  "UP",
+                       "success":  true
+                   }
+               ],
+    "eureka":  {
+                   "serviceIds":  [
+                                      "API-GATEWAY",
+                                      "AUDIT-SERVICE",
+                                      "AUTH-SERVICE",
+                                      "RESERVATION-SERVICE",
+                                      "ROOM-SERVICE"
+                                  ],
+                   "roomInstanceCount":  2,
+                   "missingRequiredIds":  [
+
+                                          ]
+               },
+    "readinessPassed":  true
+}

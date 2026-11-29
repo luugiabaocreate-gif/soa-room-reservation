@@ -45,6 +45,8 @@ public class SecurityConfig {
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers(
+                                // Boot error dispatch must stay reachable so 5xx is not masked by denyAll().
+                                "/error",
                                 "/api/v1/auth/login",
                                 "/api/v1/auth/service-token",
                                 "/swagger-ui/**",

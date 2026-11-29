@@ -39,6 +39,9 @@ public class SecurityConfig {
                                         "Tài khoản đã đăng nhập nhưng không có quyền thực hiện thao tác này")))
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers(
+                                // Spring Boot forwards unhandled exceptions to /error. It must be
+                                // reachable, otherwise every 5xx is masked as 401 by denyAll().
+                                "/error",
                                 "/swagger-ui/**",
                                 "/swagger-ui.html",
                                 "/actuator/health",

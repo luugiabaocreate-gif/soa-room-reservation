@@ -1,12 +1,17 @@
 package vn.edu.reservationservice.common;
 
 import jakarta.servlet.http.HttpServletRequest;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.web.ErrorResponse;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.client.RestClientException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import vn.edu.reservationservice.client.RoomNotFoundException;
 import vn.edu.reservationservice.client.RoomServiceUnavailableException;
@@ -16,12 +21,15 @@ import vn.edu.reservationservice.reservation.ReservationNotFoundException;
 import vn.edu.reservationservice.reservation.RoomScheduleConflictException;
 import vn.edu.reservationservice.reservation.RoomUnavailableException;
 
+import java.net.SocketTimeoutException;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<Map<String, Object>> handleValidationError(
@@ -105,6 +113,17 @@ public class GlobalExceptionHandler {
             RoomServiceUnavailableException exception,
             HttpServletRequest request
     ) {
+        // TH2/TH6: a provider that is reachable but too slow is a timeout (504),
+        // a provider that is down or not discoverable is unavailable (503).
+        if (hasCause(exception, SocketTimeoutException.class)) {
+            return buildError(
+                    HttpStatus.GATEWAY_TIMEOUT,
+                    "ROOM_SERVICE_TIMEOUT",
+                    "Room Service phản hồi quá thời gian cho phép. Vui lòng thử lại sau.",
+                    request.getRequestURI()
+            );
+        }
+
         return buildError(
                 HttpStatus.SERVICE_UNAVAILABLE,
                 "ROOM_SERVICE_UNAVAILABLE",
@@ -166,6 +185,79 @@ public class GlobalExceptionHandler {
                 "JSON hoặc query parameter không đúng định dạng",
                 request.getRequestURI()
         );
+    }
+
+    /**
+     * Ownership checks in ReservationAccessPolicy throw AccessDeniedException
+     * from the service layer. Keep the same 403 contract as the security
+     * filter chain instead of letting the generic handler turn it into 500.
+     */
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<Map<String, Object>> handleAccessDenied(
+            AccessDeniedException exception,
+            HttpServletRequest request
+    ) {
+        return buildError(
+                HttpStatus.FORBIDDEN,
+                "ACCESS_DENIED",
+                exception.getMessage(),
+                request.getRequestURI()
+        );
+    }
+
+    /**
+     * Any downstream REST failure that was not already translated by a client
+     * (for example Auth Service unavailable while issuing a machine token).
+     */
+    @ExceptionHandler(RestClientException.class)
+    public ResponseEntity<Map<String, Object>> handleDownstreamFailure(
+            RestClientException exception,
+            HttpServletRequest request
+    ) {
+        LOGGER.error("Downstream service call failed on {}", request.getRequestURI(), exception);
+        return buildError(
+                HttpStatus.SERVICE_UNAVAILABLE,
+                "UPSTREAM_SERVICE_UNAVAILABLE",
+                "Một dịch vụ phụ thuộc đang tạm thời không phản hồi. Vui lòng thử lại sau.",
+                request.getRequestURI()
+        );
+    }
+
+    /**
+     * Last line of defence: no stack trace or internal detail reaches the client,
+     * and Spring MVC's own exceptions (404 unknown path, 405 wrong method...)
+     * keep their real status instead of becoming 500.
+     */
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<Map<String, Object>> handleUnexpected(
+            Exception exception,
+            HttpServletRequest request
+    ) {
+        if (exception instanceof ErrorResponse errorResponse) {
+            HttpStatus status = HttpStatus.resolve(errorResponse.getStatusCode().value());
+            if (status != null && status.is4xxClientError()) {
+                return buildError(status, status.name(), status.getReasonPhrase(), request.getRequestURI());
+            }
+        }
+
+        LOGGER.error("Unhandled exception on {}", request.getRequestURI(), exception);
+        return buildError(
+                HttpStatus.INTERNAL_SERVER_ERROR,
+                "INTERNAL_ERROR",
+                "Hệ thống gặp lỗi không mong muốn. Vui lòng thử lại sau.",
+                request.getRequestURI()
+        );
+    }
+
+    private static boolean hasCause(Throwable exception, Class<? extends Throwable> type) {
+        Throwable current = exception;
+        while (current != null) {
+            if (type.isInstance(current)) {
+                return true;
+            }
+            current = current.getCause() == current ? null : current.getCause();
+        }
+        return false;
     }
 
     private ResponseEntity<Map<String, Object>> buildError(

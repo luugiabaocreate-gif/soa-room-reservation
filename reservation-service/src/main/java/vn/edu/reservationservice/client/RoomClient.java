@@ -112,6 +112,10 @@ public class RoomClient {
                     .header("Authorization", "Bearer " + serviceTokenClient.roomServiceToken())
                     .retrieve()
                     .body(RoomProviderInstance.class);
+        } catch (ResourceAccessException | HttpServerErrorException exception) {
+            // TH8 DEP05: all Room instances stopped (or stale Eureka entry) must
+            // become a controlled 503/504, never an unhandled exception.
+            throw new RoomServiceUnavailableException("khám phá một Room Service instance", exception);
         } catch (IllegalStateException | IllegalArgumentException exception) {
             throw new RoomServiceUnavailableException("khám phá một Room Service instance", exception);
         }

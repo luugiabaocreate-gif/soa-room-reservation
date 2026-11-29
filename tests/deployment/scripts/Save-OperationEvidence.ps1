@@ -39,7 +39,9 @@ foreach ($name in $endpoints.Keys) {
     $uri = $endpoints[$name]
     try {
         $response = Invoke-WebRequest -UseBasicParsing -Uri $uri -TimeoutSec 8
-        $body = [string]$response.Content
+        # Actuator answers application/vnd.spring-boot.actuator.v3+json, which
+        # Windows PowerShell 5.1 returns as byte[]: decode it before reading.
+        $body = if ($response.Content -is [byte[]]) { [System.Text.Encoding]::UTF8.GetString($response.Content) } else { [string]$response.Content }
         $status = ([regex]::Match($body, '"status"\s*:\s*"(?<s>[^"]+)"')).Groups['s'].Value
         $health += [PSCustomObject]@{ service = $name; uri = $uri; httpStatus = [int]$response.StatusCode; actuatorStatus = $status; body = $body }
     }

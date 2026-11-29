@@ -11,6 +11,7 @@
 | DEP05 | All Room provider failure controlled | Stop cả 2 Room; gọi discovery probe hoặc Reservation flow; start lại một Room | 503 `ROOM_SERVICE_UNAVAILABLE`, không treo/không ghi Reservation sai; provider quay lại sau start | response/error body + Reservation/Room logs |
 | DEP06 | Persistence | Ghi lại Room/Reservation hợp lệ; restart DB/service hoặc `down` rồi `up` **không `-v`** | Record còn sau recovery | trước/sau screenshot/API response + `docker compose ps` |
 | DEP07 | Whole stack recovery | `docker compose down`; sau đó `.\Start-Project.cmd -SkipBuild` | Health/Eureka/UI phục hồi; data case DEP06 vẫn tồn tại | terminal + health + Eureka + business check |
+| CONC01 | Không đặt trùng khi request đồng thời | Gửi song song N `POST /api/v1/reservations` cùng phòng, cùng khung giờ | Đúng **1** × `201`, còn lại `409 ROOM_SCHEDULE_CONFLICT` | JSON toàn bộ response |
 
 ---
 
@@ -67,6 +68,23 @@ docker compose up -d --build
 
 **Không chạy `docker compose down -v`.** `-v` xóa named PostgreSQL volumes, biến test persistence thành test phá hủy data.
 
+## Chạy tự động DEP04–DEP07 và CONC01
+
+```powershell
+# 1. Stack phải đang healthy
+.\tests\deployment\scripts\Invoke-TH8ReadinessEvidence.ps1
+
+# 2. Chạy các case phục hồi (script tự stop/start/restart/down/up, KHÔNG bao giờ dùng -v)
+.\tests\deployment\scripts\Invoke-TH8RecoveryEvidence.ps1
+
+# Chỉ chạy một vài case:
+.\tests\deployment\scripts\Invoke-TH8RecoveryEvidence.ps1 -Cases DEP05,CONC01
+```
+
+Script ghi mỗi case thành `docs/test/results/th8-<case>-<timestamp>.json` (từng bước, HTTP status, body) và in bảng `th8-recovery-summary-<timestamp>.md`. Dán bảng đó vào mục dưới. DEP04 ghi lại cả các probe lỗi trong lúc Eureka/LoadBalancer cập nhật (`transitionErrors`), không che giấu giai đoạn chuyển tiếp.
+
+> **Ghi chú DEP05 (đã sửa):** Các evidence `th8-dep05-all-room-down-20261126-*.txt` cho thấy `401 AUTHENTICATION_REQUIRED` tại `path=/error`, tức là lỗi 5xx bị che thành 401. Nguyên nhân và cách sửa ở FA11 trong [`failure-analysis.md`](../operation/failure-analysis.md). Sau bản sửa, kết quả đúng là `503 ROOM_SERVICE_UNAVAILABLE`.
+
 ## Mẫu ghi kết quả
 
 | Mã | Thời gian | Kết quả thực tế | PASS/FAIL | Link evidence | Ghi chú nguyên nhân nếu FAIL |
@@ -78,3 +96,4 @@ docker compose up -d --build
 | DEP05 |  |  |  |  |  |
 | DEP06 |  |  |  |  |  |
 | DEP07 |  |  |  |  |  |
+| CONC01 |  |  |  |  |  |

@@ -15,6 +15,10 @@ Tài liệu này không thay log bằng phỏng đoán. Khi có lỗi, luôn the
 | FA09 | Dữ liệu “mất” sau thao tác dọn Docker | Đã dùng `down -v` hoặc xóa named volume | `docker volume ls`; lịch sử command | Named volume đã xóa thì data local không tự quay lại. Dừng stack bằng `down` không `-v`; backup trước thao tác phá hủy. |
 | FA10 | Một Room instance stop nhưng vẫn thấy trong Eureka một lúc | Eureka eviction/heartbeat có độ trễ | Dashboard, timestamp/log registration | Chờ registry cập nhật trước khi kết luận failover. Đây là đặc tính discovery, không phải bằng chứng Provider vẫn xử lý được. |
 
+| FA11 | Tắt hết Room nhưng client nhận `401 AUTHENTICATION_REQUIRED` với `path=/error` | Exception chưa được bắt bị Spring Boot forward sang `/error`; `/error` không nằm trong `permitAll` nên `denyAll()` trả 401 | Body lỗi có `path: "/error"` thay vì path API thật (evidence DEP05 ngày 26/11) | **Đã sửa:** permit `/error` ở Room/Reservation/Auth; discovery probe dịch `ResourceAccessException` thành `RoomServiceUnavailableException`; `GlobalExceptionHandler` trả `503`/`504`/`500` có cấu trúc. |
+| FA12 | Hai sinh viên cùng bấm đặt một phòng, một khung giờ → cả hai `CONFIRMED` | "Kiểm tra trùng rồi insert" chạy song song ở READ COMMITTED, không có khóa | CONC01 cho thấy nhiều hơn một `201` | **Đã sửa:** `pg_advisory_xact_lock(roomId)` trong transaction tạo Reservation; request cùng phòng xếp hàng, phòng khác không bị ảnh hưởng. Kiểm chứng bằng CONC01. |
+| FA13 | Room Service chậm (chưa chết) | Read timeout 3 giây của RestClient | Body `ROOM_SERVICE_TIMEOUT` | Trả `504 Gateway Timeout`, phân biệt với `503` (không có Provider). |
+
 ## Quy trình 5 phút khi demo lỗi
 
 ```powershell

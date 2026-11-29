@@ -290,6 +290,34 @@ services:
     logging: *default-logging
     networks: [soa-network]
 
+  # TH2 alternative-framework Consumer (Node.js + Express). Opt-in profile so the
+  # default TH8 stack stays exactly 12 services:
+  #   docker compose --profile th2-compare up -d --build room-lookup-express
+  room-lookup-express:
+    build: ./room-lookup-express
+    profiles: ["th2-compare"]
+    depends_on:
+      room-service-1:
+        condition: service_healthy
+      room-service-2:
+        condition: service_healthy
+    environment:
+      PORT: 8090
+      EUREKA_URL: http://service-registry:8761/eureka
+      ROOM_SERVICE_ID: ROOM-SERVICE
+      ROOM_SERVICE_TIMEOUT_MS: 3000
+    ports:
+      - "${ROOM_LOOKUP_EXPRESS_PORT:-8090}:8090"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8090/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+    logging: *default-logging
+    networks: [soa-network]
+
 volumes:
   rabbitmq_data:
   room_db_data:

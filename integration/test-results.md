@@ -30,7 +30,7 @@ I01 → I02 → I03 → I04 → I05 → I06
 | I04 | Provider returns Room that is not `AVAILABLE`. | 409 `ROOM_NOT_AVAILABLE`; no new Reservation. | **Đạt** — 409 `ROOM_NOT_AVAILABLE`. |
 | I05 | Consumer detects same Room/time after Provider validation. | 409 `ROOM_SCHEDULE_CONFLICT`; no second Reservation. | **Đạt** — 409 `ROOM_SCHEDULE_CONFLICT`; duplicate slot bị từ chối. |
 | I06 | No user JWT reaches Consumer. | 401 `AUTHENTICATION_REQUIRED`; no Provider call. | **Đạt** — 401 `AUTHENTICATION_REQUIRED`. |
-| M01 | Provider unavailable: set `ROOM_SERVICE_BASE_URL=http://localhost:8099`, restart only Reservation Service, then repeat a valid create. | Retry then 503 `ROOM_SERVICE_UNAVAILABLE`; no new Reservation. | Chưa chạy trong bộ I01–I06; manual resilience case tùy chọn. |
+| M01 | Provider unavailable: set `ROOM_SERVICE_BASE_URL=http://localhost:8099`, restart only Reservation Service, then repeat a valid create. | Retry then 503 `ROOM_SERVICE_UNAVAILABLE`; no new Reservation. | **Đạt** — được kiểm thử tự động ở TH8 (DEP05: 503 `ROOM_SERVICE_UNAVAILABLE`, số Reservation không đổi; xem `docs/testing/operation-test.md`) và ở TH9-10 (TC-FAIL-01; xem `docs/testing/th9-10/`). |
 | M02 | After I02 201, check Audit terminal. | `reservation.confirmed` received. | Chứng cứ terminal Audit được giữ riêng; không suy diễn chỉ từ status I02. |
 
 ## Kết luận I01–I06

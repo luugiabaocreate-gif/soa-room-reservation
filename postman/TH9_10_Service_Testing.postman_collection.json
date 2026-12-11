@@ -1,0 +1,1499 @@
+{
+  "info": {
+    "name": "TH9-10 Service Testing - SOA Room Reservation",
+    "description": "Bộ kiểm thử TH9-10: API, Business, Integration, Negative, request lặp, Monitoring, Correlation ID, Failure và Recovery.\n\nCách chạy: Chạy thư mục 0 trước, sau đó chạy lần lượt các thư mục 1-6 (có thể dùng Collection Runner cho thư mục 0-6). Thư mục 7 chạy tay vì phải dừng và khởi động lại container.\n\nĐiều kiện: 12 container healthy, đã build bản TH9-10 (docker compose up -d --build). Mã test case khớp với docs/testing/th9-10/test-cases.md.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Mỗi request nhận một khung giờ tương lai ngẫu nhiên để các lần chạy không trùng nhau.",
+          "function pad(n) { return String(n).padStart(2, '0'); }",
+          "function fmt(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':00'; }",
+          "var start = new Date();",
+          "start.setDate(start.getDate() + 400 + Math.floor(Math.random() * 3000));",
+          "start.setHours(7 + Math.floor(Math.random() * 10), 0, 0, 0);",
+          "var end = new Date(start.getTime() + 60 * 60 * 1000);",
+          "pm.collectionVariables.set('newStart', fmt(start));",
+          "pm.collectionVariables.set('newEnd', fmt(end));",
+          "pm.collectionVariables.set('newOverlapStart', fmt(new Date(start.getTime() + 30 * 60 * 1000)));",
+          "pm.collectionVariables.set('newOverlapEnd', fmt(new Date(start.getTime() + 90 * 60 * 1000)));",
+          "var past = new Date();",
+          "past.setDate(past.getDate() - 1);",
+          "past.setHours(9, 0, 0, 0);",
+          "pm.collectionVariables.set('pastStart', fmt(past));",
+          "pm.collectionVariables.set('pastEnd', fmt(new Date(past.getTime() + 60 * 60 * 1000)));"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "gatewayUrl",
+      "value": "http://localhost:8088"
+    },
+    {
+      "key": "reservationUrl",
+      "value": "http://localhost:8081"
+    },
+    {
+      "key": "demoPassword",
+      "value": "DemoPassword123!"
+    }
+  ],
+  "item": [
+    {
+      "name": "0. Chuẩn bị (chạy trước tiên)",
+      "item": [
+        {
+          "name": "Đăng nhập student01",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "pm.collectionVariables.set('student01Token', pm.response.json().accessToken);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{gatewayUrl}}/api/v1/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"student01\",\n  \"password\": \"{{demoPassword}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Đăng nhập student02",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "pm.collectionVariables.set('student02Token', pm.response.json().accessToken);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{gatewayUrl}}/api/v1/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"student02\",\n  \"password\": \"{{demoPassword}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Đăng nhập roommanager01",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "pm.collectionVariables.set('managerToken', pm.response.json().accessToken);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{gatewayUrl}}/api/v1/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"roommanager01\",\n  \"password\": \"{{demoPassword}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Đăng nhập admin01",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "pm.collectionVariables.set('adminToken', pm.response.json().accessToken);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{gatewayUrl}}/api/v1/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin01\",\n  \"password\": \"{{demoPassword}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Chọn một phòng AVAILABLE",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "var room = pm.response.json().content[0];",
+                  "pm.test('có ít nhất một phòng AVAILABLE', function () { pm.expect(room).to.be.an('object'); });",
+                  "pm.collectionVariables.set('roomId', room.id);",
+                  "pm.collectionVariables.set('overCapacity', room.capacity + 1);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student01Token}}"
+              }
+            ],
+            "url": "{{gatewayUrl}}/api/v2/rooms?status=AVAILABLE&minCapacity=12&page=0&size=1&sort=id,asc"
+          }
+        },
+        {
+          "name": "Chọn một phòng MAINTENANCE",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "var rooms = pm.response.json().content;",
+                  "pm.test('có ít nhất một phòng MAINTENANCE', function () { pm.expect(rooms.length).to.be.above(0); });",
+                  "if (rooms.length > 0) { pm.collectionVariables.set('maintenanceRoomId', rooms[0].id); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student01Token}}"
+              }
+            ],
+            "url": "{{gatewayUrl}}/api/v2/rooms?status=MAINTENANCE&page=0&size=1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "1. API Testing",
+      "item": [
+        {
+          "name": "TC-API-01 Đăng nhập hợp lệ",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('có accessToken', function () { pm.expect(pm.response.json().accessToken).to.be.a('string').and.not.empty; });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{gatewayUrl}}/api/v1/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"student01\",\n  \"password\": \"{{demoPassword}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "TC-API-02 Danh sách phòng AVAILABLE",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "var content = pm.response.json().content;",
+                  "pm.test('có phòng và mọi phòng đều AVAILABLE', function () { pm.expect(content.length).to.be.above(0); content.forEach(function (r) { pm.expect(r.status).to.eql('AVAILABLE'); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student01Token}}"
+              }
+            ],
+            "url": "{{gatewayUrl}}/api/v2/rooms?status=AVAILABLE&page=0&size=5"
+          }
+        },
+        {
+          "name": "TC-API-03 Chi tiết một phòng",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('đủ id, code, capacity, status', function () { pm.expect(pm.response.json()).to.include.keys('id', 'code', 'capacity', 'status'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student01Token}}"
+              }
+            ],
+            "url": "{{gatewayUrl}}/api/v1/rooms/{{roomId}}"
+          }
+        },
+        {
+          "name": "TC-API-04 Truy vấn đăng ký có phân trang",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('có content và totalElements', function () { pm.expect(pm.response.json()).to.include.keys('content', 'totalElements'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student01Token}}"
+              }
+            ],
+            "url": "{{gatewayUrl}}/api/v2/reservations?page=0&size=5"
+          }
+        },
+        {
+          "name": "TC-API-05 Không có JWT",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401', function () { pm.response.to.have.status(401); });",
+                  "pm.test('code AUTHENTICATION_REQUIRED', function () { pm.expect(pm.response.json().code).to.eql('AUTHENTICATION_REQUIRED'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{gatewayUrl}}/api/v1/reservations"
+          }
+        },
+        {
+          "name": "TC-API-06 Sai vai trò (ROOM_MANAGER tạo đăng ký)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403', function () { pm.response.to.have.status(403); });",
+                  "pm.test('code ACCESS_DENIED', function () { pm.expect(pm.response.json().code).to.eql('ACCESS_DENIED'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{managerToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{gatewayUrl}}/api/v1/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"roomId\": {{roomId}},\n  \"requesterId\": \"STUDENT-001\",\n  \"requesterName\": \"Student One\",\n  \"purpose\": \"TH9-10 TC-API-06\",\n  \"startTime\": \"{{newStart}}\",\n  \"endTime\": \"{{newEnd}}\",\n  \"attendeeCount\": 10\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Business Testing",
+      "item": [
+        {
+          "name": "TC-BUS-01 Đăng ký phòng hợp lệ",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('bus1Start', pm.collectionVariables.get('newStart'));",
+                  "pm.collectionVariables.set('bus1End', pm.collectionVariables.get('newEnd'));",
+                  "pm.collectionVariables.set('bus1OverlapStart', pm.collectionVariables.get('newOverlapStart'));",
+                  "pm.collectionVariables.set('bus1OverlapEnd', pm.collectionVariables.get('newOverlapEnd'));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', function () { pm.response.to.have.status(201); });",
+                  "var body = pm.response.json();",
+                  "pm.test('status CONFIRMED', function () { pm.expect(body.status).to.eql('CONFIRMED'); });",
+                  "pm.test('requesterId lấy từ JWT, không lấy từ body', function () { pm.expect(body.requesterId).to.eql('STUDENT-001'); });",
+                  "pm.collectionVariables.set('bus1Id', body.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student01Token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{gatewayUrl}}/api/v1/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"roomId\": {{roomId}},\n  \"requesterId\": \"SPOOFED-999\",\n  \"requesterName\": \"Spoofed Name\",\n  \"purpose\": \"TH9-10 TC-BUS-01\",\n  \"startTime\": \"{{bus1Start}}\",\n  \"endTime\": \"{{bus1End}}\",\n  \"attendeeCount\": 10\n}"
+            }
+          }
+        },
+        {
+          "name": "TC-BUS-02a student01 thấy đăng ký của mình",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "var id = Number(pm.collectionVariables.get('bus1Id'));",
+                  "var mine = pm.response.json().filter(function (r) { return r.id === id; });",
+                  "pm.test('tìm thấy và đang CONFIRMED', function () { pm.expect(mine.length).to.eql(1); pm.expect(mine[0].status).to.eql('CONFIRMED'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student01Token}}"
+              }
+            ],
+            "url": "{{gatewayUrl}}/api/v1/reservations"
+          }
+        },
+        {
+          "name": "TC-BUS-02b student02 không thấy đăng ký của người khác",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "var id = Number(pm.collectionVariables.get('bus1Id'));",
+                  "pm.test('không thấy', function () { pm.expect(pm.response.json().filter(function (r) { return r.id === id; }).length).to.eql(0); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student02Token}}"
+              }
+            ],
+            "url": "{{gatewayUrl}}/api/v1/reservations"
+          }
+        },
+        {
+          "name": "TC-BUS-03 Trùng khung giờ với người khác",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409', function () { pm.response.to.have.status(409); });",
+                  "pm.test('code ROOM_SCHEDULE_CONFLICT', function () { pm.expect(pm.response.json().code).to.eql('ROOM_SCHEDULE_CONFLICT'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student02Token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{gatewayUrl}}/api/v1/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"roomId\": {{roomId}},\n  \"requesterId\": \"STUDENT-001\",\n  \"requesterName\": \"Student One\",\n  \"purpose\": \"TH9-10 TC-BUS-03\",\n  \"startTime\": \"{{bus1OverlapStart}}\",\n  \"endTime\": \"{{bus1OverlapEnd}}\",\n  \"attendeeCount\": 10\n}"
+            }
+          }
+        },
+        {
+          "name": "TC-BUS-04 Vượt sức chứa",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409', function () { pm.response.to.have.status(409); });",
+                  "pm.test('code ROOM_NOT_AVAILABLE', function () { pm.expect(pm.response.json().code).to.eql('ROOM_NOT_AVAILABLE'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student01Token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{gatewayUrl}}/api/v1/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"roomId\": {{roomId}},\n  \"requesterId\": \"STUDENT-001\",\n  \"requesterName\": \"Student One\",\n  \"purpose\": \"TH9-10 TC-BUS-04\",\n  \"startTime\": \"{{newStart}}\",\n  \"endTime\": \"{{newEnd}}\",\n  \"attendeeCount\": {{overCapacity}}\n}"
+            }
+          }
+        },
+        {
+          "name": "TC-BUS-05 Người khác hủy đăng ký",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403', function () { pm.response.to.have.status(403); });",
+                  "pm.test('code ACCESS_DENIED', function () { pm.expect(pm.response.json().code).to.eql('ACCESS_DENIED'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student02Token}}"
+              }
+            ],
+            "url": "{{gatewayUrl}}/api/v1/reservations/{{bus1Id}}/cancel"
+          }
+        },
+        {
+          "name": "TC-BUS-06 Chủ đăng ký hủy",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('status CANCELLED', function () { pm.expect(pm.response.json().status).to.eql('CANCELLED'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student01Token}}"
+              }
+            ],
+            "url": "{{gatewayUrl}}/api/v1/reservations/{{bus1Id}}/cancel"
+          }
+        },
+        {
+          "name": "TC-BUS-07 Hủy lần thứ hai",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409', function () { pm.response.to.have.status(409); });",
+                  "pm.test('code RESERVATION_NOT_CANCELLABLE', function () { pm.expect(pm.response.json().code).to.eql('RESERVATION_NOT_CANCELLABLE'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student01Token}}"
+              }
+            ],
+            "url": "{{gatewayUrl}}/api/v1/reservations/{{bus1Id}}/cancel"
+          }
+        },
+        {
+          "name": "TC-BUS-08 Đặt lại khung giờ đã được giải phóng",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', function () { pm.response.to.have.status(201); });",
+                  "pm.test('status CONFIRMED', function () { pm.expect(pm.response.json().status).to.eql('CONFIRMED'); });",
+                  "pm.collectionVariables.set('bus8Id', pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student02Token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{gatewayUrl}}/api/v1/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"roomId\": {{roomId}},\n  \"requesterId\": \"STUDENT-001\",\n  \"requesterName\": \"Student One\",\n  \"purpose\": \"TH9-10 TC-BUS-08\",\n  \"startTime\": \"{{bus1Start}}\",\n  \"endTime\": \"{{bus1End}}\",\n  \"attendeeCount\": 10\n}"
+            }
+          }
+        },
+        {
+          "name": "Dọn dẹp: Hủy đăng ký của TC-BUS-08",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student02Token}}"
+              }
+            ],
+            "url": "{{gatewayUrl}}/api/v1/reservations/{{bus8Id}}/cancel"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Integration Testing (Consumer Reservation - Provider Room)",
+      "item": [
+        {
+          "name": "TC-INT-01 / TC-TRACE-01 Provider trả phòng hợp lệ, có Correlation ID",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('traceId', 'th910-postman-' + Date.now());"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', function () { pm.response.to.have.status(201); });",
+                  "pm.test('status CONFIRMED', function () { pm.expect(pm.response.json().status).to.eql('CONFIRMED'); });",
+                  "pm.test('response trả lại đúng X-Correlation-Id', function () { pm.expect(pm.response.headers.get('X-Correlation-Id')).to.eql(pm.collectionVariables.get('traceId')); });",
+                  "pm.collectionVariables.set('int1Id', pm.response.json().id);",
+                  "console.log('Correlation ID để tìm trong log: ' + pm.collectionVariables.get('traceId'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student01Token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{traceId}}"
+              }
+            ],
+            "url": "{{gatewayUrl}}/api/v1/reservations",
+            "description": "Sau khi gửi, tìm Correlation ID này trong log của hai dịch vụ:\n\ndocker compose logs reservation-service room-service-1 room-service-2 audit-service | findstr <traceId>",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"roomId\": {{roomId}},\n  \"requesterId\": \"STUDENT-001\",\n  \"requesterName\": \"Student One\",\n  \"purpose\": \"TH9-10 TC-INT-01\",\n  \"startTime\": \"{{newStart}}\",\n  \"endTime\": \"{{newEnd}}\",\n  \"attendeeCount\": 10\n}"
+            }
+          }
+        },
+        {
+          "name": "Dọn dẹp: Hủy đăng ký của TC-INT-01",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student01Token}}"
+              }
+            ],
+            "url": "{{gatewayUrl}}/api/v1/reservations/{{int1Id}}/cancel"
+          }
+        },
+        {
+          "name": "TC-INT-02 Provider trả 404 (phòng không tồn tại)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404', function () { pm.response.to.have.status(404); });",
+                  "pm.test('code ROOM_NOT_FOUND', function () { pm.expect(pm.response.json().code).to.eql('ROOM_NOT_FOUND'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student01Token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{gatewayUrl}}/api/v1/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"roomId\": 999999,\n  \"requesterId\": \"STUDENT-001\",\n  \"requesterName\": \"Student One\",\n  \"purpose\": \"TH9-10 TC-INT-02\",\n  \"startTime\": \"{{newStart}}\",\n  \"endTime\": \"{{newEnd}}\",\n  \"attendeeCount\": 10\n}"
+            }
+          }
+        },
+        {
+          "name": "TC-INT-03 Provider trả phòng MAINTENANCE",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409', function () { pm.response.to.have.status(409); });",
+                  "pm.test('code ROOM_NOT_AVAILABLE', function () { pm.expect(pm.response.json().code).to.eql('ROOM_NOT_AVAILABLE'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student01Token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{gatewayUrl}}/api/v1/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"roomId\": {{maintenanceRoomId}},\n  \"requesterId\": \"STUDENT-001\",\n  \"requesterName\": \"Student One\",\n  \"purpose\": \"TH9-10 TC-INT-03\",\n  \"startTime\": \"{{newStart}}\",\n  \"endTime\": \"{{newEnd}}\",\n  \"attendeeCount\": 1\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Negative Testing",
+      "item": [
+        {
+          "name": "TC-NEG-01 Thiếu startTime",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', function () { pm.response.to.have.status(400); });",
+                  "pm.test('code VALIDATION_ERROR', function () { pm.expect(pm.response.json().code).to.eql('VALIDATION_ERROR'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student01Token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{gatewayUrl}}/api/v1/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"roomId\": {{roomId}},\n  \"requesterId\": \"STUDENT-001\",\n  \"requesterName\": \"Student One\",\n  \"purpose\": \"TH9-10 TC-NEG-01\",\n  \"endTime\": \"{{newEnd}}\",\n  \"attendeeCount\": 10\n}"
+            }
+          }
+        },
+        {
+          "name": "TC-NEG-02 Kết thúc trước bắt đầu",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', function () { pm.response.to.have.status(400); });",
+                  "pm.test('code INVALID_RESERVATION_TIME', function () { pm.expect(pm.response.json().code).to.eql('INVALID_RESERVATION_TIME'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student01Token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{gatewayUrl}}/api/v1/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"roomId\": {{roomId}},\n  \"requesterId\": \"STUDENT-001\",\n  \"requesterName\": \"Student One\",\n  \"purpose\": \"TH9-10 TC-NEG-02\",\n  \"startTime\": \"{{newEnd}}\",\n  \"endTime\": \"{{newStart}}\",\n  \"attendeeCount\": 10\n}"
+            }
+          }
+        },
+        {
+          "name": "TC-NEG-03 Thời gian đã qua",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', function () { pm.response.to.have.status(400); });",
+                  "pm.test('code INVALID_RESERVATION_TIME', function () { pm.expect(pm.response.json().code).to.eql('INVALID_RESERVATION_TIME'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student01Token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{gatewayUrl}}/api/v1/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"roomId\": {{roomId}},\n  \"requesterId\": \"STUDENT-001\",\n  \"requesterName\": \"Student One\",\n  \"purpose\": \"TH9-10 TC-NEG-03\",\n  \"startTime\": \"{{pastStart}}\",\n  \"endTime\": \"{{pastEnd}}\",\n  \"attendeeCount\": 10\n}"
+            }
+          }
+        },
+        {
+          "name": "TC-NEG-04 JSON sai định dạng",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', function () { pm.response.to.have.status(400); });",
+                  "pm.test('code INVALID_REQUEST_FORMAT', function () { pm.expect(pm.response.json().code).to.eql('INVALID_REQUEST_FORMAT'); });",
+                  "pm.test('không lộ stack trace', function () { pm.expect(pm.response.text()).to.not.include('Exception'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student01Token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{gatewayUrl}}/api/v1/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"roomId\": 1, \"startTime\": "
+            }
+          }
+        },
+        {
+          "name": "TC-NEG-05 Số người bằng 0",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', function () { pm.response.to.have.status(400); });",
+                  "pm.test('code VALIDATION_ERROR', function () { pm.expect(pm.response.json().code).to.eql('VALIDATION_ERROR'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student01Token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{gatewayUrl}}/api/v1/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"roomId\": {{roomId}},\n  \"requesterId\": \"STUDENT-001\",\n  \"requesterName\": \"Student One\",\n  \"purpose\": \"TH9-10 TC-NEG-05\",\n  \"startTime\": \"{{newStart}}\",\n  \"endTime\": \"{{newEnd}}\",\n  \"attendeeCount\": 0\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Request lặp (Kịch bản 5)",
+      "item": [
+        {
+          "name": "TC-DUP-01a Gửi request lần 1",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('dupStart', pm.collectionVariables.get('newStart'));",
+                  "pm.collectionVariables.set('dupEnd', pm.collectionVariables.get('newEnd'));",
+                  "pm.collectionVariables.set('dupOverlapStart', pm.collectionVariables.get('newOverlapStart'));",
+                  "pm.collectionVariables.set('dupOverlapEnd', pm.collectionVariables.get('newOverlapEnd'));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', function () { pm.response.to.have.status(201); });",
+                  "pm.collectionVariables.set('dupId', pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student01Token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{gatewayUrl}}/api/v1/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"roomId\": {{roomId}},\n  \"requesterId\": \"STUDENT-001\",\n  \"requesterName\": \"Student One\",\n  \"purpose\": \"TH9-10 TC-DUP-01\",\n  \"startTime\": \"{{dupStart}}\",\n  \"endTime\": \"{{dupEnd}}\",\n  \"attendeeCount\": 10\n}"
+            }
+          }
+        },
+        {
+          "name": "TC-DUP-01b Gửi lại đúng request đó",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409', function () { pm.response.to.have.status(409); });",
+                  "pm.test('code ROOM_SCHEDULE_CONFLICT', function () { pm.expect(pm.response.json().code).to.eql('ROOM_SCHEDULE_CONFLICT'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student01Token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{gatewayUrl}}/api/v1/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"roomId\": {{roomId}},\n  \"requesterId\": \"STUDENT-001\",\n  \"requesterName\": \"Student One\",\n  \"purpose\": \"TH9-10 TC-DUP-01\",\n  \"startTime\": \"{{dupStart}}\",\n  \"endTime\": \"{{dupEnd}}\",\n  \"attendeeCount\": 10\n}"
+            }
+          }
+        },
+        {
+          "name": "Dọn dẹp: Hủy đăng ký của TC-DUP-01",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student01Token}}"
+              }
+            ],
+            "url": "{{gatewayUrl}}/api/v1/reservations/{{dupId}}/cancel"
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Monitoring và Correlation ID",
+      "item": [
+        {
+          "name": "TC-MON-01a Reservation /actuator/health",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('status UP', function () { pm.expect(pm.response.json().status).to.eql('UP'); });",
+                  "pm.test('không lộ chi tiết nội bộ', function () { pm.expect(pm.response.json()).to.not.have.any.keys('components', 'details'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{reservationUrl}}/actuator/health"
+          }
+        },
+        {
+          "name": "TC-MON-01b Reservation /actuator/health/liveness",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('status UP', function () { pm.expect(pm.response.json().status).to.eql('UP'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{reservationUrl}}/actuator/health/liveness"
+          }
+        },
+        {
+          "name": "TC-MON-01c Reservation /actuator/health/readiness",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('status UP', function () { pm.expect(pm.response.json().status).to.eql('UP'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{reservationUrl}}/actuator/health/readiness"
+          }
+        },
+        {
+          "name": "TC-MON-02a metrics không có JWT",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401', function () { pm.response.to.have.status(401); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{reservationUrl}}/actuator/metrics"
+          }
+        },
+        {
+          "name": "TC-MON-02b metrics bằng JWT sinh viên",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403', function () { pm.response.to.have.status(403); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student01Token}}"
+              }
+            ],
+            "url": "{{reservationUrl}}/actuator/metrics"
+          }
+        },
+        {
+          "name": "TC-MON-02c metrics bằng JWT ADMIN",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('có chỉ số http.server.requests', function () { pm.expect(pm.response.json().names).to.include('http.server.requests'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{reservationUrl}}/actuator/metrics"
+          }
+        },
+        {
+          "name": "TC-MON-02d Thời gian xử lý request (ADMIN)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{reservationUrl}}/actuator/metrics/http.server.requests"
+          }
+        },
+        {
+          "name": "TC-MON-02e env không được phơi ra",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('không trả 200', function () { pm.expect(pm.response.code).to.not.eql(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{reservationUrl}}/actuator/env"
+          }
+        },
+        {
+          "name": "TC-TRACE-02 Hệ thống tự sinh Correlation ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('X-Correlation-Id là UUID', function () { pm.expect(pm.response.headers.get('X-Correlation-Id')).to.match(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student01Token}}"
+              }
+            ],
+            "url": "{{gatewayUrl}}/api/v2/reservations?page=0&size=1"
+          }
+        },
+        {
+          "name": "TC-TRACE-03 Correlation ID không hợp lệ bị thay thế",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('ID trả về là UUID mới', function () { pm.expect(pm.response.headers.get('X-Correlation-Id')).to.match(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student01Token}}"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "bad id ERROR forged=line"
+              }
+            ],
+            "url": "{{gatewayUrl}}/api/v2/reservations?page=0&size=1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Failure và Recovery (chạy tay từng request, KHÔNG chạy bằng Runner)",
+      "description": "Các request này cần thay đổi trạng thái container trước khi gửi. Script tests/th9-10/Invoke-TH910Evidence.ps1 tự động hóa toàn bộ; thư mục này dùng khi muốn trình diễn bằng tay.",
+      "item": [
+        {
+          "name": "TC-FAIL-01 Gửi khi cả hai Room đã dừng",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('failStart', pm.collectionVariables.get('newStart'));",
+                  "pm.collectionVariables.set('failEnd', pm.collectionVariables.get('newEnd'));",
+                  "pm.collectionVariables.set('failOverlapStart', pm.collectionVariables.get('newOverlapStart'));",
+                  "pm.collectionVariables.set('failOverlapEnd', pm.collectionVariables.get('newOverlapEnd'));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 503 hoặc 504', function () { pm.expect(pm.response.code).to.be.oneOf([503, 504]); });",
+                  "pm.test('mã lỗi ROOM_SERVICE_*', function () { pm.expect(pm.response.json().code).to.match(/^ROOM_SERVICE_/); });",
+                  "pm.test('không chờ vô hạn (dưới 30 giây)', function () { pm.expect(pm.response.responseTime).to.be.below(30000); });",
+                  "pm.test('không lộ stack trace', function () { pm.expect(pm.response.text()).to.not.include('Exception'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student01Token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{gatewayUrl}}/api/v1/reservations",
+            "description": "Trước khi gửi: docker compose stop room-service-1 room-service-2",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"roomId\": {{roomId}},\n  \"requesterId\": \"STUDENT-001\",\n  \"requesterName\": \"Student One\",\n  \"purpose\": \"TH9-10 TC-FAIL-01\",\n  \"startTime\": \"{{failStart}}\",\n  \"endTime\": \"{{failEnd}}\",\n  \"attendeeCount\": 10\n}"
+            }
+          }
+        },
+        {
+          "name": "TC-REC-01 Gửi lại sau khi Room chạy lại",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', function () { pm.response.to.have.status(201); });",
+                  "pm.collectionVariables.set('recId', pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student01Token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{gatewayUrl}}/api/v1/reservations",
+            "description": "Trước khi gửi: docker compose start room-service-1 room-service-2, chờ healthy rồi chờ thêm 30-90 giây để Eureka cập nhật. Nếu nhận 401 thì chạy lại request đăng nhập student01.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"roomId\": {{roomId}},\n  \"requesterId\": \"STUDENT-001\",\n  \"requesterName\": \"Student One\",\n  \"purpose\": \"TH9-10 TC-REC-01\",\n  \"startTime\": \"{{failStart}}\",\n  \"endTime\": \"{{failEnd}}\",\n  \"attendeeCount\": 10\n}"
+            }
+          }
+        },
+        {
+          "name": "Dọn dẹp: Hủy đăng ký của TC-REC-01",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student01Token}}"
+              }
+            ],
+            "url": "{{gatewayUrl}}/api/v1/reservations/{{recId}}/cancel"
+          }
+        },
+        {
+          "name": "TC-FAIL-02 Gửi khi Room phản hồi chậm 5 giây",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 504', function () { pm.response.to.have.status(504); });",
+                  "pm.test('code ROOM_SERVICE_TIMEOUT', function () { pm.expect(pm.response.json().code).to.eql('ROOM_SERVICE_TIMEOUT'); });",
+                  "pm.test('khoảng 10 giây: 3 lần gọi, mỗi lần tối đa 3 giây', function () { pm.expect(pm.response.responseTime).to.be.within(3000, 30000); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student01Token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{gatewayUrl}}/api/v1/reservations",
+            "description": "Trước khi gửi: docker compose -f docker-compose.yml -f docker-compose.th9-slow-provider.yml up -d --no-deps room-service-1 room-service-2 rồi chờ healthy và 30-90 giây.\nSau khi xong: docker compose up -d --no-deps room-service-1 room-service-2",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"roomId\": {{roomId}},\n  \"requesterId\": \"STUDENT-001\",\n  \"requesterName\": \"Student One\",\n  \"purpose\": \"TH9-10 TC-FAIL-02\",\n  \"startTime\": \"{{newStart}}\",\n  \"endTime\": \"{{newEnd}}\",\n  \"attendeeCount\": 10\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

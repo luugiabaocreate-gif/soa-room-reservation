@@ -131,12 +131,22 @@ Giới hạn hiện tại: API Gateway chuyển tiếp header nhưng tự nó ch
 
 TC-PERF-01 gửi tuần tự 10 request đăng ký và 10 request truy vấn, rồi đối chiếu thời gian đo ở client với `durationMs` trong log của Reservation. Đây là phép đo chức năng và vận hành cơ bản với 20 request, không phải kiểm thử tải.
 
+Kết quả của lần chạy 20261211-211716:
+
+| Phép đo | Số request | Thành công | Nhỏ nhất | Trung bình | p95 | Lớn nhất |
+|---|---|---|---|---|---|---|
+| Tạo đăng ký, đo ở client | 10 | 10 (HTTP 201) | 23 ms | 29 ms | 40 ms | 40 ms |
+| Truy vấn đăng ký, đo ở client | 10 | 10 (HTTP 200) | 15 ms | 22 ms | 32 ms | 32 ms |
+| `durationMs` trong log của Reservation | 20 dòng | | 9 ms | 19 ms | 26 ms | 35 ms |
+
+Không có request nào từ 1000 ms trở lên. Thời gian đo ở client lớn hơn thời gian trong log của Reservation vài mili giây, phần chênh là đoạn đi qua API Gateway và mạng.
+
 ## 6. Tình trạng dịch vụ khi dừng và khi khởi động lại
 
 | Thao tác | Quan sát được | Test case |
 |---|---|---|
 | Dừng cả hai Room | Container Reservation vẫn `healthy`, `/actuator/health` của Reservation vẫn 200, nhưng đăng ký trả 503 | TC-FAIL-01 |
-| Khởi động lại Room | Container `healthy` trước, nghiệp vụ sẵn sàng sau đó một khoảng do Eureka cập nhật theo chu kỳ | TC-REC-01 |
+| Khởi động lại Room | Container `healthy` trước (30 giây), nghiệp vụ sẵn sàng sau đó một khoảng do Eureka cập nhật theo chu kỳ (thêm 34 giây ở lần chạy 20261211-211716) | TC-REC-01 |
 | Dừng Audit | Đăng ký vẫn 201; sự kiện chờ trong hàng đợi | TC-FAIL-03 |
 | Khởi động lại Audit | Log Audit xuất hiện sự kiện của đăng ký đã tạo lúc nó dừng | TC-REC-03 |
 | Dừng `reservation-db` | Liveness 200, readiness 503 | TC-MON-03 |
@@ -148,8 +158,8 @@ Ba mức trạng thái cần phân biệt khi đọc các kết quả trên: Con
 
 | Kịch bản | Dấu hiệu ở response | Dấu hiệu trong log Consumer (Reservation) | Dấu hiệu trong log Provider | Kết luận về nguyên nhân | Cách xử lý |
 |---|---|---|---|---|---|
-| L1. Cả hai Room dừng (TC-FAIL-01) | 503 `ROOM_SERVICE_UNAVAILABLE` sau vài giây | `Calling Room Service to verify roomId=` lặp lại, mỗi lần kèm `Room Service call failed ... ResourceAccessException`, cuối cùng `Room Service remains unavailable after all retry attempts` | Log Room dừng ở các dòng tắt ứng dụng, không có request nào mang cùng `cid` | Lỗi ở Provider (không kết nối được), không phải ở Reservation hay Auth | Khởi động lại Room; Consumer đã tự bảo vệ: Không treo, không ghi dữ liệu |
-| L2. Room chậm 5 giây (TC-FAIL-02) | 504 `ROOM_SERVICE_TIMEOUT` sau khoảng 10 giây | Ba dòng `Room Service call failed ... after ~3000 ms`, rồi `remains unavailable` | Có dòng `TEST-ONLY: delaying ...` và `Slow request completed ... status=200 durationMs≈5000` với cùng `cid` | Provider vẫn hoạt động nhưng chậm hơn timeout 3 giây của Consumer | Consumer cắt request theo timeout; hướng mở rộng là Circuit Breaker hoặc không retry khi read timeout |
+| L1. Cả hai Room dừng (TC-FAIL-01) | 503 `ROOM_SERVICE_UNAVAILABLE` sau 8 đến 19 giây (hai lần đo) | `Calling Room Service to verify roomId=` lặp lại, mỗi lần kèm `Room Service call failed ... ResourceAccessException`, cuối cùng `Room Service remains unavailable after all retry attempts` | Log Room dừng ở các dòng tắt ứng dụng, không có request nào mang cùng `cid` | Lỗi ở Provider (không kết nối được), không phải ở Reservation hay Auth | Khởi động lại Room; Consumer đã tự bảo vệ: Không treo, không ghi dữ liệu |
+| L2. Room chậm 5 giây (TC-FAIL-02) | 504 `ROOM_SERVICE_TIMEOUT` sau 19 giây | Ba dòng `Room Service call failed ... after ~6000 ms` (mỗi lần thử gồm hai lời gọi 3 giây tới hai instance), rồi `remains unavailable` | Sáu dòng `TEST-ONLY: delaying ...`, ba dòng ở mỗi instance, và `Slow request completed ... status=200 durationMs≈5000` với cùng `cid` | Provider vẫn hoạt động nhưng chậm hơn timeout 3 giây của Consumer | Consumer cắt request theo timeout; hướng mở rộng là bỏ một lớp retry, hoặc Circuit Breaker |
 | L3. Phòng không tồn tại (TC-INT-02) | 404 `ROOM_NOT_FOUND` ngay lập tức | Một dòng `Calling Room Service`, một dòng `Room Service answered 404`; không có lần gọi lại | `Request completed ... status=404` với cùng `cid` | Lỗi nghiệp vụ, không phải sự cố hệ thống | Không cần xử lý; client sửa dữ liệu |
 | L4. Audit dừng (TC-FAIL-03) | 201 bình thường | `Published reservation lifecycle event` | Log Audit không có sự kiện cho đến khi nó chạy lại, sau đó có `AUDIT EVENT RECEIVED` | Bước ghi nhận sự kiện bị trễ, nghiệp vụ không bị ảnh hưởng | Khởi động lại Audit; RabbitMQ giữ sự kiện |
 

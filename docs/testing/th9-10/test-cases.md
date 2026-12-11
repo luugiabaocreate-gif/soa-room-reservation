@@ -782,7 +782,7 @@ Số test case theo loại (một test case có thể thuộc nhiều loại):
 | HTTP Status | Ghi theo từng lần chạy |
 | Execution Status | Ghi theo từng lần chạy (PASS/FAIL) |
 | Evidence | File JSON `results/th910-<nhóm>-*.json`: Request, response, thời gian, dòng log, trạng thái dữ liệu |
-| Analysis | Container healthy chưa có nghĩa nghiệp vụ đã phục hồi. Lần chạy 20261211-202029: Gateway vẫn trả 500 cho API của Room hơn 8 phút sau khi container healthy (xem improvement-report.md, mục C5) |
+| Analysis | Container healthy chưa có nghĩa nghiệp vụ đã phục hồi. Lần chạy 20261211-202029: Gateway vẫn trả 500 cho API của Room hơn 8 phút sau khi container healthy (xem improvement-report.md, mục C5). Lần chạy 20261211-211716 sau khi sửa: Nghiệp vụ sẵn sàng 34 giây sau khi container healthy |
 | Improvement | Đã triển khai: Các dịch vụ đăng ký vào Eureka bằng địa chỉ IP (eureka.instance.prefer-ip-address=true) |
 
 <a id="tc-fail-02"></a>
@@ -799,13 +799,13 @@ Số test case theo loại (một test case có thể thuộc nhiều loại):
 | Preconditions | Room Service chạy với độ trễ thử nghiệm 5 giây (docker-compose.th9-slow-provider.yml); timeout đọc của Consumer là 3 giây |
 | Input Data | POST /api/v1/reservations hợp lệ |
 | Steps | 1. Bật độ trễ thử nghiệm trên Provider. 2. Ghi tổng số đăng ký. 3. Gửi request và đo thời gian. 4. Quan sát response. 5. Kiểm tra log Consumer (số lần gọi và thời gian mỗi lần). 6. Kiểm tra log Provider. 7. Tắt độ trễ thử nghiệm. |
-| Expected Result | HTTP 504 ROOM_SERVICE_TIMEOUT; tổng thời gian khoảng 10 giây (3 lần gọi, mỗi lần tối đa 3 giây); tổng số đăng ký không đổi |
+| Expected Result | HTTP 504 ROOM_SERVICE_TIMEOUT; thời gian từ 3 đến dưới 30 giây (Consumer không chờ vô hạn); tổng số đăng ký không đổi |
 | Actual Result | Ghi theo từng lần chạy trong `results/test-execution-report-*.md` |
 | HTTP Status | Ghi theo từng lần chạy |
 | Execution Status | Ghi theo từng lần chạy (PASS/FAIL) |
 | Evidence | File JSON `results/th910-<nhóm>-*.json`: Request, response, thời gian, dòng log, trạng thái dữ liệu |
-| Analysis | Retry làm thời gian chờ của người dùng tăng gấp ba. Provider vẫn xử lý xong cả ba request sau khi Consumer đã bỏ cuộc; vì đây là GET nên không gây trùng dữ liệu |
-| Improvement | Hướng mở rộng: Circuit Breaker, hoặc không retry khi lỗi là read timeout |
+| Analysis | Ước tính ban đầu là khoảng 10 giây (3 lần gọi, mỗi lần 3 giây). Lần chạy 20261211-211716 đo được 19 giây: Trong mỗi lần thử, LoadBalancer gọi thêm instance còn lại nên Room nhận 6 request thay vì 3. Provider vẫn xử lý xong cả 6 request sau khi Consumer đã bỏ cuộc; vì đây là GET nên không gây trùng dữ liệu |
+| Improvement | Hướng mở rộng: Chỉ giữ một lớp retry (tắt retry của LoadBalancer hoặc không retry khi lỗi là read timeout), hoặc Circuit Breaker |
 
 <a id="tc-rec-02"></a>
 

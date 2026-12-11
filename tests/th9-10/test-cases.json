@@ -652,7 +652,7 @@
       "Kiểm tra dữ liệu và log"
     ],
     "expected": "HTTP 201 CONFIRMED; đăng ký có trong dữ liệu; nghiệp vụ sẵn sàng trong vòng 120 giây sau khi container healthy",
-    "analysis": "Container healthy chưa có nghĩa nghiệp vụ đã phục hồi. Lần chạy 20261211-202029: Gateway vẫn trả 500 cho API của Room hơn 8 phút sau khi container healthy (xem improvement-report.md, mục C5)",
+    "analysis": "Container healthy chưa có nghĩa nghiệp vụ đã phục hồi. Lần chạy 20261211-202029: Gateway vẫn trả 500 cho API của Room hơn 8 phút sau khi container healthy (xem improvement-report.md, mục C5). Lần chạy 20261211-211716 sau khi sửa: Nghiệp vụ sẵn sàng 34 giây sau khi container healthy",
     "improvement": "Đã triển khai: Các dịch vụ đăng ký vào Eureka bằng địa chỉ IP (eureka.instance.prefer-ip-address=true)"
   },
   {
@@ -675,9 +675,9 @@
       "Kiểm tra log Provider",
       "Tắt độ trễ thử nghiệm"
     ],
-    "expected": "HTTP 504 ROOM_SERVICE_TIMEOUT; tổng thời gian khoảng 10 giây (3 lần gọi, mỗi lần tối đa 3 giây); tổng số đăng ký không đổi",
-    "analysis": "Retry làm thời gian chờ của người dùng tăng gấp ba. Provider vẫn xử lý xong cả ba request sau khi Consumer đã bỏ cuộc; vì đây là GET nên không gây trùng dữ liệu",
-    "improvement": "Hướng mở rộng: Circuit Breaker, hoặc không retry khi lỗi là read timeout"
+    "expected": "HTTP 504 ROOM_SERVICE_TIMEOUT; thời gian từ 3 đến dưới 30 giây (Consumer không chờ vô hạn); tổng số đăng ký không đổi",
+    "analysis": "Ước tính ban đầu là khoảng 10 giây (3 lần gọi, mỗi lần 3 giây). Lần chạy 20261211-211716 đo được 19 giây: Trong mỗi lần thử, LoadBalancer gọi thêm instance còn lại nên Room nhận 6 request thay vì 3. Provider vẫn xử lý xong cả 6 request sau khi Consumer đã bỏ cuộc; vì đây là GET nên không gây trùng dữ liệu",
+    "improvement": "Hướng mở rộng: Chỉ giữ một lớp retry (tắt retry của LoadBalancer hoặc không retry khi lỗi là read timeout), hoặc Circuit Breaker"
   },
   {
     "id": "TC-REC-02",

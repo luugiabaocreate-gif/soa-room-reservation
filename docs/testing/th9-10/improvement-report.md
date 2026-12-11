@@ -7,10 +7,15 @@ Bài thực hành yêu cầu chọn tối thiểu 1 vấn đề phát hiện tro
 | C1 | Đăng ký phòng cho thời gian đã qua vẫn được chấp nhận | Bổ sung validation | Baseline, mục `pastStartTime` | TC-NEG-03 |
 | C2 | Không theo dõi được một request qua nhiều dịch vụ; log không có thời gian xử lý | Bổ sung Correlation ID và log | Baseline, mục `correlationId` | TC-TRACE-01 đến 03, TC-PERF-01 |
 | C3 | Liveness và readiness không gọi được và không phân biệt với nhau | Bổ sung cấu hình giám sát | Baseline, mục `probes` | TC-MON-01, TC-MON-03 |
-| C4 | Phòng không tồn tại trả 500 thay vì 404 | Sửa error mapping | TC-INT-02, lần chạy 20261211-202029 (FAIL) | TC-INT-02, lần chạy sau khi sửa |
-| C5 | Sau khi Room khởi động lại, API Gateway không gọi được Room trong hơn 8 phút | Sửa cấu hình Service Discovery | TC-REC-01, lần chạy 20261211-202029 (FAIL) | TC-REC-01, lần chạy sau khi sửa |
+| C4 | Phòng không tồn tại trả 500 thay vì 404 | Sửa error mapping | TC-INT-02, lần chạy 20261211-202029 (FAIL) | TC-INT-02, lần chạy 20261211-211716 (PASS) |
+| C5 | Sau khi Room khởi động lại, API Gateway không gọi được Room trong hơn 8 phút | Sửa cấu hình Service Discovery | TC-REC-01, lần chạy 20261211-202029 (FAIL) | TC-REC-01, lần chạy 20261211-211716 (PASS) |
 
 Kết quả của từng lần chạy được ghi ở [results/run-history.md](results/run-history.md).
+
+| Lần chạy | Trạng thái hệ thống | PASS | FAIL |
+|---|---|---|---|
+| 20261211-202029 | Đã có C1, C2, C3 | 32 | 5 |
+| 20261211-211716 | Thêm C4, C5 và bản sửa script đo | 37 | 0 |
 
 ## Cách lấy kết quả trước và sau
 
@@ -169,8 +174,8 @@ public RoomResponse rethrowNonRetryableRoomFailure(RuntimeException exception, L
 |---|---|---|
 | Request | `POST /api/v1/reservations`, `roomId=999999` | Như trước |
 | Kết quả mong đợi | 404 `ROOM_NOT_FOUND`, không lưu, không retry | Như trước |
-| Kết quả thực tế | 500 `INTERNAL_ERROR`; tổng số đăng ký 9 → 9; gọi Room 1 lần | TC-INT-02 của lần chạy sau khi sửa, ghi ở `results/run-history.md` |
-| Trạng thái | FAIL | Theo báo cáo của lần chạy đó |
+| Kết quả thực tế | 500 `INTERNAL_ERROR`; tổng số đăng ký 9 → 9; gọi Room 1 lần | 404 `ROOM_NOT_FOUND` sau 43 ms; tổng số đăng ký 24 → 24; gọi Room 1 lần, log ghi `Room Service answered 404 for roomId=999999 in 30 ms` |
+| Trạng thái | FAIL | PASS (lần chạy 20261211-211716) |
 
 ## C5. API Gateway không gọi được Room trong hơn 8 phút sau khi Room khởi động lại
 
@@ -192,7 +197,22 @@ Sau 180 giây script dừng TC-REC-01. Nhóm SLOW chờ thêm 180 giây vẫn nh
 2. `docker compose stop` trả lại IP của container; `docker compose start` cấp lại IP. Khi hai Room instance được khởi động cùng lúc, IP của chúng có thể đổi chỗ cho nhau. Hai instance lắng nghe ở hai cổng khác nhau (8080 và 8084), nên gọi đúng hostname nhưng sai IP sẽ bị từ chối kết nối.
 3. DNS của Docker trả lời với thời gian sống (TTL) 600 giây. API Gateway dùng Reactor Netty, thư viện này giữ kết quả DNS theo TTL, nên Gateway tiếp tục gọi IP cũ. Reservation dùng bộ phân giải của JDK, chỉ giữ kết quả khoảng 30 giây, nên không bị ảnh hưởng.
 
-Điểm 1 được xác nhận từ cấu hình. Điểm 2 và 3 là cơ chế phù hợp với toàn bộ quan sát ở trên: Thời gian bị lỗi (509 giây) nằm trong TTL 600 giây, chỉ Gateway bị ảnh hưởng, và hiện tượng tự hết mà không cần khởi động lại gì. Từ lần chạy sau, nếu thời gian phục hồi vượt giới hạn, script ghi các dòng log từ chối kết nối của Gateway vào file minh chứng (`gatewayLogWhenRecoveryWasSlow`).
+Điểm 1 được xác nhận từ cấu hình. Điểm 2 và 3 là cơ chế phù hợp với toàn bộ quan sát ở trên: Thời gian bị lỗi (509 giây) nằm trong TTL 600 giây, chỉ Gateway bị ảnh hưởng, và hiện tượng tự hết mà không cần khởi động lại gì.
+
+**Minh chứng từ log của API Gateway.** Log của Gateway trong lần chạy 20261211-202029 được lưu ở [results/gateway-connection-refused-20261211-202029.txt](results/gateway-connection-refused-20261211-202029.txt). File có 162 lần `Connection refused`, tất cả tới đúng hai địa chỉ:
+
+| Địa chỉ Gateway đã gọi (hostname/IP:cổng) | Số lần bị từ chối |
+|---|---|
+| `6c6573bbb3b8/172.20.0.8:8080` | 74 |
+| `9d94552a7242/172.20.0.10:8084` | 88 |
+
+Log này cho biết ba điều:
+
+- Gateway gọi Room bằng hostname của container (phần trước dấu `/`), đúng như điểm 1.
+- Lỗi là "từ chối kết nối" chứ không phải hết thời gian chờ: Ở IP đó có một máy đang chạy nhưng không có gì lắng nghe ở cổng được gọi.
+- Cùng lúc đó hai Room instance đều `healthy` ở cổng 8080 và 8084, và Reservation gọi được chúng. Vậy cặp IP và cổng mà Gateway đang giữ không còn khớp với container thật.
+
+Ba điều trên khớp với điểm 2 và 3. Phần chưa được đo trực tiếp: Script không ghi lại IP thật của hai container tại thời điểm đó, nên việc "hai IP đổi chỗ cho nhau" là suy ra từ log chứ chưa được đối chiếu bằng `docker inspect`; con số TTL 600 giây lấy từ tài liệu của Docker, không phải số đo. Để lần sau không phải lấy log bằng tay, script nay tự ghi các dòng từ chối kết nối của Gateway vào file minh chứng (`gatewayLogWhenRecoveryWasSlow`) mỗi khi thời gian phục hồi vượt giới hạn.
 
 **Ảnh hưởng.** Người dùng không xem được danh sách phòng qua Gateway trong nhiều phút dù mọi container đều `healthy`. Ở TH8, hiện tượng "container healthy nhưng nghiệp vụ chưa chạy" được giải thích bằng chu kỳ cập nhật của Eureka (30–90 giây); kiểm thử phục hồi lần này cho thấy còn một nguyên nhân thứ hai, kéo dài hơn nhiều và chỉ xảy ra khi IP của container thay đổi.
 
@@ -212,10 +232,22 @@ Mỗi lần khởi động, dịch vụ đăng ký lại với IP hiện tại c
 |---|---|---|
 | Thao tác | Dừng rồi khởi động lại hai Room instance, chờ nghiệp vụ sẵn sàng | Như trước |
 | Kết quả mong đợi | Nghiệp vụ sẵn sàng trong vòng 120 giây sau khi container healthy; gửi lại request nhận 201 | Như trước |
-| Kết quả thực tế | Chưa sẵn sàng sau 180 giây (`login=200 rooms=500 probe=200`); tổng cộng ít nhất 509 giây | TC-REC-01 của lần chạy sau khi sửa: Trường `secondsFromHealthyToBusinessReady` trong `th910-failure-*.json` |
-| Trạng thái | FAIL; kéo theo TC-FAIL-02 và TC-REC-02 không chạy được | Theo báo cáo của lần chạy đó |
+| Kết quả thực tế | Chưa sẵn sàng sau 180 giây (`login=200 rooms=500 probe=200`); tổng cộng ít nhất 509 giây | Container healthy sau 30 giây; nghiệp vụ sẵn sàng sau thêm **34 giây** (`secondsFromHealthyToBusinessReady`); gửi lại request nhận 201 sau 43 ms |
+| Trạng thái | FAIL; kéo theo TC-FAIL-02 và TC-REC-02 không chạy được | PASS (lần chạy 20261211-211716); TC-FAIL-02 và TC-REC-02 chạy được và PASS |
 
 Để đo được thay vì chỉ báo hết thời gian chờ, script nay chờ tối đa 660 giây, ghi lại thời gian thực tế và đánh FAIL nếu vượt 120 giây.
+
+**Tác dụng phụ của C5.** Thời gian phục hồi giảm từ ít nhất 509 giây xuống 34 giây, nhưng thời gian client nhận lỗi khi cả hai Room dừng (TC-FAIL-01) lại tăng:
+
+| | Lần chạy 20261211-202029 (đăng ký bằng hostname) | Lần chạy 20261211-211716 (đăng ký bằng IP) |
+|---|---|---|
+| Response | 503 sau 7691 ms | 503 sau 19048 ms |
+| Thời gian ba lần gọi Room trong log | 6592 ms, 3 ms, 54 ms | 6008 ms, 6006 ms, 6011 ms |
+| Tổng số đăng ký | 23 → 23 | 38 → 38 |
+
+Ở lần chạy sau, cả ba lần gọi đều mất khoảng 6 giây, bằng hai lần connect timeout 3 giây (mỗi instance một lần). Khi gọi tới IP của một container đã dừng thì không có gì trả lời, nên Consumer phải chờ hết connect timeout. Ở lần chạy đầu, lần gọi thứ hai và thứ ba thất bại gần như ngay lập tức; nguyên nhân chưa được xác minh, khả năng là hostname của container đã dừng không còn phân giải được nên lỗi trả về ngay.
+
+Cả hai kết quả đều trong giới hạn 30 giây của test case và đều không ghi dữ liệu. Nhóm chấp nhận đánh đổi này vì 34 giây phục hồi so với hơn 8 phút là lợi ích lớn hơn nhiều. Cách rút ngắn 19 giây được ghi ở mục "Vấn đề phát hiện nhưng chưa cải tiến".
 
 ## Phân tích các test case FAIL của lần chạy 20261211-202029
 
@@ -229,12 +261,14 @@ Mỗi lần khởi động, dịch vụ đăng ký lại với IP hiện tại c
 
 Ba trong năm test case FAIL không phản ánh lỗi của hệ thống. Hai test case còn lại (TC-INT-02, TC-REC-01) là lỗi thật mà các bài trước chưa phát hiện.
 
+Ở lần chạy 20261211-211716, sau khi sửa, cả năm test case trên đều PASS.
+
 ## Vấn đề phát hiện nhưng chưa cải tiến
 
 Các vấn đề sau được ghi nhận trong quá trình kiểm thử và phân tích, có hướng xử lý nhưng chưa triển khai. Chi tiết ở [communication-management.md](communication-management.md), mục 9.
 
 1. Lỗi lấy service token từ Auth được báo với mã của Room.
-2. Retry khi read timeout làm thời gian chờ tăng gấp ba.
+2. Hai lớp retry chồng nhau: Spring Retry gọi 3 lần, và trong mỗi lần LoadBalancer thử thêm instance còn lại. Một request thất bại vì Room dừng hoặc chậm phải chờ khoảng 19 giây, và Reservation gọi Room tới 6 lần cho một request. Ước tính ban đầu của nhóm là 10 giây; số đo của TC-FAIL-01 và TC-FAIL-02 cho thấy ước tính đó sai. Hướng xử lý: Chỉ giữ một lớp retry và giảm connect timeout.
 3. Chưa có `Idempotency-Key` để lần gửi lại nhận đúng kết quả cũ.
 4. API Gateway chưa có timeout riêng và chưa ghi log theo Correlation ID.
 5. Chưa có Outbox cho sự kiện gửi Audit.

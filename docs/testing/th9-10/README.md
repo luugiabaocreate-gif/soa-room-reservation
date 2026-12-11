@@ -70,6 +70,8 @@ Lịch sử các lần chạy nằm ở [results/run-history.md](results/run-his
 
 Lần chạy đầu tiên (20261211-202029) đạt 32 PASS, 5 FAIL. Hai test case FAIL chỉ ra lỗi thật của hệ thống (trả 500 thay vì 404 cho phòng không tồn tại; API Gateway mất hơn 8 phút mới gọi lại được Room sau khi Room khởi động lại), ba test case còn lại là lỗi test setup. Phân tích và cách sửa ở [improvement-report.md](improvement-report.md), mục C4, C5 và bảng phân tích test case FAIL.
 
+Lần chạy thứ hai (20261211-211716), sau khi sửa hai lỗi đó và sửa script đo, đạt 37 PASS, 0 FAIL.
+
 File trong [results/](results/) được ghi bởi script, mỗi lần chạy một bộ có cùng dấu thời gian:
 
 | File | Nội dung |
@@ -78,3 +80,4 @@ File trong [results/](results/) được ghi bởi script, mỗi lần chạy m�
 | `test-execution-report-<thời điểm>.md` | Bảng tổng hợp PASS/FAIL và 37 test case theo mẫu, kèm kết quả thực tế |
 | `th910-<nhóm>-<thời điểm>.json` | Request, response, thời gian, dòng log, trạng thái dữ liệu của từng nhóm |
 | `th910-baseline-before-<thời điểm>.json` | Trạng thái trước cải tiến |
+| `gateway-connection-refused-20261211-202029.txt` | Log từ chối kết nối của API Gateway trong lần chạy đầu, minh chứng cho mục C5 |

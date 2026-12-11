@@ -1468,7 +1468,7 @@
                 "exec": [
                   "pm.test('HTTP 504', function () { pm.response.to.have.status(504); });",
                   "pm.test('code ROOM_SERVICE_TIMEOUT', function () { pm.expect(pm.response.json().code).to.eql('ROOM_SERVICE_TIMEOUT'); });",
-                  "pm.test('khoảng 10 giây: 3 lần gọi, mỗi lần tối đa 3 giây', function () { pm.expect(pm.response.responseTime).to.be.within(3000, 30000); });"
+                  "pm.test('từ 3 đến dưới 30 giây: Consumer không chờ vô hạn', function () { pm.expect(pm.response.responseTime).to.be.within(3000, 30000); });"
                 ]
               }
             }

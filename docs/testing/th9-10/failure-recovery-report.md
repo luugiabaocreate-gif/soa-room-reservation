@@ -43,7 +43,7 @@ Kết quả thực tế (HTTP status, thời gian, PASS/FAIL) của từng lần
 
 Điều kiện PASS: Container healthy, readiness 200, nghiệp vụ sẵn sàng trong vòng 120 giây sau khi container healthy, request trả 201 và đăng ký có trong dữ liệu.
 
-Nếu thời gian phục hồi vượt 120 giây, script vẫn chờ để đo con số thật, ghi thêm các dòng log từ chối kết nối của API Gateway (`gatewayLogWhenRecoveryWasSlow`) và đánh FAIL. Lần chạy 20261211-202029 đã FAIL ở bước này; nguyên nhân và cách sửa ở [improvement-report.md](improvement-report.md), mục C5.
+Nếu thời gian phục hồi vượt 120 giây, script vẫn chờ để đo con số thật, ghi thêm các dòng log từ chối kết nối của API Gateway (`gatewayLogWhenRecoveryWasSlow`) và đánh FAIL. Lần chạy 20261211-202029 đã FAIL ở bước này; nguyên nhân và cách sửa ở [improvement-report.md](improvement-report.md), mục C5. Sau khi sửa, lần chạy 20261211-211716 mất 34 giây ở bước 4 và PASS.
 
 Ý nghĩa: Bước 2 và bước 4 là hai mốc thời gian khác nhau. Container healthy chỉ chứng minh dịch vụ đã khởi động lại. Hệ thống chỉ được coi là phục hồi khi request nghiệp vụ chạy được, và khoảng chênh giữa hai mốc là thời gian Eureka và LoadBalancer cập nhật danh sách instance.
 
@@ -58,7 +58,7 @@ Cách tạo độ trễ: Room Service có `SimulatedDelayFilter`, chỉ tồn t�
 | Độ trễ của Provider | 5000 ms |
 | Read timeout của Consumer | 3000 ms |
 | Số lần gọi tối đa | 3, cách nhau 500 ms |
-| Thời gian chờ dự kiến của client | Khoảng 10 giây |
+| Thời gian chờ của client | Ước tính ban đầu khoảng 10 giây; đo được 19 giây (xem mục kết quả đo) |
 
 | Bước | Thao tác | Trường trong file minh chứng |
 |---|---|---|
@@ -90,6 +90,25 @@ Cách tạo độ trễ: Room Service có `SimulatedDelayFilter`, chỉ tồn t�
 **TC-MON-03:** Dừng `reservation-db`, gọi liveness và readiness của Reservation; khởi động lại database rồi gọi readiness cho đến khi phục hồi. Điều kiện PASS: Lúc database dừng, liveness 200 và readiness 503; sau khi database chạy lại, readiness 200.
 
 Ý nghĩa: Xem [monitoring.md](monitoring.md), mục 2.
+
+## Kết quả đo của lần chạy 20261211-211716
+
+| Test case | Response | Thời gian | Số đo chính |
+|---|---|---|---|
+| TC-FAIL-01 | 503 `ROOM_SERVICE_UNAVAILABLE` | 19048 ms | 3 lần gọi Room, mỗi lần khoảng 6 giây; tổng số đăng ký 38 → 38; health của Reservation vẫn 200; response không có stack trace |
+| TC-REC-01 | 201 `CONFIRMED` | 43 ms | Container healthy sau 30 giây; nghiệp vụ sẵn sàng sau thêm 34 giây (giới hạn 120 giây) |
+| TC-FAIL-02 | 504 `ROOM_SERVICE_TIMEOUT` | 19052 ms | 3 lần thử thất bại, mỗi lần khoảng 6 giây; log Room có 6 request bị làm chậm; tổng số đăng ký 39 → 39 |
+| TC-REC-02 | 201 `CONFIRMED` | 62 ms | Gửi lại đúng request đã thất bại |
+| TC-FAIL-03 | 201 `CONFIRMED` | 25 ms | Container Audit ở trạng thái `exited`; log Audit chưa có sự kiện |
+| TC-REC-03 | (không có request) | Trong vòng 11 giây | Audit nhận sự kiện của đăng ký đã tạo lúc nó dừng |
+| TC-MON-03 | Liveness 200, readiness 503, rồi readiness 200 | Readiness 503 trả sau 30022 ms | Readiness trở lại 200 ngay khi database chạy lại |
+
+Hai điểm rút ra từ số đo:
+
+- TC-FAIL-01 và TC-FAIL-02 đều mất khoảng 19 giây, gần gấp đôi ước tính 10 giây. Nguyên nhân là hai lớp retry chồng nhau, phân tích ở [communication-management.md](communication-management.md), mục 4.
+- Khi database dừng, endpoint readiness mất 30 giây mới trả 503 vì nó chờ hết thời gian lấy kết nối database. Công cụ giám sát gọi endpoint này cần đặt timeout dài hơn 30 giây, hoặc coi việc không trả lời là "chưa sẵn sàng".
+
+Số liệu của lần chạy đầu (20261211-202029) và so sánh trước, sau nằm ở [improvement-report.md](improvement-report.md).
 
 ## Trạng thái dữ liệu trước và sau lỗi
 

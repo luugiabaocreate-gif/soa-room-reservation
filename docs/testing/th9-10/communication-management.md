@@ -76,8 +76,9 @@ public RoomResponse getRoomById(Long roomId) { ... }
 
 **Retry không phải giải pháp cho mọi lỗi.** Kịch bản Provider chậm (TC-FAIL-02) cho thấy mặt trái:
 
-- Thời gian người dùng phải chờ tăng lên khoảng 3 × 3 s + 2 × 0,5 s = 10 giây trước khi nhận 504.
-- Provider vẫn xử lý xong cả ba request sau khi Consumer đã bỏ cuộc, tức là một Provider đang quá tải lại nhận thêm việc.
+- Thời gian người dùng phải chờ dài hơn dự tính. Nhóm ước tính 3 × 3 s + 2 × 0,5 s = 10 giây, nhưng lần chạy 20261211-211716 đo được 19 giây trước khi nhận 504.
+- Log của Room giải thích khoảng chênh: Với mỗi lần thử của `RoomClient`, Room nhận 2 request cách nhau 3 giây, mỗi instance một request (tổng cộng 6 request cho 3 lần thử). Tức là ngoài Spring Retry còn một lớp gọi lại nữa: Khi instance đầu lỗi, lời gọi được chuyển sang instance còn lại. Hệ thống không cấu hình gì cho lớp này; hành vi quan sát được khớp với mặc định của Spring Cloud LoadBalancer khi dự án có thư viện Spring Retry. Thời gian thực tế là 3 × (2 × 3 s) + 2 × 0,5 s = 19 giây.
+- Provider vẫn xử lý xong cả sáu request sau khi Consumer đã bỏ cuộc, tức là một Provider đang quá tải lại nhận thêm việc.
 - Nếu lời gọi là thao tác ghi thì mỗi lần retry có thể tạo một bản ghi. Hệ thống tránh được vì chỉ retry lời gọi đọc.
 
 Vì vậy hệ thống giới hạn chặt số lần và khoảng cách, và không retry lời gọi nào có tác dụng ghi. Việc tạo đăng ký (`POST`) không bao giờ được Reservation tự gửi lại.
@@ -116,8 +117,8 @@ Circuit Breaker ngắt hẳn việc gọi một Provider trong một khoảng th
 
 Trong hệ thống này:
 
-- **Lợi ích nếu có:** Khi Room chậm kéo dài, mỗi request đăng ký hiện chờ khoảng 10 giây rồi mới nhận 504. Với Circuit Breaker, sau vài lần thất bại các request tiếp theo nhận lỗi ngay, và Room không bị gọi dồn.
-- **Vì sao chưa triển khai:** Room chạy hai instance và LoadBalancer đã né được instance dừng; timeout cùng retry có giới hạn đã bảo đảm không request nào chờ vô hạn; quy mô thử nghiệm chưa có lưu lượng đủ lớn để việc chờ 10 giây gây cạn luồng xử lý. Thêm Resilience4j lúc này làm tăng cấu hình cần hiểu và cần kiểm thử mà chưa đổi được kết quả của test case nào.
+- **Lợi ích nếu có:** Khi Room chậm kéo dài, mỗi request đăng ký hiện chờ khoảng 19 giây rồi mới nhận 504 (số đo của TC-FAIL-02). Với Circuit Breaker, sau vài lần thất bại các request tiếp theo nhận lỗi ngay, và Room không bị gọi dồn.
+- **Vì sao chưa triển khai:** Room chạy hai instance và LoadBalancer đã né được instance dừng; timeout cùng retry có giới hạn đã bảo đảm không request nào chờ vô hạn; quy mô thử nghiệm chưa có lưu lượng đủ lớn để việc chờ 19 giây gây cạn luồng xử lý. Thêm Resilience4j lúc này làm tăng cấu hình cần hiểu và cần kiểm thử mà chưa đổi được kết quả của test case nào.
 - **Khi nào nên thêm:** Khi có nhiều người dùng đồng thời, hoặc khi Reservation phụ thuộc thêm Provider khác. Vị trí hợp lý là bọc `RoomClient.getRoomById`, mở mạch theo tỷ lệ lỗi và timeout.
 
 ## 8. Tính nhất quán khi nhiều dịch vụ phối hợp
@@ -141,7 +142,7 @@ Nguyên tắc: **Xác minh trước, ghi sau.** Lời gọi sang Room nằm ngo�
 | Vấn đề | Ảnh hưởng | Hướng xử lý |
 |---|---|---|
 | Khi Auth không khả dụng và service token trong bộ nhớ đã hết hạn, lỗi được báo là `ROOM_SERVICE_UNAVAILABLE` | Người vận hành có thể tìm nhầm ở Room; `cid` và dòng log lỗi vẫn chỉ ra lời gọi tới Auth | Tách ngoại lệ riêng cho lỗi lấy token và trả mã `AUTH_SERVICE_UNAVAILABLE` |
-| Retry khi read timeout làm thời gian chờ tăng gấp ba | Người dùng chờ khoảng 10 giây khi Room chậm | Circuit Breaker, hoặc không retry khi lỗi là read timeout |
+| Hai lớp retry chồng nhau: Spring Retry (3 lần) và LoadBalancer (thử thêm instance còn lại) | Request thất bại chờ khoảng 19 giây thay vì 10 giây như ước tính; Reservation gọi Room tới 6 lần cho một request (TC-FAIL-01, TC-FAIL-02; log Room ở TC-FAIL-02 ghi đủ 6 request) | Chỉ giữ một lớp: Tắt retry của LoadBalancer (`spring.cloud.loadbalancer.retry.enabled=false`) hoặc không retry khi lỗi là read timeout; giảm connect timeout; xa hơn là Circuit Breaker |
 | Chưa có `Idempotency-Key` | Client gửi lại nhận 409 thay vì kết quả cũ | Như mục 6 |
 | API Gateway chưa đặt timeout riêng và chưa ghi log theo Correlation ID | Gateway chờ theo service phía sau | Cấu hình response timeout và thêm filter ghi log ở Gateway |
 | Chưa có Outbox cho sự kiện gửi Audit | Có thể mất sự kiện nếu RabbitMQ lỗi đúng lúc | Bảng Outbox trong `reservation_db` và tiến trình gửi lại |

@@ -710,3 +710,22 @@ Browser gọi Gateway qua một URL; Gateway route bằng `lb://SERVICE-ID`, cò
 ## TH8 — Deployment and Operations
 
 TH8 hợp nhất hạ tầng và application topology vào `docker-compose.yml`, container hóa cả Web UI và mọi Spring Boot component, thêm application-level Docker health checks dựa trên `/actuator/health`, `restart: unless-stopped`, log rotation, Docker bridge network và deployment/operation/failure/test documentation. Chi tiết xem [`docs/deployment/deployment-design.md`](docs/deployment/deployment-design.md).
+
+
+---
+
+## TH9-10 — Kiểm thử, giám sát dịch vụ và quản lý giao tiếp
+
+TH9-10 không thêm service mới mà chứng minh hệ thống kiểm thử được, quan sát được và vận hành được khi dịch vụ phụ thuộc gặp sự cố:
+
+- **Kiểm thử:** 37 test case theo mẫu của bài thực hành (API, Business, Integration, Negative, Failure, Recovery), Postman Collection 48 request và script tự động sinh Test Execution Report.
+- **Giám sát:** Liveness và readiness tách riêng, `metrics` chỉ cho ADMIN, mỗi request có một Correlation ID (`X-Correlation-Id`) đi qua Reservation, Room, Auth và Audit, log có thời gian xử lý.
+- **Quản lý giao tiếp:** Phân tích timeout, retry, fallback, request lặp, error mapping và Circuit Breaker; kiểm thử Provider dừng và Provider phản hồi chậm.
+- **Cải tiến:** Từ chối đăng ký cho thời gian đã qua, Correlation ID, cấu hình liveness và readiness.
+
+Bắt đầu từ [`docs/testing/th9-10/README.md`](docs/testing/th9-10/README.md). Chạy toàn bộ kiểm thử:
+
+```powershell
+docker compose up -d --build
+.\tests\th9-10\Invoke-TH910Evidence.ps1
+```

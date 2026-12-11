@@ -1,0 +1,25 @@
+flowchart TD
+    A([Client gửi POST /api/v1/reservations<br/>qua API Gateway]) --> B{JWT hợp lệ<br/>và đúng vai trò?}
+    B -- Không --> E401[401 AUTHENTICATION_REQUIRED<br/>403 ACCESS_DENIED]
+    B -- Có --> C{Dữ liệu đầu vào hợp lệ?<br/>đủ trường, start trước end,<br/>start ở tương lai}
+    C -- Không --> E400[400 VALIDATION_ERROR<br/>400 INVALID_RESERVATION_TIME]
+    C -- Có --> D[Reservation Service gọi Room Service<br/>GET /api/v1/rooms/id qua Service ID<br/>timeout 3 s, tối đa 3 lần]
+    D --> F{Room Service trả lời?}
+    F -- 404 --> E404[404 ROOM_NOT_FOUND<br/>không retry]
+    F -- Không kết nối được<br/>sau 3 lần --> E503[503 ROOM_SERVICE_UNAVAILABLE]
+    F -- Quá 3 s<br/>sau 3 lần --> E504[504 ROOM_SERVICE_TIMEOUT]
+    F -- 200 --> G{Phòng AVAILABLE<br/>và đủ sức chứa?}
+    G -- Không --> E409a[409 ROOM_NOT_AVAILABLE]
+    G -- Có --> H[Khóa lịch theo phòng<br/>rồi kiểm tra trùng khung giờ]
+    H --> I{Trùng với đăng ký<br/>CONFIRMED khác?}
+    I -- Có --> E409b[409 ROOM_SCHEDULE_CONFLICT]
+    I -- Không --> J[(Ghi reservation_db<br/>status CONFIRMED)]
+    J --> K[Gửi sự kiện qua RabbitMQ<br/>cho Audit Service, không chờ]
+    K --> L([201 Created])
+
+    classDef ok fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20
+    classDef err fill:#fdecea,stroke:#c62828,color:#7f1d1d
+    classDef step fill:#e3f2fd,stroke:#1565c0,color:#0d47a1
+    class L,J ok
+    class E401,E400,E404,E503,E504,E409a,E409b err
+    class D,H,K step

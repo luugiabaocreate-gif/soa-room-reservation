@@ -1,0 +1,136 @@
+﻿{
+    "TC-DUP-01":  {
+                      "first":  {
+                                    "at":  "2026-12-11T21:17:25.2934257+07:00",
+                                    "method":  "POST",
+                                    "url":  "http://localhost:8088/api/v1/reservations",
+                                    "status":  201,
+                                    "durationMs":  29,
+                                    "sentCorrelationId":  "",
+                                    "correlationId":  "503b8f50-2180-47c9-9ea9-6017399f8a22",
+                                    "body":  "{\"id\":28,\"roomId\":1,\"roomCode\":\"A101\",\"requesterId\":\"STUDENT-001\",\"requesterName\":\"Student One\",\"purpose\":\"TH9-10 TC-DUP-01 same request sent twice\",\"startTime\":\"2030-12-15T15:00:00\",\"endTime\":\"2030-12-15T16:00:00\",\"attendeeCount\":10,\"status\":\"CONFIRMED\"}"
+                                },
+                      "second":  {
+                                     "at":  "2026-12-11T21:17:25.3207152+07:00",
+                                     "method":  "POST",
+                                     "url":  "http://localhost:8088/api/v1/reservations",
+                                     "status":  409,
+                                     "durationMs":  26,
+                                     "sentCorrelationId":  "",
+                                     "correlationId":  "1e42e4b8-5d37-426b-918d-0c1864cd901f",
+                                     "body":  "{\"path\":\"/api/v1/reservations\",\"status\":409,\"code\":\"ROOM_SCHEDULE_CONFLICT\",\"message\":\"Phòng có id=1 đã có đăng ký trùng khung giờ\",\"timestamp\":\"2026-12-11T14:17:25.317988986Z\"}"
+                                 },
+                      "reservationsBefore":  24,
+                      "reservationsAfter":  25
+                  },
+    "TC-DUP-02":  {
+                      "roomId":  1,
+                      "slot":  "2029-11-19T07:00:00",
+                      "created":  1,
+                      "conflicts":  9,
+                      "reservationsBefore":  25,
+                      "reservationsAfter":  26,
+                      "responses":  [
+                                        {
+                                            "at":  "2026-12-11T21:17:25.5037248+07:00",
+                                            "method":  "POST",
+                                            "url":  "http://localhost:8088/api/v1/reservations",
+                                            "status":  201,
+                                            "durationMs":  0,
+                                            "sentCorrelationId":  "",
+                                            "correlationId":  "30492f3d-0ac6-4a80-b322-7e761b3b7ce9",
+                                            "body":  "{\"id\":29,\"roomId\":1,\"roomCode\":\"A101\",\"requesterId\":\"STUDENT-001\",\"requesterName\":\"Student One\",\"purpose\":\"TH9-10 TC-DUP-02 parallel request 1\",\"startTime\":\"2029-11-19T07:00:00\",\"endTime\":\"2029-11-19T08:00:00\",\"attendeeCount\":10,\"status\":\"CONFIRMED\"}"
+                                        },
+                                        {
+                                            "at":  "2026-12-11T21:17:25.5037248+07:00",
+                                            "method":  "POST",
+                                            "url":  "http://localhost:8088/api/v1/reservations",
+                                            "status":  409,
+                                            "durationMs":  0,
+                                            "sentCorrelationId":  "",
+                                            "correlationId":  "f0447b0a-3c8b-4283-bdd4-c653749e2cc3",
+                                            "body":  "{\"path\":\"/api/v1/reservations\",\"status\":409,\"code\":\"ROOM_SCHEDULE_CONFLICT\",\"message\":\"Phòng có id=1 đã có đăng ký trùng khung giờ\",\"timestamp\":\"2026-12-11T14:17:25.446450319Z\"}"
+                                        },
+                                        {
+                                            "at":  "2026-12-11T21:17:25.5047227+07:00",
+                                            "method":  "POST",
+                                            "url":  "http://localhost:8088/api/v1/reservations",
+                                            "status":  409,
+                                            "durationMs":  0,
+                                            "sentCorrelationId":  "",
+                                            "correlationId":  "b9ff714c-3ae4-45e0-88e1-d8dc5e3485e0",
+                                            "body":  "{\"path\":\"/api/v1/reservations\",\"status\":409,\"code\":\"ROOM_SCHEDULE_CONFLICT\",\"message\":\"Phòng có id=1 đã có đăng ký trùng khung giờ\",\"timestamp\":\"2026-12-11T14:17:25.443024215Z\"}"
+                                        },
+                                        {
+                                            "at":  "2026-12-11T21:17:25.5047227+07:00",
+                                            "method":  "POST",
+                                            "url":  "http://localhost:8088/api/v1/reservations",
+                                            "status":  409,
+                                            "durationMs":  0,
+                                            "sentCorrelationId":  "",
+                                            "correlationId":  "64dfedb2-709c-4413-91cb-99363096285e",
+                                            "body":  "{\"path\":\"/api/v1/reservations\",\"status\":409,\"code\":\"ROOM_SCHEDULE_CONFLICT\",\"message\":\"Phòng có id=1 đã có đăng ký trùng khung giờ\",\"timestamp\":\"2026-12-11T14:17:25.484019558Z\"}"
+                                        },
+                                        {
+                                            "at":  "2026-12-11T21:17:25.5057241+07:00",
+                                            "method":  "POST",
+                                            "url":  "http://localhost:8088/api/v1/reservations",
+                                            "status":  409,
+                                            "durationMs":  0,
+                                            "sentCorrelationId":  "",
+                                            "correlationId":  "fc722650-78ee-431b-ad93-e1b61f5bdaa7",
+                                            "body":  "{\"path\":\"/api/v1/reservations\",\"status\":409,\"code\":\"ROOM_SCHEDULE_CONFLICT\",\"message\":\"Phòng có id=1 đã có đăng ký trùng khung giờ\",\"timestamp\":\"2026-12-11T14:17:25.460675933Z\"}"
+                                        },
+                                        {
+                                            "at":  "2026-12-11T21:17:25.5057241+07:00",
+                                            "method":  "POST",
+                                            "url":  "http://localhost:8088/api/v1/reservations",
+                                            "status":  409,
+                                            "durationMs":  0,
+                                            "sentCorrelationId":  "",
+                                            "correlationId":  "f5bcd279-2573-4812-b44e-eed3a6c4ff75",
+                                            "body":  "{\"path\":\"/api/v1/reservations\",\"status\":409,\"code\":\"ROOM_SCHEDULE_CONFLICT\",\"message\":\"Phòng có id=1 đã có đăng ký trùng khung giờ\",\"timestamp\":\"2026-12-11T14:17:25.476587250Z\"}"
+                                        },
+                                        {
+                                            "at":  "2026-12-11T21:17:25.5067230+07:00",
+                                            "method":  "POST",
+                                            "url":  "http://localhost:8088/api/v1/reservations",
+                                            "status":  409,
+                                            "durationMs":  0,
+                                            "sentCorrelationId":  "",
+                                            "correlationId":  "e809b765-289a-4f8d-a0ff-9e2db24f1512",
+                                            "body":  "{\"path\":\"/api/v1/reservations\",\"status\":409,\"code\":\"ROOM_SCHEDULE_CONFLICT\",\"message\":\"Phòng có id=1 đã có đăng ký trùng khung giờ\",\"timestamp\":\"2026-12-11T14:17:25.489999664Z\"}"
+                                        },
+                                        {
+                                            "at":  "2026-12-11T21:17:25.5067230+07:00",
+                                            "method":  "POST",
+                                            "url":  "http://localhost:8088/api/v1/reservations",
+                                            "status":  409,
+                                            "durationMs":  0,
+                                            "sentCorrelationId":  "",
+                                            "correlationId":  "6a47c549-0d76-4d8f-93d5-89fe1384c106",
+                                            "body":  "{\"path\":\"/api/v1/reservations\",\"status\":409,\"code\":\"ROOM_SCHEDULE_CONFLICT\",\"message\":\"Phòng có id=1 đã có đăng ký trùng khung giờ\",\"timestamp\":\"2026-12-11T14:17:25.486720260Z\"}"
+                                        },
+                                        {
+                                            "at":  "2026-12-11T21:17:25.5077231+07:00",
+                                            "method":  "POST",
+                                            "url":  "http://localhost:8088/api/v1/reservations",
+                                            "status":  409,
+                                            "durationMs":  0,
+                                            "sentCorrelationId":  "",
+                                            "correlationId":  "b93bcbcb-b9f4-4082-8fd5-9bfac995d94e",
+                                            "body":  "{\"path\":\"/api/v1/reservations\",\"status\":409,\"code\":\"ROOM_SCHEDULE_CONFLICT\",\"message\":\"Phòng có id=1 đã có đăng ký trùng khung giờ\",\"timestamp\":\"2026-12-11T14:17:25.493783268Z\"}"
+                                        },
+                                        {
+                                            "at":  "2026-12-11T21:17:25.5087245+07:00",
+                                            "method":  "POST",
+                                            "url":  "http://localhost:8088/api/v1/reservations",
+                                            "status":  409,
+                                            "durationMs":  0,
+                                            "sentCorrelationId":  "",
+                                            "correlationId":  "97eb07b8-341e-4e7c-a565-587841085fc0",
+                                            "body":  "{\"path\":\"/api/v1/reservations\",\"status\":409,\"code\":\"ROOM_SCHEDULE_CONFLICT\",\"message\":\"Phòng có id=1 đã có đăng ký trùng khung giờ\",\"timestamp\":\"2026-12-11T14:17:25.497317271Z\"}"
+                                        }
+                                    ]
+                  }
+}

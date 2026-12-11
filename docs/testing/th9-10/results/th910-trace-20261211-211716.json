@@ -1,0 +1,39 @@
+﻿{
+    "TC-INT-01":  {
+                      "correlationId":  "th910-20261211-211716-trace01",
+                      "response":  {
+                                       "at":  "2026-12-11T21:17:26.0483993+07:00",
+                                       "method":  "POST",
+                                       "url":  "http://localhost:8088/api/v1/reservations",
+                                       "status":  201,
+                                       "durationMs":  31,
+                                       "sentCorrelationId":  "th910-20261211-211716-trace01",
+                                       "correlationId":  "th910-20261211-211716-trace01",
+                                       "body":  "{\"id\":30,\"roomId\":1,\"roomCode\":\"A101\",\"requesterId\":\"STUDENT-001\",\"requesterName\":\"Student One\",\"purpose\":\"TH9-10 TC-TRACE-01 correlation id\",\"startTime\":\"2034-05-27T13:00:00\",\"endTime\":\"2034-05-27T14:00:00\",\"attendeeCount\":10,\"status\":\"CONFIRMED\"}"
+                                   },
+                      "reservationFoundInData":  true,
+                      "reservationServiceLog":  [
+                                                    "reservation-service-1  | 2026-12-11T14:17:26.022Z  INFO [cid=th910-20261211-211716-trace01] 1 --- [RESERVATION-SERVICE] [nio-8081-exec-8] v.e.r.client.RoomClient                  : Calling Room Service to verify roomId=1",
+                                                    "reservation-service-1  | 2026-12-11T14:17:26.031Z  INFO [cid=th910-20261211-211716-trace01] 1 --- [RESERVATION-SERVICE] [nio-8081-exec-8] v.e.r.client.RoomClient                  : Room Service answered for roomId=1 in 9 ms",
+                                                    "reservation-service-1  | 2026-12-11T14:17:26.043Z  INFO [cid=th910-20261211-211716-trace01] 1 --- [RESERVATION-SERVICE] [nio-8081-exec-8] v.e.r.m.ReservationEventPublisher        : Published reservation lifecycle event: action=confirmed, reservationId=30",
+                                                    "reservation-service-1  | 2026-12-11T14:17:26.045Z  INFO [cid=th910-20261211-211716-trace01] 1 --- [RESERVATION-SERVICE] [nio-8081-exec-8] v.e.r.observability.CorrelationIdFilter  : Request completed: method=POST path=/api/v1/reservations status=201 durationMs=25"
+                                                ],
+                      "roomServiceLog":  [
+                                             "room-service-1-1  | 2026-12-11T14:17:26.030Z  INFO [cid=th910-20261211-211716-trace01] 1 --- [ROOM-SERVICE] [nio-8080-exec-1] v.e.r.observability.CorrelationIdFilter  : Request completed: method=GET path=/api/v1/rooms/1 status=200 durationMs=6"
+                                         ],
+                      "auditServiceLog":  [
+                                              "audit-service-1  | 2026-12-11T14:17:26.045Z  INFO [cid=th910-20261211-211716-trace01] 1 --- [AUDIT-SERVICE] [ntContainer#0-1] v.e.a.m.ReservationAuditConsumer         : AUDIT EVENT RECEIVED: eventId=92d207e1-2002-4c85-8a95-9a9dfdb7af41, type=reservation.confirmed, reservationId=30, roomCode=A101, requesterId=STUDENT-001, status=CONFIRMED"
+                                          ]
+                  },
+    "TC-TRACE-01":  "same evidence as TC-INT-01",
+    "TC-TRACE-02":  {
+                        "status":  200,
+                        "generatedCorrelationId":  "609b6544-6c81-460a-ac49-cd72c040da8e"
+                    },
+    "TC-TRACE-03":  {
+                        "sent":  "bad id 20261211-211716 ERROR forged=line",
+                        "status":  200,
+                        "returnedCorrelationId":  "b5516dff-15dd-47a2-90a6-5e145ddf1316",
+                        "logLinesContainingSentText":  0
+                    }
+}

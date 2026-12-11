@@ -1,0 +1,242 @@
+﻿{
+    "TC-API-01":  {
+                      "url":  "http://localhost:8088/api/v1/auth/login",
+                      "status":  200,
+                      "durationMs":  109,
+                      "accessTokenPresent":  true,
+                      "note":  "the response body is not stored because it contains a JWT"
+                  },
+    "TC-API-02":  {
+                      "at":  "2026-12-11T20:20:36.8308132+07:00",
+                      "method":  "GET",
+                      "url":  "http://localhost:8088/api/v2/rooms?status=AVAILABLE\u0026page=0\u0026size=5",
+                      "status":  200,
+                      "durationMs":  61,
+                      "sentCorrelationId":  "",
+                      "correlationId":  "84502d5b-3ae4-4957-9f9a-12c9ae801f3e",
+                      "body":  "{\"content\":[{\"id\":1,\"code\":\"A101\",\"building\":\"A\",\"floor\":1,\"type\":\"THEORY\",\"capacity\":60,\"totalComputers\":0,\"workingComputers\":0,\"brokenComputers\":0,\"status\":\"AVAILABLE\"},{\"id\":2,\"code\":\"A301\",\"building\":\"A\",\"floor\":3,\"type\":\"LAB\",\"capacity\":45,\"totalComputers\":45,\"workingComputers\":42,\"brokenComputers\":3,\"status\":\"AVAILABLE\"},{\"id\":6,\"code\":\"D201\",\"building\":\"D\",\"floor\":3,\"type\":\"LAB\",\"capacity\":60,\"totalComputers\":60,\"workingComputers\":50,\"brokenComputers\":10,\"status\":\"AVAILABLE\"},{\"id\":7,\"code\":\"D205\",\"building\":\"D\",\"floor\":3,\"type\":\"THEORY\",\"capacity\":65,\"totalComputers\":0,\"workingComputers\":0,\"brokenComputers\":0,\"status\":\"AVAILABLE\"},{\"id\":8,\"code\":\"TH8-PERSIST-01\",\"building\":\"TH8\",\"floor\":8,\"type\":\"THEORY\",\"capacity\":8,\"totalComputers\":0,\"workingComputers\":0,\"brokenComputers\":0,\"status\":\"AVAILABLE\"}],\"page\":0,\"size\":5,\"totalElements\":5,\"totalPages\":1,\"sort\":\"id,asc\"}"
+                  },
+    "TC-API-03":  {
+                      "at":  "2026-12-11T20:20:36.8888840+07:00",
+                      "method":  "GET",
+                      "url":  "http://localhost:8088/api/v1/rooms/1",
+                      "status":  200,
+                      "durationMs":  36,
+                      "sentCorrelationId":  "",
+                      "correlationId":  "06d0e88c-7f90-43b2-b1b0-9ce8d7969e45",
+                      "body":  "{\"id\":1,\"code\":\"A101\",\"building\":\"A\",\"floor\":1,\"type\":\"THEORY\",\"capacity\":60,\"totalComputers\":0,\"workingComputers\":0,\"brokenComputers\":0,\"status\":\"AVAILABLE\"}"
+                  },
+    "TC-API-04":  {
+                      "at":  "2026-12-11T20:20:36.9238813+07:00",
+                      "method":  "GET",
+                      "url":  "http://localhost:8088/api/v2/reservations?page=0\u0026size=5",
+                      "status":  200,
+                      "durationMs":  29,
+                      "sentCorrelationId":  "",
+                      "correlationId":  "5f261d5f-cbde-453b-a2c6-2aeb251a70de",
+                      "body":  "{\"content\":[{\"id\":2,\"roomId\":2,\"roomCode\":\"A301\",\"requesterId\":\"STUDENT-001\",\"requesterName\":\"Student One\",\"purpose\":\"SOA\",\"startTime\":\"2026-11-10T03:00:00\",\"endTime\":\"2026-11-10T04:00:00\",\"attendeeCount\":45,\"status\":\"CONFIRMED\"},{\"id\":3,\"roomId\":1,\"roomCode\":\"A101\",\"requesterId\":\"STUDENT-001\",\"requesterName\":\"Student One\",\"purpose\":\"OOP\",\"startTime\":\"2026-11-10T03:00:00\",\"endTime\":\"2026-11-10T04:00:00\",\"attendeeCount\":50,\"status\":\"CONFIRMED\"},{\"id\":4,\"roomId\":1,\"roomCode\":\"A101\",\"requesterId\":\"STUDENT-001\",\"requesterName\":\"Student One\",\"purpose\":\"SOA\",\"startTime\":\"2026-11-11T01:00:00\",\"endTime\":\"2026-11-11T02:00:00\",\"attendeeCount\":45,\"status\":\"CONFIRMED\"},{\"id\":5,\"roomId\":1,\"roomCode\":\"A101\",\"requesterId\":\"STUDENT-001\",\"requesterName\":\"Student One\",\"purpose\":\"TH8 DEP06 persistence check\",\"startTime\":\"2035-01-21T11:00:00\",\"endTime\":\"2035-01-21T12:00:00\",\"attendeeCount\":10,\"status\":\"CONFIRMED\"},{\"id\":6,\"roomId\":1,\"roomCode\":\"A101\",\"requesterId\":\"STUDENT-001\",\"requesterName\":\"Student One\",\"purpose\":\"TH8 CONC01 parallel request 3\",\"startTime\":\"2034-01-15T12:00:00\",\"endTime\":\"2034-01-15T13:00:00\",\"attendeeCount\":10,\"status\":\"CONFIRMED\"}],\"page\":0,\"size\":5,\"totalElements\":8,\"totalPages\":2,\"sort\":\"id,asc\"}"
+                  },
+    "TC-API-05":  {
+                      "at":  "2026-12-11T20:20:36.9508821+07:00",
+                      "method":  "GET",
+                      "url":  "http://localhost:8088/api/v1/reservations",
+                      "status":  401,
+                      "durationMs":  23,
+                      "sentCorrelationId":  "",
+                      "correlationId":  "2385a9ed-f393-4e77-84d7-76865935989f",
+                      "body":  "{\"message\":\"Cần đăng nhập bằng Bearer JWT để gọi API này\",\"timestamp\":\"2026-12-11T13:20:36.939795561Z\",\"path\":\"/api/v1/reservations\",\"status\":401,\"code\":\"AUTHENTICATION_REQUIRED\"}"
+                  },
+    "TC-API-06":  {
+                      "at":  "2026-12-11T20:20:36.9754022+07:00",
+                      "method":  "POST",
+                      "url":  "http://localhost:8088/api/v1/reservations",
+                      "status":  403,
+                      "durationMs":  15,
+                      "sentCorrelationId":  "",
+                      "correlationId":  "e0721392-c6e1-4604-9928-b697b01e08d4",
+                      "body":  "{\"message\":\"Tài khoản đã đăng nhập nhưng không có quyền thực hiện thao tác này\",\"timestamp\":\"2026-12-11T13:20:36.968741361Z\",\"path\":\"/api/v1/reservations\",\"status\":403,\"code\":\"ACCESS_DENIED\"}"
+                  },
+    "TC-BUS-01":  {
+                      "response":  {
+                                       "at":  "2026-12-11T20:20:37.2822208+07:00",
+                                       "method":  "POST",
+                                       "url":  "http://localhost:8088/api/v1/reservations",
+                                       "status":  201,
+                                       "durationMs":  267,
+                                       "sentCorrelationId":  "",
+                                       "correlationId":  "1723c1a0-7faf-49c2-90ee-44308e320a84",
+                                       "body":  "{\"id\":10,\"roomId\":1,\"roomCode\":\"A101\",\"requesterId\":\"STUDENT-001\",\"requesterName\":\"Student One\",\"purpose\":\"TH9-10 TC-BUS-01 happy path\",\"startTime\":\"2031-11-01T10:00:00\",\"endTime\":\"2031-11-01T11:00:00\",\"attendeeCount\":10,\"status\":\"CONFIRMED\"}"
+                                   },
+                      "reservationsBefore":  8,
+                      "reservationsAfter":  9
+                  },
+    "TC-BUS-02":  {
+                      "student01":  {
+                                        "httpStatus":  200,
+                                        "found":  true,
+                                        "reservationStatus":  "CONFIRMED"
+                                    },
+                      "student02":  {
+                                        "httpStatus":  200,
+                                        "found":  false
+                                    }
+                  },
+    "TC-BUS-03":  {
+                      "at":  "2026-12-11T20:20:37.4923261+07:00",
+                      "method":  "POST",
+                      "url":  "http://localhost:8088/api/v1/reservations",
+                      "status":  409,
+                      "durationMs":  66,
+                      "sentCorrelationId":  "",
+                      "correlationId":  "da58cf9a-d7fb-461e-a00c-88a01f5ba38d",
+                      "body":  "{\"message\":\"Phòng có id=1 đã có đăng ký trùng khung giờ\",\"timestamp\":\"2026-12-11T13:20:37.485553658Z\",\"path\":\"/api/v1/reservations\",\"status\":409,\"code\":\"ROOM_SCHEDULE_CONFLICT\"}"
+                  },
+    "TC-BUS-04":  {
+                      "at":  "2026-12-11T20:20:37.5323250+07:00",
+                      "method":  "POST",
+                      "url":  "http://localhost:8088/api/v1/reservations",
+                      "status":  409,
+                      "durationMs":  34,
+                      "sentCorrelationId":  "",
+                      "correlationId":  "354b775b-558c-4a90-92dc-53b196e363d1",
+                      "body":  "{\"message\":\"Phòng A101 chỉ chứa tối đa 60 người\",\"timestamp\":\"2026-12-11T13:20:37.527450858Z\",\"path\":\"/api/v1/reservations\",\"status\":409,\"code\":\"ROOM_NOT_AVAILABLE\"}"
+                  },
+    "TC-BUS-05":  {
+                      "response":  {
+                                       "at":  "2026-12-11T20:20:37.5643274+07:00",
+                                       "method":  "PATCH",
+                                       "url":  "http://localhost:8088/api/v1/reservations/10/cancel",
+                                       "status":  403,
+                                       "durationMs":  26,
+                                       "sentCorrelationId":  "",
+                                       "correlationId":  "292c6aad-afe9-4b44-b64e-f29c6641869b",
+                                       "body":  "{\"message\":\"Bạn không có quyền hủy đăng ký này\",\"timestamp\":\"2026-12-11T13:20:37.559078058Z\",\"path\":\"/api/v1/reservations/10/cancel\",\"status\":403,\"code\":\"ACCESS_DENIED\"}"
+                                   },
+                      "statusAfter":  "CONFIRMED"
+                  },
+    "TC-BUS-06":  {
+                      "response":  {
+                                       "at":  "2026-12-11T20:20:37.6388971+07:00",
+                                       "method":  "PATCH",
+                                       "url":  "http://localhost:8088/api/v1/reservations/10/cancel",
+                                       "status":  200,
+                                       "durationMs":  42,
+                                       "sentCorrelationId":  "",
+                                       "correlationId":  "58708b32-7b81-4644-96f4-f0d0eb34ddb7",
+                                       "body":  "{\"id\":10,\"roomId\":1,\"roomCode\":\"A101\",\"requesterId\":\"STUDENT-001\",\"requesterName\":\"Student One\",\"purpose\":\"TH9-10 TC-BUS-01 happy path\",\"startTime\":\"2031-11-01T10:00:00\",\"endTime\":\"2031-11-01T11:00:00\",\"attendeeCount\":10,\"status\":\"CANCELLED\"}"
+                                   },
+                      "foundAfter":  true,
+                      "statusAfter":  "CANCELLED"
+                  },
+    "TC-BUS-07":  {
+                      "at":  "2026-12-11T20:20:37.7023136+07:00",
+                      "method":  "PATCH",
+                      "url":  "http://localhost:8088/api/v1/reservations/10/cancel",
+                      "status":  409,
+                      "durationMs":  30,
+                      "sentCorrelationId":  "",
+                      "correlationId":  "250d5066-751a-4818-912d-236c76407608",
+                      "body":  "{\"message\":\"Đăng ký id=10 không thể hủy khi có trạng thái CANCELLED\",\"timestamp\":\"2026-12-11T13:20:37.697367858Z\",\"path\":\"/api/v1/reservations/10/cancel\",\"status\":409,\"code\":\"RESERVATION_NOT_CANCELLABLE\"}"
+                  },
+    "TC-BUS-08":  {
+                      "at":  "2026-12-11T20:20:37.7473153+07:00",
+                      "method":  "POST",
+                      "url":  "http://localhost:8088/api/v1/reservations",
+                      "status":  201,
+                      "durationMs":  41,
+                      "sentCorrelationId":  "",
+                      "correlationId":  "197e59f0-0285-4ffc-af38-2733cead0380",
+                      "body":  "{\"id\":11,\"roomId\":1,\"roomCode\":\"A101\",\"requesterId\":\"STUDENT-002\",\"requesterName\":\"Student Two\",\"purpose\":\"TH9-10 TC-BUS-08 slot released by cancel\",\"startTime\":\"2031-11-01T10:00:00\",\"endTime\":\"2031-11-01T11:00:00\",\"attendeeCount\":10,\"status\":\"CONFIRMED\"}"
+                  },
+    "TC-INT-02":  {
+                      "response":  {
+                                       "at":  "2026-12-11T20:20:37.8695642+07:00",
+                                       "method":  "POST",
+                                       "url":  "http://localhost:8088/api/v1/reservations",
+                                       "status":  500,
+                                       "durationMs":  67,
+                                       "sentCorrelationId":  "th910-20261211-202029-int02",
+                                       "correlationId":  "th910-20261211-202029-int02",
+                                       "body":  "{\"message\":\"Hệ thống gặp lỗi không mong muốn. Vui lòng thử lại sau.\",\"timestamp\":\"2026-12-11T13:20:37.863331057Z\",\"path\":\"/api/v1/reservations\",\"status\":500,\"code\":\"INTERNAL_ERROR\"}"
+                                   },
+                      "reservationsBefore":  9,
+                      "reservationsAfter":  9,
+                      "providerCalls":  1,
+                      "reservationLog":  [
+                                             "reservation-service-1  | 2026-12-11T13:20:37.813Z  INFO [cid=th910-20261211-202029-int02] 1 --- [RESERVATION-SERVICE] [nio-8081-exec-4] v.e.r.client.RoomClient                  : Calling Room Service to verify roomId=999999",
+                                             "reservation-service-1  | 2026-12-11T13:20:37.849Z  INFO [cid=th910-20261211-202029-int02] 1 --- [RESERVATION-SERVICE] [nio-8081-exec-4] v.e.r.client.RoomClient                  : Room Service answered 404 for roomId=999999 in 35 ms",
+                                             "reservation-service-1  | 2026-12-11T13:20:37.850Z ERROR [cid=th910-20261211-202029-int02] 1 --- [RESERVATION-SERVICE] [nio-8081-exec-4] v.e.r.common.GlobalExceptionHandler      : Unhandled exception on /api/v1/reservations",
+                                             "reservation-service-1  | 2026-12-11T13:20:37.866Z  INFO [cid=th910-20261211-202029-int02] 1 --- [RESERVATION-SERVICE] [nio-8081-exec-4] v.e.r.observability.CorrelationIdFilter  : Request completed: method=POST path=/api/v1/reservations status=500 durationMs=58"
+                                         ]
+                  },
+    "TC-INT-03":  {
+                      "roomId":  3,
+                      "response":  {
+                                       "at":  "2026-12-11T20:20:40.2352505+07:00",
+                                       "method":  "POST",
+                                       "url":  "http://localhost:8088/api/v1/reservations",
+                                       "status":  409,
+                                       "durationMs":  24,
+                                       "sentCorrelationId":  "",
+                                       "correlationId":  "af9ac95a-81bc-486d-9d21-31c3607a9f0b",
+                                       "body":  "{\"message\":\"Phòng B201 hiện có trạng thái MAINTENANCE\",\"timestamp\":\"2026-12-11T13:20:40.231681746Z\",\"path\":\"/api/v1/reservations\",\"status\":409,\"code\":\"ROOM_NOT_AVAILABLE\"}"
+                                   },
+                      "reservationsBefore":  9,
+                      "reservationsAfter":  9
+                  },
+    "TC-NEG-01":  {
+                      "at":  "2026-12-11T20:20:40.3106489+07:00",
+                      "method":  "POST",
+                      "url":  "http://localhost:8088/api/v1/reservations",
+                      "status":  400,
+                      "durationMs":  25,
+                      "sentCorrelationId":  "",
+                      "correlationId":  "2089105a-2a15-4cd3-92b7-75e15dc56763",
+                      "body":  "{\"status\":400,\"message\":\"Dữ liệu đầu vào không hợp lệ\",\"code\":\"VALIDATION_ERROR\",\"timestamp\":\"2026-12-11T13:20:40.305169245Z\",\"errors\":[\"startTime: Thời gian bắt đầu không được để trống\"],\"path\":\"/api/v1/reservations\"}"
+                  },
+    "TC-NEG-02":  {
+                      "at":  "2026-12-11T20:20:40.3332577+07:00",
+                      "method":  "POST",
+                      "url":  "http://localhost:8088/api/v1/reservations",
+                      "status":  400,
+                      "durationMs":  16,
+                      "sentCorrelationId":  "",
+                      "correlationId":  "5f65c031-7e43-4ac4-ad93-9eb48cf736e0",
+                      "body":  "{\"message\":\"Thời gian kết thúc phải sau thời gian bắt đầu\",\"timestamp\":\"2026-12-11T13:20:40.329611945Z\",\"path\":\"/api/v1/reservations\",\"status\":400,\"code\":\"INVALID_RESERVATION_TIME\"}"
+                  },
+    "TC-NEG-03":  {
+                      "at":  "2026-12-11T20:20:40.3502596+07:00",
+                      "method":  "POST",
+                      "url":  "http://localhost:8088/api/v1/reservations",
+                      "status":  400,
+                      "durationMs":  13,
+                      "sentCorrelationId":  "",
+                      "correlationId":  "2e322872-7561-40b1-a3ca-dffb1a156be8",
+                      "body":  "{\"message\":\"Thời gian bắt đầu phải ở tương lai\",\"timestamp\":\"2026-12-11T13:20:40.346953945Z\",\"path\":\"/api/v1/reservations\",\"status\":400,\"code\":\"INVALID_RESERVATION_TIME\"}"
+                  },
+    "TC-NEG-04":  {
+                      "at":  "2026-12-11T20:20:40.3692644+07:00",
+                      "method":  "POST",
+                      "url":  "http://localhost:8088/api/v1/reservations",
+                      "status":  400,
+                      "durationMs":  14,
+                      "sentCorrelationId":  "",
+                      "correlationId":  "97c84551-0f29-489e-9bf2-eb1e83061b6a",
+                      "body":  "{\"message\":\"JSON hoặc query parameter không đúng định dạng\",\"timestamp\":\"2026-12-11T13:20:40.365525545Z\",\"path\":\"/api/v1/reservations\",\"status\":400,\"code\":\"INVALID_REQUEST_FORMAT\"}"
+                  },
+    "TC-NEG-05":  {
+                      "at":  "2026-12-11T20:20:40.3973642+07:00",
+                      "method":  "POST",
+                      "url":  "http://localhost:8088/api/v1/reservations",
+                      "status":  400,
+                      "durationMs":  13,
+                      "sentCorrelationId":  "",
+                      "correlationId":  "22104855-31bc-474d-9023-776a57595130",
+                      "body":  "{\"status\":400,\"message\":\"Dữ liệu đầu vào không hợp lệ\",\"code\":\"VALIDATION_ERROR\",\"timestamp\":\"2026-12-11T13:20:40.394265545Z\",\"errors\":[\"attendeeCount: Số người tham gia phải lớn hơn 0\"],\"path\":\"/api/v1/reservations\"}"
+                  },
+    "negative-data-check":  {
+                                "reservationsBefore":  9,
+                                "reservationsAfter":  9,
+                                "unchanged":  true
+                            }
+}

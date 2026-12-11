@@ -1,0 +1,31 @@
+﻿{
+    "purpose":  "Behaviour of the build that was running BEFORE the TH9-10 improvement",
+    "runningBuild":  "before TH9-10",
+    "pastStartTime":  {
+                          "request":  "POST /api/v1/reservations with startTime = yesterday 09:00",
+                          "response":  {
+                                           "at":  "2026-12-11T20:16:57.4198024+07:00",
+                                           "method":  "POST",
+                                           "url":  "http://localhost:8088/api/v1/reservations",
+                                           "status":  201,
+                                           "durationMs":  346,
+                                           "sentCorrelationId":  "",
+                                           "correlationId":  "",
+                                           "body":  "{\"id\":8,\"roomId\":1,\"roomCode\":\"A101\",\"requesterId\":\"STUDENT-001\",\"requesterName\":\"Student One\",\"purpose\":\"TH9-10 baseline: start time in the past\",\"startTime\":\"2026-12-10T09:00:00\",\"endTime\":\"2026-12-10T10:00:00\",\"attendeeCount\":10,\"status\":\"CONFIRMED\"}"
+                                       },
+                          "reservationsBefore":  6,
+                          "reservationsAfter":  7
+                      },
+    "correlationId":  {
+                          "sent":  "th910-20261211-201628-baseline",
+                          "returnedHeader":  "",
+                          "httpStatus":  201,
+                          "reservationLogLinesWithId":  0,
+                          "roomLogLinesWithId":  0
+                      },
+    "probes":  {
+                   "livenessHttp":  401,
+                   "readinessHttp":  401
+               },
+    "cleanup":  "reservations created by this baseline were cancelled"
+}

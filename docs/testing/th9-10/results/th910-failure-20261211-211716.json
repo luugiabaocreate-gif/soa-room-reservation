@@ -1,0 +1,65 @@
+﻿{
+    "TC-FAIL-01":  {
+                       "response":  {
+                                        "at":  "2026-12-11T21:18:20.0964862+07:00",
+                                        "method":  "POST",
+                                        "url":  "http://localhost:8088/api/v1/reservations",
+                                        "status":  503,
+                                        "durationMs":  19048,
+                                        "sentCorrelationId":  "th910-20261211-211716-fail01",
+                                        "correlationId":  "th910-20261211-211716-fail01",
+                                        "body":  "{\"path\":\"/api/v1/reservations\",\"status\":503,\"code\":\"ROOM_SERVICE_UNAVAILABLE\",\"message\":\"Không thể xác minh phòng có id 1 vì Room Service đang tạm thời không phản hồi. Vui lòng thử lại sau.\",\"timestamp\":\"2026-12-11T14:18:20.093305017Z\"}"
+                                    },
+                       "reservationsBefore":  38,
+                       "reservationsWhileProviderDown":  38,
+                       "consumerContainerHealth":  "healthy",
+                       "consumerActuatorHealthHttp":  200,
+                       "consumerActuatorHealthBody":  "{\"groups\":[\"liveness\",\"readiness\"],\"status\":\"UP\"}",
+                       "providerCallAttemptsLogged":  3,
+                       "stackTraceInResponse":  false,
+                       "reservationServiceLog":  [
+                                                     "reservation-service-1  | 2026-12-11T14:18:01.055Z  INFO [cid=th910-20261211-211716-fail01] 1 --- [RESERVATION-SERVICE] [nio-8081-exec-1] v.e.r.client.RoomClient                  : Calling Room Service to verify roomId=1",
+                                                     "reservation-service-1  | 2026-12-11T14:18:07.064Z  WARN [cid=th910-20261211-211716-fail01] 1 --- [RESERVATION-SERVICE] [nio-8081-exec-1] v.e.r.client.RoomClient                  : Room Service call failed for roomId=1 after 6008 ms: ResourceAccessException",
+                                                     "reservation-service-1  | 2026-12-11T14:18:07.565Z  INFO [cid=th910-20261211-211716-fail01] 1 --- [RESERVATION-SERVICE] [nio-8081-exec-1] v.e.r.client.RoomClient                  : Calling Room Service to verify roomId=1",
+                                                     "reservation-service-1  | 2026-12-11T14:18:13.572Z  WARN [cid=th910-20261211-211716-fail01] 1 --- [RESERVATION-SERVICE] [nio-8081-exec-1] v.e.r.client.RoomClient                  : Room Service call failed for roomId=1 after 6006 ms: ResourceAccessException",
+                                                     "reservation-service-1  | 2026-12-11T14:18:14.073Z  INFO [cid=th910-20261211-211716-fail01] 1 --- [RESERVATION-SERVICE] [nio-8081-exec-1] v.e.r.client.RoomClient                  : Calling Room Service to verify roomId=1",
+                                                     "reservation-service-1  | 2026-12-11T14:18:20.084Z  WARN [cid=th910-20261211-211716-fail01] 1 --- [RESERVATION-SERVICE] [nio-8081-exec-1] v.e.r.client.RoomClient                  : Room Service call failed for roomId=1 after 6011 ms: ResourceAccessException",
+                                                     "reservation-service-1  | 2026-12-11T14:18:20.084Z ERROR [cid=th910-20261211-211716-fail01] 1 --- [RESERVATION-SERVICE] [nio-8081-exec-1] v.e.r.client.RoomClient                  : Room Service remains unavailable after all retry attempts. roomId=1",
+                                                     "reservation-service-1  | 2026-12-11T14:18:20.094Z  WARN [cid=th910-20261211-211716-fail01] 1 --- [RESERVATION-SERVICE] [nio-8081-exec-1] v.e.r.observability.CorrelationIdFilter  : Slow request completed: method=POST path=/api/v1/reservations status=503 durationMs=19041"
+                                                 ]
+                   },
+    "TC-REC-01":  {
+                      "steps":  [
+                                    "docker compose stop room-service-1 room-service-2 -\u003e exit 0",
+                                    "docker compose start room-service-1 room-service-2 -\u003e exit 0"
+                                ],
+                      "roomContainersHealthy":  true,
+                      "secondsUntilContainersHealthy":  30,
+                      "roomReadinessHttp":  200,
+                      "secondsUntilBusinessReady":  64,
+                      "secondsFromHealthyToBusinessReady":  34,
+                      "recoveryLimitSeconds":  120,
+                      "gatewayLogWhenRecoveryWasSlow":  [
+
+                                                        ],
+                      "response":  {
+                                       "at":  "2026-12-11T21:19:26.2215394+07:00",
+                                       "method":  "POST",
+                                       "url":  "http://localhost:8088/api/v1/reservations",
+                                       "status":  201,
+                                       "durationMs":  43,
+                                       "sentCorrelationId":  "th910-20261211-211716-rec01",
+                                       "correlationId":  "th910-20261211-211716-rec01",
+                                       "body":  "{\"id\":42,\"roomId\":1,\"roomCode\":\"A101\",\"requesterId\":\"STUDENT-001\",\"requesterName\":\"Student One\",\"purpose\":\"TH9-10 TC-FAIL-01 then TC-REC-01\",\"startTime\":\"2032-07-26T07:00:00\",\"endTime\":\"2032-07-26T08:00:00\",\"attendeeCount\":10,\"status\":\"CONFIRMED\"}"
+                                   },
+                      "reservationFoundInData":  true,
+                      "reservationsBefore":  38,
+                      "reservationsAfterRecovery":  39,
+                      "reservationServiceLog":  [
+                                                    "reservation-service-1  | 2026-12-11T14:19:26.183Z  INFO [cid=th910-20261211-211716-rec01] 1 --- [RESERVATION-SERVICE] [nio-8081-exec-4] v.e.r.client.RoomClient                  : Calling Room Service to verify roomId=1",
+                                                    "reservation-service-1  | 2026-12-11T14:19:26.209Z  INFO [cid=th910-20261211-211716-rec01] 1 --- [RESERVATION-SERVICE] [nio-8081-exec-4] v.e.r.client.RoomClient                  : Room Service answered for roomId=1 in 26 ms",
+                                                    "reservation-service-1  | 2026-12-11T14:19:26.218Z  INFO [cid=th910-20261211-211716-rec01] 1 --- [RESERVATION-SERVICE] [nio-8081-exec-4] v.e.r.m.ReservationEventPublisher        : Published reservation lifecycle event: action=confirmed, reservationId=42",
+                                                    "reservation-service-1  | 2026-12-11T14:19:26.219Z  INFO [cid=th910-20261211-211716-rec01] 1 --- [RESERVATION-SERVICE] [nio-8081-exec-4] v.e.r.observability.CorrelationIdFilter  : Request completed: method=POST path=/api/v1/reservations status=201 durationMs=38"
+                                                ]
+                  }
+}

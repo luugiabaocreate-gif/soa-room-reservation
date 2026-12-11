@@ -1,0 +1,160 @@
+﻿{
+    "TC-PERF-01":  {
+                       "note":  "sequential functional measurement in a test environment, not a load test",
+                       "createReservation":  {
+                                                 "ok":  10,
+                                                 "statsClientSide":  {
+                                                                         "count":  10,
+                                                                         "minMs":  23,
+                                                                         "avgMs":  29,
+                                                                         "p95Ms":  40,
+                                                                         "maxMs":  40
+                                                                     },
+                                                 "requests":  [
+                                                                  {
+                                                                      "at":  "2026-12-11T21:17:30.0276642+07:00",
+                                                                      "status":  201,
+                                                                      "durationMs":  30,
+                                                                      "sentCorrelationId":  "th910-20261211-211716-perf-c01"
+                                                                  },
+                                                                  {
+                                                                      "at":  "2026-12-11T21:17:30.0640180+07:00",
+                                                                      "status":  201,
+                                                                      "durationMs":  33,
+                                                                      "sentCorrelationId":  "th910-20261211-211716-perf-c02"
+                                                                  },
+                                                                  {
+                                                                      "at":  "2026-12-11T21:17:30.0986066+07:00",
+                                                                      "status":  201,
+                                                                      "durationMs":  33,
+                                                                      "sentCorrelationId":  "th910-20261211-211716-perf-c03"
+                                                                  },
+                                                                  {
+                                                                      "at":  "2026-12-11T21:17:30.1336374+07:00",
+                                                                      "status":  201,
+                                                                      "durationMs":  32,
+                                                                      "sentCorrelationId":  "th910-20261211-211716-perf-c04"
+                                                                  },
+                                                                  {
+                                                                      "at":  "2026-12-11T21:17:30.1752851+07:00",
+                                                                      "status":  201,
+                                                                      "durationMs":  40,
+                                                                      "sentCorrelationId":  "th910-20261211-211716-perf-c05"
+                                                                  },
+                                                                  {
+                                                                      "at":  "2026-12-11T21:17:30.2045221+07:00",
+                                                                      "status":  201,
+                                                                      "durationMs":  28,
+                                                                      "sentCorrelationId":  "th910-20261211-211716-perf-c06"
+                                                                  },
+                                                                  {
+                                                                      "at":  "2026-12-11T21:17:30.2303613+07:00",
+                                                                      "status":  201,
+                                                                      "durationMs":  23,
+                                                                      "sentCorrelationId":  "th910-20261211-211716-perf-c07"
+                                                                  },
+                                                                  {
+                                                                      "at":  "2026-12-11T21:17:30.2553016+07:00",
+                                                                      "status":  201,
+                                                                      "durationMs":  23,
+                                                                      "sentCorrelationId":  "th910-20261211-211716-perf-c08"
+                                                                  },
+                                                                  {
+                                                                      "at":  "2026-12-11T21:17:30.2809867+07:00",
+                                                                      "status":  201,
+                                                                      "durationMs":  24,
+                                                                      "sentCorrelationId":  "th910-20261211-211716-perf-c09"
+                                                                  },
+                                                                  {
+                                                                      "at":  "2026-12-11T21:17:30.3103569+07:00",
+                                                                      "status":  201,
+                                                                      "durationMs":  27,
+                                                                      "sentCorrelationId":  "th910-20261211-211716-perf-c10"
+                                                                  }
+                                                              ]
+                                             },
+                       "queryReservations":  {
+                                                 "ok":  10,
+                                                 "statsClientSide":  {
+                                                                         "count":  10,
+                                                                         "minMs":  15,
+                                                                         "avgMs":  22,
+                                                                         "p95Ms":  32,
+                                                                         "maxMs":  32
+                                                                     },
+                                                 "requests":  [
+                                                                  {
+                                                                      "at":  "2026-12-11T21:17:30.3288002+07:00",
+                                                                      "status":  200,
+                                                                      "durationMs":  16,
+                                                                      "sentCorrelationId":  "th910-20261211-211716-perf-q01"
+                                                                  },
+                                                                  {
+                                                                      "at":  "2026-12-11T21:17:30.3451300+07:00",
+                                                                      "status":  200,
+                                                                      "durationMs":  15,
+                                                                      "sentCorrelationId":  "th910-20261211-211716-perf-q02"
+                                                                  },
+                                                                  {
+                                                                      "at":  "2026-12-11T21:17:30.3631143+07:00",
+                                                                      "status":  200,
+                                                                      "durationMs":  16,
+                                                                      "sentCorrelationId":  "th910-20261211-211716-perf-q03"
+                                                                  },
+                                                                  {
+                                                                      "at":  "2026-12-11T21:17:30.3791156+07:00",
+                                                                      "status":  200,
+                                                                      "durationMs":  15,
+                                                                      "sentCorrelationId":  "th910-20261211-211716-perf-q04"
+                                                                  },
+                                                                  {
+                                                                      "at":  "2026-12-11T21:17:30.4087546+07:00",
+                                                                      "status":  200,
+                                                                      "durationMs":  27,
+                                                                      "sentCorrelationId":  "th910-20261211-211716-perf-q05"
+                                                                  },
+                                                                  {
+                                                                      "at":  "2026-12-11T21:17:30.4440497+07:00",
+                                                                      "status":  200,
+                                                                      "durationMs":  32,
+                                                                      "sentCorrelationId":  "th910-20261211-211716-perf-q06"
+                                                                  },
+                                                                  {
+                                                                      "at":  "2026-12-11T21:17:30.4783979+07:00",
+                                                                      "status":  200,
+                                                                      "durationMs":  26,
+                                                                      "sentCorrelationId":  "th910-20261211-211716-perf-q07"
+                                                                  },
+                                                                  {
+                                                                      "at":  "2026-12-11T21:17:30.5048962+07:00",
+                                                                      "status":  200,
+                                                                      "durationMs":  24,
+                                                                      "sentCorrelationId":  "th910-20261211-211716-perf-q08"
+                                                                  },
+                                                                  {
+                                                                      "at":  "2026-12-11T21:17:30.5322471+07:00",
+                                                                      "status":  200,
+                                                                      "durationMs":  25,
+                                                                      "sentCorrelationId":  "th910-20261211-211716-perf-q09"
+                                                                  },
+                                                                  {
+                                                                      "at":  "2026-12-11T21:17:30.5548355+07:00",
+                                                                      "status":  200,
+                                                                      "durationMs":  20,
+                                                                      "sentCorrelationId":  "th910-20261211-211716-perf-q10"
+                                                                  }
+                                                              ]
+                                             },
+                       "reservationServiceAccessLog":  {
+                                                           "linesMatched":  20,
+                                                           "statsServerSide":  {
+                                                                                   "count":  20,
+                                                                                   "minMs":  9,
+                                                                                   "avgMs":  19,
+                                                                                   "p95Ms":  26,
+                                                                                   "maxMs":  35
+                                                                               }
+                                                       },
+                       "requestsAtOrAbove1000ms":  0
+                   }
+}

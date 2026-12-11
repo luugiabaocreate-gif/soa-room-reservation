@@ -1,0 +1,324 @@
+﻿api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 6c6573bbb3b8/172.20.0.8:8080
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+api-gateway-1  | io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: 9d94552a7242/172.20.0.10:8084
+api-gateway-1  | Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused

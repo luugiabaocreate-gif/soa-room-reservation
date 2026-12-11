@@ -1,0 +1,47 @@
+﻿{
+    "TC-MON-03":  {
+                      "steps":  [
+                                    "docker compose stop reservation-db -\u003e exit 0",
+                                    "docker compose start reservation-db -\u003e exit 0"
+                                ],
+                      "before":  {
+                                     "livenessHttp":  200,
+                                     "readinessHttp":  200
+                                 },
+                      "databaseStopped":  {
+                                              "liveness":  {
+                                                               "at":  "2026-12-11T20:30:42.9637956+07:00",
+                                                               "method":  "GET",
+                                                               "url":  "http://localhost:8081/actuator/health/liveness",
+                                                               "status":  200,
+                                                               "durationMs":  3,
+                                                               "sentCorrelationId":  "",
+                                                               "correlationId":  "6d756db7-7aca-4d32-b457-f0b1c69bf9b8",
+                                                               "body":  "{\"status\":\"UP\"}"
+                                                           },
+                                              "readiness":  {
+                                                                "at":  "2026-12-11T20:31:12.9737011+07:00",
+                                                                "method":  "GET",
+                                                                "url":  "http://localhost:8081/actuator/health/readiness",
+                                                                "status":  503,
+                                                                "durationMs":  30008,
+                                                                "sentCorrelationId":  "",
+                                                                "correlationId":  "f40d0b71-2111-4b31-a4cb-74569bb3c45e",
+                                                                "body":  "{\"status\":\"DOWN\"}"
+                                                            }
+                                          },
+                      "afterDatabaseStarted":  {
+                                                   "readiness":  {
+                                                                     "at":  "2026-12-11T20:31:24.1382238+07:00",
+                                                                     "method":  "GET",
+                                                                     "url":  "http://localhost:8081/actuator/health/readiness",
+                                                                     "status":  200,
+                                                                     "durationMs":  4,
+                                                                     "sentCorrelationId":  "",
+                                                                     "correlationId":  "896af281-5fcb-4553-a586-860910d97e36",
+                                                                     "body":  "{\"status\":\"UP\"}"
+                                                                 },
+                                                   "secondsUntilReady":  0
+                                               }
+                  }
+}

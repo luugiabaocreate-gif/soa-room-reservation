@@ -1,0 +1,61 @@
+﻿{
+    "TC-FAIL-02":  {
+                       "providerDelayMs":  5000,
+                       "consumerReadTimeoutMs":  3000,
+                       "consumerMaxAttempts":  3,
+                       "response":  {
+                                        "at":  "2026-12-11T21:20:45.7723967+07:00",
+                                        "method":  "POST",
+                                        "url":  "http://localhost:8088/api/v1/reservations",
+                                        "status":  504,
+                                        "durationMs":  19052,
+                                        "sentCorrelationId":  "th910-20261211-211716-slow01",
+                                        "correlationId":  "th910-20261211-211716-slow01",
+                                        "body":  "{\"path\":\"/api/v1/reservations\",\"status\":504,\"code\":\"ROOM_SERVICE_TIMEOUT\",\"message\":\"Room Service phản hồi quá thời gian cho phép. Vui lòng thử lại sau.\",\"timestamp\":\"2026-12-11T14:20:45.769712628Z\"}"
+                                    },
+                       "reservationsBefore":  39,
+                       "reservationsAfter":  39,
+                       "failedAttemptsLogged":  3,
+                       "providerRequestsDelayed":  6,
+                       "reservationServiceLog":  [
+                                                     "reservation-service-1  | 2026-12-11T14:20:26.734Z  INFO [cid=th910-20261211-211716-slow01] 1 --- [RESERVATION-SERVICE] [nio-8081-exec-8] v.e.r.client.RoomClient                  : Calling Room Service to verify roomId=1",
+                                                     "reservation-service-1  | 2026-12-11T14:20:32.744Z  WARN [cid=th910-20261211-211716-slow01] 1 --- [RESERVATION-SERVICE] [nio-8081-exec-8] v.e.r.client.RoomClient                  : Room Service call failed for roomId=1 after 6009 ms: ResourceAccessException",
+                                                     "reservation-service-1  | 2026-12-11T14:20:33.245Z  INFO [cid=th910-20261211-211716-slow01] 1 --- [RESERVATION-SERVICE] [nio-8081-exec-8] v.e.r.client.RoomClient                  : Calling Room Service to verify roomId=1",
+                                                     "reservation-service-1  | 2026-12-11T14:20:39.254Z  WARN [cid=th910-20261211-211716-slow01] 1 --- [RESERVATION-SERVICE] [nio-8081-exec-8] v.e.r.client.RoomClient                  : Room Service call failed for roomId=1 after 6008 ms: ResourceAccessException",
+                                                     "reservation-service-1  | 2026-12-11T14:20:39.756Z  INFO [cid=th910-20261211-211716-slow01] 1 --- [RESERVATION-SERVICE] [nio-8081-exec-8] v.e.r.client.RoomClient                  : Calling Room Service to verify roomId=1",
+                                                     "reservation-service-1  | 2026-12-11T14:20:45.764Z  WARN [cid=th910-20261211-211716-slow01] 1 --- [RESERVATION-SERVICE] [nio-8081-exec-8] v.e.r.client.RoomClient                  : Room Service call failed for roomId=1 after 6007 ms: ResourceAccessException",
+                                                     "reservation-service-1  | 2026-12-11T14:20:45.765Z ERROR [cid=th910-20261211-211716-slow01] 1 --- [RESERVATION-SERVICE] [nio-8081-exec-8] v.e.r.client.RoomClient                  : Room Service remains unavailable after all retry attempts. roomId=1",
+                                                     "reservation-service-1  | 2026-12-11T14:20:45.770Z  WARN [cid=th910-20261211-211716-slow01] 1 --- [RESERVATION-SERVICE] [nio-8081-exec-8] v.e.r.observability.CorrelationIdFilter  : Slow request completed: method=POST path=/api/v1/reservations status=504 durationMs=19044"
+                                                 ],
+                       "roomServiceLog":  [
+                                              "room-service-1-1  | 2026-12-11T14:20:26.751Z  WARN [cid=th910-20261211-211716-slow01] 1 --- [ROOM-SERVICE] [nio-8080-exec-9] v.e.r.o.SimulatedDelayFilter             : TEST-ONLY: delaying /api/v1/rooms/1 by 5000 ms",
+                                              "room-service-1-1  | 2026-12-11T14:20:31.961Z  WARN [cid=th910-20261211-211716-slow01] 1 --- [ROOM-SERVICE] [nio-8080-exec-9] v.e.r.observability.CorrelationIdFilter  : Slow request completed: method=GET path=/api/v1/rooms/1 status=200 durationMs=5221",
+                                              "room-service-1-1  | 2026-12-11T14:20:36.255Z  WARN [cid=th910-20261211-211716-slow01] 1 --- [ROOM-SERVICE] [nio-8080-exec-1] v.e.r.o.SimulatedDelayFilter             : TEST-ONLY: delaying /api/v1/rooms/1 by 5000 ms",
+                                              "room-service-1-1  | 2026-12-11T14:20:39.762Z  WARN [cid=th910-20261211-211716-slow01] 1 --- [ROOM-SERVICE] [nio-8080-exec-2] v.e.r.o.SimulatedDelayFilter             : TEST-ONLY: delaying /api/v1/rooms/1 by 5000 ms",
+                                              "room-service-1-1  | 2026-12-11T14:20:41.265Z  WARN [cid=th910-20261211-211716-slow01] 1 --- [ROOM-SERVICE] [nio-8080-exec-1] v.e.r.observability.CorrelationIdFilter  : Slow request completed: method=GET path=/api/v1/rooms/1 status=200 durationMs=5012",
+                                              "room-service-1-1  | 2026-12-11T14:20:44.767Z  WARN [cid=th910-20261211-211716-slow01] 1 --- [ROOM-SERVICE] [nio-8080-exec-2] v.e.r.observability.CorrelationIdFilter  : Slow request completed: method=GET path=/api/v1/rooms/1 status=200 durationMs=5008",
+                                              "room-service-2-1  | 2026-12-11T14:20:29.745Z  WARN [cid=th910-20261211-211716-slow01] 1 --- [ROOM-SERVICE] [nio-8084-exec-2] v.e.r.o.SimulatedDelayFilter             : TEST-ONLY: delaying /api/v1/rooms/1 by 5000 ms",
+                                              "room-service-2-1  | 2026-12-11T14:20:33.252Z  WARN [cid=th910-20261211-211716-slow01] 1 --- [ROOM-SERVICE] [nio-8084-exec-4] v.e.r.o.SimulatedDelayFilter             : TEST-ONLY: delaying /api/v1/rooms/1 by 5000 ms",
+                                              "room-service-2-1  | 2026-12-11T14:20:34.774Z  WARN [cid=th910-20261211-211716-slow01] 1 --- [ROOM-SERVICE] [nio-8084-exec-2] v.e.r.observability.CorrelationIdFilter  : Slow request completed: method=GET path=/api/v1/rooms/1 status=200 durationMs=5033",
+                                              "room-service-2-1  | 2026-12-11T14:20:38.258Z  WARN [cid=th910-20261211-211716-slow01] 1 --- [ROOM-SERVICE] [nio-8084-exec-4] v.e.r.observability.CorrelationIdFilter  : Slow request completed: method=GET path=/api/v1/rooms/1 status=200 durationMs=5010",
+                                              "room-service-2-1  | 2026-12-11T14:20:42.766Z  WARN [cid=th910-20261211-211716-slow01] 1 --- [ROOM-SERVICE] [nio-8084-exec-7] v.e.r.o.SimulatedDelayFilter             : TEST-ONLY: delaying /api/v1/rooms/1 by 5000 ms",
+                                              "room-service-2-1  | 2026-12-11T14:20:47.771Z  WARN [cid=th910-20261211-211716-slow01] 1 --- [ROOM-SERVICE] [nio-8084-exec-7] v.e.r.observability.CorrelationIdFilter  : Slow request completed: method=GET path=/api/v1/rooms/1 status=200 durationMs=5008"
+                                          ]
+                   },
+    "TC-REC-02":  {
+                      "steps":  [
+                                    "docker compose -f docker-compose.yml -f docker-compose.th9-slow-provider.yml up -d --no-deps room-service-1 room-service-2 -\u003e exit 0",
+                                    "docker compose up -d --no-deps room-service-1 room-service-2 -\u003e exit 0"
+                                ],
+                      "response":  {
+                                       "at":  "2026-12-11T21:21:57.6030097+07:00",
+                                       "method":  "POST",
+                                       "url":  "http://localhost:8088/api/v1/reservations",
+                                       "status":  201,
+                                       "durationMs":  62,
+                                       "sentCorrelationId":  "th910-20261211-211716-rec02",
+                                       "correlationId":  "th910-20261211-211716-rec02",
+                                       "body":  "{\"id\":43,\"roomId\":1,\"roomCode\":\"A101\",\"requesterId\":\"STUDENT-001\",\"requesterName\":\"Student One\",\"purpose\":\"TH9-10 TC-FAIL-02 then TC-REC-02\",\"startTime\":\"2035-06-27T12:00:00\",\"endTime\":\"2035-06-27T13:00:00\",\"attendeeCount\":10,\"status\":\"CONFIRMED\"}"
+                                   }
+                  }
+}

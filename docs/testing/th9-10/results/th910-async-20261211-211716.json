@@ -1,0 +1,33 @@
+﻿{
+    "TC-FAIL-03":  {
+                       "auditContainerState":  "exited",
+                       "response":  {
+                                        "at":  "2026-12-11T21:17:37.0392297+07:00",
+                                        "method":  "POST",
+                                        "url":  "http://localhost:8088/api/v1/reservations",
+                                        "status":  201,
+                                        "durationMs":  25,
+                                        "sentCorrelationId":  "th910-20261211-211716-async01",
+                                        "correlationId":  "th910-20261211-211716-async01",
+                                        "body":  "{\"id\":41,\"roomId\":1,\"roomCode\":\"A101\",\"requesterId\":\"STUDENT-001\",\"requesterName\":\"Student One\",\"purpose\":\"TH9-10 TC-FAIL-03 audit consumer stopped\",\"startTime\":\"2033-10-12T08:00:00\",\"endTime\":\"2033-10-12T09:00:00\",\"attendeeCount\":10,\"status\":\"CONFIRMED\"}"
+                                    },
+                       "auditLogLinesWhileStopped":  0,
+                       "reservationServiceLog":  [
+                                                     "reservation-service-1  | 2026-12-11T14:17:37.020Z  INFO [cid=th910-20261211-211716-async01] 1 --- [RESERVATION-SERVICE] [io-8081-exec-10] v.e.r.client.RoomClient                  : Calling Room Service to verify roomId=1",
+                                                     "reservation-service-1  | 2026-12-11T14:17:37.028Z  INFO [cid=th910-20261211-211716-async01] 1 --- [RESERVATION-SERVICE] [io-8081-exec-10] v.e.r.client.RoomClient                  : Room Service answered for roomId=1 in 7 ms",
+                                                     "reservation-service-1  | 2026-12-11T14:17:37.035Z  INFO [cid=th910-20261211-211716-async01] 1 --- [RESERVATION-SERVICE] [io-8081-exec-10] v.e.r.m.ReservationEventPublisher        : Published reservation lifecycle event: action=confirmed, reservationId=41",
+                                                     "reservation-service-1  | 2026-12-11T14:17:37.037Z  INFO [cid=th910-20261211-211716-async01] 1 --- [RESERVATION-SERVICE] [io-8081-exec-10] v.e.r.observability.CorrelationIdFilter  : Request completed: method=POST path=/api/v1/reservations status=201 durationMs=20"
+                                                 ]
+                   },
+    "TC-REC-03":  {
+                      "steps":  [
+                                    "docker compose stop audit-service -\u003e exit 0",
+                                    "docker compose start audit-service -\u003e exit 0"
+                                ],
+                      "auditHealthy":  true,
+                      "secondsUntilEventLogged":  11,
+                      "auditServiceLog":  [
+                                              "audit-service-1  | 2026-12-11T14:17:48.451Z  INFO [cid=th910-20261211-211716-async01] 1 --- [AUDIT-SERVICE] [ntContainer#0-1] v.e.a.m.ReservationAuditConsumer         : AUDIT EVENT RECEIVED: eventId=e4ac437a-815d-48cf-805e-07bd54b7f017, type=reservation.confirmed, reservationId=41, roomCode=A101, requesterId=STUDENT-001, status=CONFIRMED"
+                                          ]
+                  }
+}

@@ -306,8 +306,8 @@
       "Kiểm tra log"
     ],
     "expected": "HTTP 404; code ROOM_NOT_FOUND; không tạo đăng ký; Consumer không gọi lại (không retry)",
-    "analysis": "404 là lỗi nghiệp vụ, gọi lại cũng cho cùng kết quả nên không retry",
-    "improvement": "Không cần: Kết quả đúng thiết kế"
+    "analysis": "404 là lỗi nghiệp vụ, gọi lại cũng cho cùng kết quả nên không retry. Lần chạy 20261211-202029 trả 500 INTERNAL_ERROR: Lỗi hồi quy từ TH8 (xem improvement-report.md, mục C4)",
+    "improvement": "Đã triển khai: RoomClient có phương thức @Recover trả nguyên ngoại lệ nghiệp vụ về cho tầng xử lý lỗi"
   },
   {
     "id": "TC-INT-03",
@@ -647,13 +647,13 @@
     "steps": [
       "Khởi động lại hai Room instance",
       "Chờ health check healthy",
-      "Chờ nghiệp vụ sẵn sàng (Eureka cập nhật)",
+      "Chờ nghiệp vụ sẵn sàng và đo thời gian",
       "Gửi lại request",
       "Kiểm tra dữ liệu và log"
     ],
-    "expected": "HTTP 201 CONFIRMED; đăng ký có trong dữ liệu; ghi nhận thời gian container healthy và thời gian nghiệp vụ sẵn sàng",
-    "analysis": "Sau khi container healthy vẫn cần thêm thời gian để Eureka và LoadBalancer cập nhật danh sách instance",
-    "improvement": "Không cần: Kết quả đúng thiết kế"
+    "expected": "HTTP 201 CONFIRMED; đăng ký có trong dữ liệu; nghiệp vụ sẵn sàng trong vòng 120 giây sau khi container healthy",
+    "analysis": "Container healthy chưa có nghĩa nghiệp vụ đã phục hồi. Lần chạy 20261211-202029: Gateway vẫn trả 500 cho API của Room hơn 8 phút sau khi container healthy (xem improvement-report.md, mục C5)",
+    "improvement": "Đã triển khai: Các dịch vụ đăng ký vào Eureka bằng địa chỉ IP (eureka.instance.prefer-ip-address=true)"
   },
   {
     "id": "TC-FAIL-02",

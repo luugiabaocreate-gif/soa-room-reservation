@@ -56,6 +56,9 @@ eureka:
     fetch-registry: true
   instance:
     instance-id: ${spring.application.name}:${INSTANCE_ID:${server.port}}
+    # TH9-10 improvement (TC-REC-01): register by IP, not by container hostname,
+    # so no client depends on a cached DNS answer after a container restart.
+    prefer-ip-address: true
 
 management:
   endpoints:

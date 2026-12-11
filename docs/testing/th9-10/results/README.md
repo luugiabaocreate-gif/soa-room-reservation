@@ -4,6 +4,7 @@ Các file trong thư mục này do `tests/th9-10/Invoke-TH910Evidence.ps1` ghi r
 
 | File | Nội dung |
 |---|---|
+| `run-history.md` | Một dòng cho mỗi lần chạy |
 | `test-execution-report-<thời điểm>.md` | Bảng tổng hợp và 37 test case theo mẫu, kèm kết quả thực tế |
 | `th910-functional-*.json` | API, Business, Integration (lỗi nghiệp vụ), Negative |
 | `th910-duplicate-*.json` | Request lặp tuần tự và đồng thời |

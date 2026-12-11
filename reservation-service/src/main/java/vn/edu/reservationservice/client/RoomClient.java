@@ -152,6 +152,27 @@ public class RoomClient {
         throw new RoomServiceUnavailableException(roomId, exception);
     }
 
+    /**
+     * Failures that must reach the caller unchanged: a business answer from the
+     * Provider ({@link RoomNotFoundException}) or a failure that is already
+     * mapped ({@link RoomServiceUnavailableException}).
+     *
+     * <p>Spring Retry looks for a recovery method for every exception that
+     * leaves a {@code @Retryable} method, retryable or not. Without this
+     * method it finds none for these types and wraps them in
+     * {@code ExhaustedRetryException("Cannot locate recovery method")}; since
+     * the TH8 catch-all handler that wrapper became 500 INTERNAL_ERROR instead
+     * of 404 ROOM_NOT_FOUND (found by TH9-10 test case TC-INT-02). The method
+     * above stays the closer match for every {@code RestClientException}.
+     */
+    @Recover
+    public RoomResponse rethrowNonRetryableRoomFailure(
+            RuntimeException exception,
+            Long roomId
+    ) {
+        throw exception;
+    }
+
     @Recover
     public RoomDirectoryPage recoverFromRoomDirectoryFailure(
             RestClientException exception,
@@ -166,5 +187,15 @@ public class RoomClient {
         );
 
         throw new RoomServiceUnavailableException("lấy danh mục phòng phù hợp", exception);
+    }
+
+    /** Same rule as {@link #rethrowNonRetryableRoomFailure} for the directory lookup. */
+    @Recover
+    public RoomDirectoryPage rethrowNonRetryableDirectoryFailure(
+            RuntimeException exception,
+            String roomType,
+            Integer minimumCapacity
+    ) {
+        throw exception;
     }
 }

@@ -408,8 +408,8 @@ Số test case theo loại (một test case có thể thuộc nhiều loại):
 | HTTP Status | Ghi theo từng lần chạy |
 | Execution Status | Ghi theo từng lần chạy (PASS/FAIL) |
 | Evidence | File JSON `results/th910-<nhóm>-*.json`: Request, response, thời gian, dòng log, trạng thái dữ liệu |
-| Analysis | 404 là lỗi nghiệp vụ, gọi lại cũng cho cùng kết quả nên không retry |
-| Improvement | Không cần: Kết quả đúng thiết kế |
+| Analysis | 404 là lỗi nghiệp vụ, gọi lại cũng cho cùng kết quả nên không retry. Lần chạy 20261211-202029 trả 500 INTERNAL_ERROR: Lỗi hồi quy từ TH8 (xem improvement-report.md, mục C4) |
+| Improvement | Đã triển khai: RoomClient có phương thức @Recover trả nguyên ngoại lệ nghiệp vụ về cho tầng xử lý lỗi |
 
 <a id="tc-int-03"></a>
 
@@ -776,14 +776,14 @@ Số test case theo loại (một test case có thể thuộc nhiều loại):
 | Objective | Chứng minh hệ thống phục hồi về mặt nghiệp vụ, không chỉ là container đã chạy lại |
 | Preconditions | Đã chạy TC-FAIL-01 |
 | Input Data | Gửi lại đúng request đã thất bại ở TC-FAIL-01 |
-| Steps | 1. Khởi động lại hai Room instance. 2. Chờ health check healthy. 3. Chờ nghiệp vụ sẵn sàng (Eureka cập nhật). 4. Gửi lại request. 5. Kiểm tra dữ liệu và log. |
-| Expected Result | HTTP 201 CONFIRMED; đăng ký có trong dữ liệu; ghi nhận thời gian container healthy và thời gian nghiệp vụ sẵn sàng |
+| Steps | 1. Khởi động lại hai Room instance. 2. Chờ health check healthy. 3. Chờ nghiệp vụ sẵn sàng và đo thời gian. 4. Gửi lại request. 5. Kiểm tra dữ liệu và log. |
+| Expected Result | HTTP 201 CONFIRMED; đăng ký có trong dữ liệu; nghiệp vụ sẵn sàng trong vòng 120 giây sau khi container healthy |
 | Actual Result | Ghi theo từng lần chạy trong `results/test-execution-report-*.md` |
 | HTTP Status | Ghi theo từng lần chạy |
 | Execution Status | Ghi theo từng lần chạy (PASS/FAIL) |
 | Evidence | File JSON `results/th910-<nhóm>-*.json`: Request, response, thời gian, dòng log, trạng thái dữ liệu |
-| Analysis | Sau khi container healthy vẫn cần thêm thời gian để Eureka và LoadBalancer cập nhật danh sách instance |
-| Improvement | Không cần: Kết quả đúng thiết kế |
+| Analysis | Container healthy chưa có nghĩa nghiệp vụ đã phục hồi. Lần chạy 20261211-202029: Gateway vẫn trả 500 cho API của Room hơn 8 phút sau khi container healthy (xem improvement-report.md, mục C5) |
+| Improvement | Đã triển khai: Các dịch vụ đăng ký vào Eureka bằng địa chỉ IP (eureka.instance.prefer-ip-address=true) |
 
 <a id="tc-fail-02"></a>
 

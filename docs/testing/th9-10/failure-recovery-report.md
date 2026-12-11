@@ -36,12 +36,14 @@ Kết quả thực tế (HTTP status, thời gian, PASS/FAIL) của từng lần
 | 1 | `docker compose start room-service-1 room-service-2` | | `steps` |
 | 2 | Chờ healthcheck | Thời gian đến khi container `healthy` | `secondsUntilContainersHealthy` |
 | 3 | Gọi `/actuator/health/readiness` của Room | Ứng dụng sẵn sàng | `roomReadinessHttp` |
-| 4 | Chờ luồng nghiệp vụ thật chạy được | Thời gian đến khi nghiệp vụ sẵn sàng | `secondsUntilBusinessReady` |
+| 4 | Chờ luồng nghiệp vụ thật chạy được (tối đa 660 giây) | Thời gian đến khi nghiệp vụ sẵn sàng | `secondsUntilBusinessReady`, `secondsFromHealthyToBusinessReady` |
 | 5 | Gửi lại **đúng request đã thất bại** | Lần này phải thành công | `response` |
 | 6 | Tìm đăng ký trong danh sách | Dữ liệu được ghi đúng | `reservationFoundInData`, `reservationsAfterRecovery` |
 | 7 | Đọc log | Log có lần gọi Room thành công | `reservationServiceLog` |
 
-Điều kiện PASS: Container healthy, readiness 200, request trả 201 và đăng ký có trong dữ liệu.
+Điều kiện PASS: Container healthy, readiness 200, nghiệp vụ sẵn sàng trong vòng 120 giây sau khi container healthy, request trả 201 và đăng ký có trong dữ liệu.
+
+Nếu thời gian phục hồi vượt 120 giây, script vẫn chờ để đo con số thật, ghi thêm các dòng log từ chối kết nối của API Gateway (`gatewayLogWhenRecoveryWasSlow`) và đánh FAIL. Lần chạy 20261211-202029 đã FAIL ở bước này; nguyên nhân và cách sửa ở [improvement-report.md](improvement-report.md), mục C5.
 
 Ý nghĩa: Bước 2 và bước 4 là hai mốc thời gian khác nhau. Container healthy chỉ chứng minh dịch vụ đã khởi động lại. Hệ thống chỉ được coi là phục hồi khi request nghiệp vụ chạy được, và khoảng chênh giữa hai mốc là thời gian Eureka và LoadBalancer cập nhật danh sách instance.
 

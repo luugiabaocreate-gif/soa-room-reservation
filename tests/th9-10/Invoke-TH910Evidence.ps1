@@ -28,6 +28,7 @@ Output: docs/testing/th9-10/results
   th910-<group>-<stamp>.json            raw requests, responses, log lines
   test-execution-report-<stamp>.md      summary table + every test case in the
                                         course template with actual results
+  run-history.md                        one line per run
 No JWT, password or .env value is written to any evidence file.
 Windows PowerShell 5.1+. Requires the stack to be up and healthy.
 #>
@@ -236,6 +237,23 @@ function Wait-Healthy {
     return $false
 }
 
+function Get-Snippet {
+    # First 160 characters of a response body on one line, for error messages.
+    param([string]$Text)
+    if ([string]::IsNullOrEmpty($Text)) { return '' }
+    $flat = $Text -replace "`r?`n", ' '
+    if ($flat.Length -gt 160) { $flat = $flat.Substring(0, 160) }
+    return $flat
+}
+
+function Get-ErrorText {
+    # Error message plus the script line that raised it.
+    param($ErrorRecord)
+    $line = 0
+    try { $line = $ErrorRecord.InvocationInfo.ScriptLineNumber } catch { $line = 0 }
+    return "$($ErrorRecord.Exception.Message) (script line $line)"
+}
+
 function Invoke-Probe {
     param([string]$Token)
     $result = Invoke-Http -Method 'GET' -Url (Get-GatewayUrl '/api/v1/discovery/room-provider') -Token $Token
@@ -248,9 +266,10 @@ function Wait-BusinessReady {
     # Reservation Eureka + LoadBalancer caches need ~30-90 s before
     # AUTH-SERVICE and ROOM-SERVICE are routable again. Poll the real business
     # path (login -> Room list -> Reservation->Room probe) until it works.
-    param([string]$Reason)
+    param([string]$Reason, [int]$TimeoutSeconds = 0)
+    if ($TimeoutSeconds -le 0) { $TimeoutSeconds = $DiscoveryTimeoutSeconds }
     $started = Get-Date
-    $deadline = $started.AddSeconds($DiscoveryTimeoutSeconds)
+    $deadline = $started.AddSeconds($TimeoutSeconds)
     $last = ''
     while ((Get-Date) -lt $deadline) {
         $login = Invoke-Http -Method 'POST' -Url (Get-GatewayUrl '/api/v1/auth/login') -Body @{ username = 'student01'; password = $DemoPassword }
@@ -264,12 +283,14 @@ function Wait-BusinessReady {
                 return $token
             }
             $last = "login=200 rooms=$($rooms.status) probe=$($probe.status)"
+            if ($rooms.status -ne 200) { $last = $last + ' roomsBody=' + (Get-Snippet $rooms.body) }
+            if ($probe.status -ne 200) { $last = $last + ' probeBody=' + (Get-Snippet $probe.body) }
         } else {
             $last = "login=$($login.status)"
         }
         Start-Sleep -Seconds 3
     }
-    throw "Not business-ready after $DiscoveryTimeoutSeconds s ($Reason); last: $last"
+    throw "Not business-ready after $TimeoutSeconds s ($Reason); last: $last"
 }
 
 function Get-AvailableRoom {
@@ -378,19 +399,27 @@ function Save-Evidence {
 }
 
 function Get-Stats {
-    param([int[]]$Values)
-    if ($null -eq $Values -or $Values.Count -eq 0) {
+    # Plain arrays and integer arithmetic only: typed arrays and generic lists
+    # raised "Argument types do not match" in Windows PowerShell 5.1.
+    param($Values)
+    $numbers = @()
+    foreach ($item in @($Values)) {
+        if ($null -ne $item) { $numbers += [int]$item }
+    }
+    $count = $numbers.Count
+    if ($count -eq 0) {
         return [PSCustomObject]@{ count = 0; minMs = 0; avgMs = 0; p95Ms = 0; maxMs = 0 }
     }
-    $sorted = @($Values | Sort-Object)
-    $index = [int][Math]::Ceiling(0.95 * $sorted.Count) - 1
-    if ($index -lt 0) { $index = 0 }
+    $sorted = @($numbers | Sort-Object)
     $sum = 0
-    foreach ($value in $sorted) { $sum += $value }
+    foreach ($number in $sorted) { $sum = $sum + $number }
+    # Nearest-rank 95th percentile: the smallest rank with rank/count >= 0.95.
+    $rank = 1
+    while (($rank * 100) -lt ($count * 95)) { $rank = $rank + 1 }
+    $average = [int]($sum / $count)
     return [PSCustomObject]@{
-        count = $sorted.Count; minMs = $sorted[0]
-        avgMs = [int][Math]::Round($sum / $sorted.Count)
-        p95Ms = $sorted[$index]; maxMs = $sorted[$sorted.Count - 1]
+        count = $count; minMs = $sorted[0]; avgMs = $average
+        p95Ms = $sorted[$rank - 1]; maxMs = $sorted[$count - 1]
     }
 }
 
@@ -667,7 +696,7 @@ if ($Groups -contains 'FUNCTIONAL') {
         Write-Host "  data check after TC-NEG-01..05: reservations $totalBeforeNegative -> $totalAfterNegative"
     }
     catch {
-        Add-GroupError $groupIds $_.Exception.Message
+        Add-GroupError $groupIds (Get-ErrorText $_)
     }
     $null = Save-Evidence 'functional' $ev
 }
@@ -718,7 +747,7 @@ if ($Groups -contains 'DUPLICATE') {
         foreach ($response in $responses) { $null = Invoke-Cancel $student (Get-CreatedId $response) }
     }
     catch {
-        Add-GroupError $groupIds $_.Exception.Message
+        Add-GroupError $groupIds (Get-ErrorText $_)
     }
     $null = Save-Evidence 'duplicate' $ev
 }
@@ -761,7 +790,7 @@ if ($Groups -contains 'MONITORING') {
         Add-Result 'TC-MON-02' ($anonymous.status -eq 401 -and $asStudent.status -eq 403 -and $asAdmin.status -eq 200 -and $hasRequestMetric -and $envResult.status -ne 200) "$($anonymous.status), $($asStudent.status), $($asAdmin.status), $($envResult.status)" "metrics: anonymous=$($anonymous.status), student=$($asStudent.status), admin=$($asAdmin.status) (http.server.requests listed=$hasRequestMetric); env as admin=$($envResult.status)" $file
     }
     catch {
-        Add-GroupError $groupIds $_.Exception.Message
+        Add-GroupError $groupIds (Get-ErrorText $_)
     }
     $null = Save-Evidence 'monitoring' $ev
 }
@@ -812,7 +841,7 @@ if ($Groups -contains 'TRACE') {
         Add-Result 'TC-TRACE-03' ($r.status -eq 200 -and $r.correlationId -ne $forged -and $r.correlationId -match $UuidPattern -and $forgedLines.Count -eq 0) "$($r.status)" "sent an unsafe id; returned a new UUID=$($r.correlationId -match $UuidPattern); log lines containing the sent text=$($forgedLines.Count)" $file
     }
     catch {
-        Add-GroupError $groupIds $_.Exception.Message
+        Add-GroupError $groupIds (Get-ErrorText $_)
     }
     $null = Save-Evidence 'trace' $ev
 }
@@ -828,31 +857,35 @@ if ($Groups -contains 'PERFORMANCE') {
         $student = Get-Token 'student01'
         $room = Get-AvailableRoom $student
         $roomId = [long](Get-JsonValue $room 'id')
-        $creates = New-Object System.Collections.Generic.List[object]
-        $queries = New-Object System.Collections.Generic.List[object]
+        $creates = @()
+        $queries = @()
         for ($i = 1; $i -le $PerformanceRequests; $i++) {
-            $cid = "th910-$RunStamp-perf-c{0:D2}" -f $i
-            $creates.Add((Invoke-Http -Method 'POST' -Url (Get-GatewayUrl '/api/v1/reservations') -Token $student -CorrelationId $cid -Body (New-ReservationBody $roomId (Get-UniqueFutureSlot) "TH9-10 TC-PERF-01 request $i")))
+            $cid = "th910-$RunStamp-perf-c" + $i.ToString('00')
+            $createResult = Invoke-Http -Method 'POST' -Url (Get-GatewayUrl '/api/v1/reservations') -Token $student -CorrelationId $cid -Body (New-ReservationBody $roomId (Get-UniqueFutureSlot) "TH9-10 TC-PERF-01 request $i")
+            $creates += $createResult
         }
         for ($i = 1; $i -le $PerformanceRequests; $i++) {
-            $cid = "th910-$RunStamp-perf-q{0:D2}" -f $i
-            $queries.Add((Invoke-Http -Method 'GET' -Url (Get-GatewayUrl '/api/v2/reservations?page=0&size=10') -Token $student -CorrelationId $cid))
+            $cid = "th910-$RunStamp-perf-q" + $i.ToString('00')
+            $queryResult = Invoke-Http -Method 'GET' -Url (Get-GatewayUrl '/api/v2/reservations?page=0&size=10') -Token $student -CorrelationId $cid
+            $queries += $queryResult
         }
         Start-Sleep -Seconds 2
         # Server-side processing time from the Reservation Service access log.
-        $serverTimes = New-Object System.Collections.Generic.List[int]
+        $serverTimes = @()
         $accessLines = @(Get-LogLines 'reservation-service' "cid=th910-$RunStamp-perf-")
         foreach ($line in $accessLines) {
             if ($line.Contains('equest completed') -and $line -match 'durationMs=(\d+)') {
-                $serverTimes.Add([int]$Matches[1])
+                $serverTimes += [int]$Matches[1]
             }
         }
-        $createStats = Get-Stats ([int[]]@($creates | ForEach-Object { $_.durationMs }))
-        $queryStats = Get-Stats ([int[]]@($queries | ForEach-Object { $_.durationMs }))
-        $serverStats = Get-Stats ([int[]]@($serverTimes))
+        $createTimes = @($creates | ForEach-Object { $_.durationMs })
+        $queryTimes = @($queries | ForEach-Object { $_.durationMs })
+        $createStats = Get-Stats $createTimes
+        $queryStats = Get-Stats $queryTimes
+        $serverStats = Get-Stats $serverTimes
         $createOk = @($creates | Where-Object { $_.status -eq 201 }).Count
         $queryOk = @($queries | Where-Object { $_.status -eq 200 }).Count
-        $slow = @(@($creates) + @($queries) | Where-Object { $_.durationMs -ge 1000 }).Count
+        $slow = @($creates | Where-Object { $_.durationMs -ge 1000 }).Count + @($queries | Where-Object { $_.durationMs -ge 1000 }).Count
         $ev['TC-PERF-01'] = [ordered]@{
             note = 'sequential functional measurement in a test environment, not a load test'
             createReservation = [ordered]@{ ok = $createOk; statsClientSide = $createStats; requests = @($creates | ForEach-Object { $_ | Select-Object at, status, durationMs, sentCorrelationId }) }
@@ -865,7 +898,7 @@ if ($Groups -contains 'PERFORMANCE') {
         foreach ($response in $creates) { $null = Invoke-Cancel $student (Get-CreatedId $response) }
     }
     catch {
-        Add-GroupError $groupIds $_.Exception.Message
+        Add-GroupError $groupIds (Get-ErrorText $_)
     }
     $null = Save-Evidence 'performance' $ev
 }
@@ -908,7 +941,7 @@ if ($Groups -contains 'ASYNC') {
         $null = Invoke-Cancel $student $createdId
     }
     catch {
-        Add-GroupError $groupIds $_.Exception.Message
+        Add-GroupError $groupIds (Get-ErrorText $_)
     }
     $null = Save-Evidence 'async' $ev
 }
@@ -953,8 +986,16 @@ if ($Groups -contains 'FAILURE') {
         $healthy = Wait-Healthy $RoomServices
         $healthySeconds = [int]((Get-Date) - $recoveryStart).TotalSeconds
         $readiness = Invoke-Http -Method 'GET' -Url ($DirectUrls['room-service-1'] + '/actuator/health/readiness')
-        $student = Wait-BusinessReady 'after starting both Room instances'
+        # Wait long enough to MEASURE a slow recovery instead of aborting, then
+        # judge the measured time against the limit below.
+        $student = Wait-BusinessReady 'after starting both Room instances' 660
         $businessSeconds = [int]((Get-Date) - $recoveryStart).TotalSeconds
+        $afterHealthySeconds = $businessSeconds - $healthySeconds
+        $recoveryLimitSeconds = 120
+        $gatewayLog = @()
+        if ($afterHealthySeconds -gt $recoveryLimitSeconds) {
+            $gatewayLog = @(Get-LogLines 'api-gateway' 'refused' | Select-Object -Last 10)
+        }
         $cid = "th910-$RunStamp-rec01"
         $retried = Invoke-Http -Method 'POST' -Url (Get-GatewayUrl '/api/v1/reservations') -Token $student -CorrelationId $cid -Body $body
         $retriedId = Get-CreatedId $retried
@@ -965,14 +1006,16 @@ if ($Groups -contains 'FAILURE') {
         $ev['TC-REC-01'] = [ordered]@{
             steps = $steps; roomContainersHealthy = $healthy; secondsUntilContainersHealthy = $healthySeconds
             roomReadinessHttp = $readiness.status; secondsUntilBusinessReady = $businessSeconds
+            secondsFromHealthyToBusinessReady = $afterHealthySeconds; recoveryLimitSeconds = $recoveryLimitSeconds
+            gatewayLogWhenRecoveryWasSlow = $gatewayLog
             response = (ConvertTo-Evidence $retried); reservationFoundInData = $found
             reservationsBefore = $totalBefore; reservationsAfterRecovery = $totalAfter; reservationServiceLog = $lines
         }
-        Add-Result 'TC-REC-01' ($healthy -and $readiness.status -eq 200 -and $retried.status -eq 201 -and $found) "$($retried.status)" "containers healthy after $healthySeconds s, business ready after $businessSeconds s; same request now id=$retriedId $(Get-JsonValue $retried.json 'status'), found in data=$found; reservations $totalBefore -> $totalAfter" $file
+        Add-Result 'TC-REC-01' ($healthy -and $readiness.status -eq 200 -and $retried.status -eq 201 -and $found -and $afterHealthySeconds -le $recoveryLimitSeconds) "$($retried.status)" "containers healthy after $healthySeconds s, business ready $afterHealthySeconds s later (limit $recoveryLimitSeconds s); same request now id=$retriedId $(Get-JsonValue $retried.json 'status'), found in data=$found; reservations $totalBefore -> $totalAfter" $file
         $null = Invoke-Cancel $student $retriedId
     }
     catch {
-        Add-GroupError $groupIds $_.Exception.Message
+        Add-GroupError $groupIds (Get-ErrorText $_)
     }
     $null = Save-Evidence 'failure' $ev
 }
@@ -1026,7 +1069,7 @@ if ($Groups -contains 'SLOW') {
         $null = Invoke-Cancel $student $retriedId
     }
     catch {
-        Add-GroupError $groupIds $_.Exception.Message
+        Add-GroupError $groupIds (Get-ErrorText $_)
         Write-Warning 'If Room Service is still slow, remove the test delay with: docker compose up -d --no-deps room-service-1 room-service-2'
     }
     $null = Save-Evidence 'slow-provider' $ev
@@ -1076,7 +1119,7 @@ if ($Groups -contains 'READINESS') {
         Add-Result 'TC-MON-03' ($livenessDown.status -eq 200 -and $readinessDown.status -eq 503 -and $readinessAfter.status -eq 200) "$($livenessDown.status), $($readinessDown.status), $($readinessAfter.status)" "database stopped: liveness=$($livenessDown.status), readiness=$($readinessDown.status) (answered in $($readinessDown.durationMs) ms); database started: readiness=$($readinessAfter.status) after $seconds s" $file
     }
     catch {
-        Add-GroupError $groupIds $_.Exception.Message
+        Add-GroupError $groupIds (Get-ErrorText $_)
         Write-Warning 'If reservation-db is still stopped, start it with: docker compose start reservation-db'
     }
     $null = Save-Evidence 'readiness' $ev
@@ -1151,6 +1194,23 @@ foreach ($case in $Catalog) {
 
 $reportFile = Join-Path $OutputDirectory "test-execution-report-$RunStamp.md"
 $report.ToString() | Set-Content -Path $reportFile -Encoding UTF8
+
+# One line per run, so the history of runs (before and after each fix) stays
+# readable without opening every report.
+$historyFile = Join-Path $OutputDirectory 'run-history.md'
+if (-not (Test-Path $historyFile)) {
+    $historyHeader = @(
+        '# TH9-10 - Lịch sử các lần chạy',
+        '',
+        '| Lần chạy | Nhóm | Số test case | PASS | FAIL | SKIPPED | Test case FAIL | Báo cáo |',
+        '|---|---|---|---|---|---|---|---|'
+    )
+    $historyHeader | Set-Content -Path $historyFile -Encoding UTF8
+}
+$failedIds = @($Results | Where-Object { $_.result -eq 'FAIL' } | ForEach-Object { $_.id }) -join ', '
+if ([string]::IsNullOrWhiteSpace($failedIds)) { $failedIds = '-' }
+$historyRow = "| $RunStamp | $($Groups -join ', ') | $($Results.Count) | $passCount | $failCount | $skipCount | $failedIds | [test-execution-report-$RunStamp.md](test-execution-report-$RunStamp.md) |"
+Add-Content -Path $historyFile -Value $historyRow -Encoding UTF8
 
 Write-Host ''
 Write-Host "TH9-10 result: $passCount PASS, $failCount FAIL, $skipCount SKIPPED of $($Results.Count) test cases"

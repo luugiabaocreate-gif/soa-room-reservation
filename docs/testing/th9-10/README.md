@@ -11,7 +11,7 @@ Thư mục này chứa sản phẩm của bài thực hành 9-10, thực hiện 
 | 3. Giám sát | Cấu hình Actuator, log, bằng chứng Health Check, bằng chứng Correlation ID, bảng phân tích lỗi | [monitoring.md](monitoring.md) |
 | 4. Quản lý giao tiếp | Bảng phân tích communication issues, sơ đồ sequence, config/code, test evidence | [communication-management.md](communication-management.md), [diagrams/communication-sequence.png](diagrams/communication-sequence.png) |
 | 5. Failure và Recovery | Failure test report, Recovery test report, trạng thái dữ liệu trước và sau lỗi | [failure-recovery-report.md](failure-recovery-report.md) |
-| 6. Đánh giá và cải tiến | Mô tả vấn đề, nguyên nhân, giải pháp, code thay đổi, kết quả trước và sau | [improvement-report.md](improvement-report.md) |
+| 6. Đánh giá và cải tiến | Mô tả vấn đề, nguyên nhân, giải pháp, code thay đổi, kết quả trước và sau | [improvement-report.md](improvement-report.md): 5 cải tiến và phân tích các test case FAIL |
 
 ## Bảy kịch bản bắt buộc (mục 8.2)
 
@@ -66,10 +66,15 @@ cd reservation-service
 
 ## Kết quả
 
+Lịch sử các lần chạy nằm ở [results/run-history.md](results/run-history.md); script tự thêm một dòng sau mỗi lần chạy.
+
+Lần chạy đầu tiên (20261211-202029) đạt 32 PASS, 5 FAIL. Hai test case FAIL chỉ ra lỗi thật của hệ thống (trả 500 thay vì 404 cho phòng không tồn tại; API Gateway mất hơn 8 phút mới gọi lại được Room sau khi Room khởi động lại), ba test case còn lại là lỗi test setup. Phân tích và cách sửa ở [improvement-report.md](improvement-report.md), mục C4, C5 và bảng phân tích test case FAIL.
+
 File trong [results/](results/) được ghi bởi script, mỗi lần chạy một bộ có cùng dấu thời gian:
 
 | File | Nội dung |
 |---|---|
+| `run-history.md` | Một dòng cho mỗi lần chạy: Số PASS, FAIL và các test case FAIL |
 | `test-execution-report-<thời điểm>.md` | Bảng tổng hợp PASS/FAIL và 37 test case theo mẫu, kèm kết quả thực tế |
 | `th910-<nhóm>-<thời điểm>.json` | Request, response, thời gian, dòng log, trạng thái dữ liệu của từng nhóm |
 | `th910-baseline-before-<thời điểm>.json` | Trạng thái trước cải tiến |

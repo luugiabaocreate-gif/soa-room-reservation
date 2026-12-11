@@ -1,12 +1,16 @@
 # TH9-10 – Đánh giá và cải tiến (Nhiệm vụ 6)
 
-Bài thực hành yêu cầu chọn tối thiểu 1 vấn đề phát hiện trong quá trình kiểm thử, cải tiến, rồi kiểm thử lại trước và sau. Nhóm thực hiện 3 cải tiến.
+Bài thực hành yêu cầu chọn tối thiểu 1 vấn đề phát hiện trong quá trình kiểm thử, cải tiến, rồi kiểm thử lại trước và sau. Nhóm thực hiện 5 cải tiến. Ba cải tiến đầu xuất phát từ việc xây dựng test case; hai cải tiến sau xuất phát từ các test case FAIL ở lần chạy đầu tiên.
 
 | Mã | Vấn đề | Loại cải tiến | Kiểm thử trước | Kiểm thử sau |
 |---|---|---|---|---|
 | C1 | Đăng ký phòng cho thời gian đã qua vẫn được chấp nhận | Bổ sung validation | Baseline, mục `pastStartTime` | TC-NEG-03 |
 | C2 | Không theo dõi được một request qua nhiều dịch vụ; log không có thời gian xử lý | Bổ sung Correlation ID và log | Baseline, mục `correlationId` | TC-TRACE-01 đến 03, TC-PERF-01 |
 | C3 | Liveness và readiness không gọi được và không phân biệt với nhau | Bổ sung cấu hình giám sát | Baseline, mục `probes` | TC-MON-01, TC-MON-03 |
+| C4 | Phòng không tồn tại trả 500 thay vì 404 | Sửa error mapping | TC-INT-02, lần chạy 20261211-202029 (FAIL) | TC-INT-02, lần chạy sau khi sửa |
+| C5 | Sau khi Room khởi động lại, API Gateway không gọi được Room trong hơn 8 phút | Sửa cấu hình Service Discovery | TC-REC-01, lần chạy 20261211-202029 (FAIL) | TC-REC-01, lần chạy sau khi sửa |
+
+Kết quả của từng lần chạy được ghi ở [results/run-history.md](results/run-history.md).
 
 ## Cách lấy kết quả trước và sau
 
@@ -68,6 +72,7 @@ if (!request.startTime().isAfter(LocalDateTime.now(CAMPUS_ZONE))) {
 | Kết quả mong đợi | 400, không lưu | 400, không lưu |
 | Nơi ghi kết quả thực tế | `th910-baseline-before-*.json`, mục `pastStartTime` | TC-NEG-03 trong `test-execution-report-*.md` |
 | Kết quả theo mã nguồn | 201, tổng số đăng ký tăng 1 (FAIL) | 400 `INVALID_RESERVATION_TIME`, tổng số đăng ký không đổi (PASS) |
+| Kết quả lần chạy 20261211-202029 | | TC-NEG-03 PASS: 400 `INVALID_RESERVATION_TIME` với `startTime=2026-12-10T09:00:00`; tổng số đăng ký 9 → 9 |
 
 **Ảnh hưởng tới chức năng cũ (Regression).** Cải tiến này làm lộ ra hai chỗ dùng ngày cố định: Unit test dùng ngày 20/12/2026 và hai Postman Collection của TH5 dùng ngày 01/12/2026. Chúng chạy được trước đây chỉ vì ngày đó còn ở tương lai. Cả hai đã được sửa trong cùng lần thay đổi.
 
@@ -103,6 +108,7 @@ if (!request.startTime().isAfter(LocalDateTime.now(CAMPUS_ZONE))) {
 | Dòng log mang ID ở Reservation, Room | 0 và 0 | Ít nhất 1 ở mỗi service; Audit cũng ghi cùng ID |
 | Thời gian xử lý trong log | Không có | `durationMs` ở dòng kết thúc request |
 | Nơi ghi kết quả thực tế | `th910-baseline-before-*.json`, mục `correlationId` | TC-TRACE-01 và `th910-trace-*.json` |
+| Kết quả lần chạy 20261211-202029 | | TC-TRACE-01 PASS: Response trả lại đúng ID; cùng ID có trong log của 3 dịch vụ (Reservation 4 dòng, Room 1 dòng, Audit 1 dòng) |
 
 ## C3. Liveness và readiness
 
@@ -129,6 +135,99 @@ if (!request.startTime().isAfter(LocalDateTime.now(CAMPUS_ZONE))) {
 | Gọi liveness, readiness của Reservation | Bị từ chối | 200 `UP` |
 | Khi `reservation-db` dừng | Không quan sát được | Liveness 200, readiness 503 |
 | Nơi ghi kết quả thực tế | `th910-baseline-before-*.json`, mục `probes` | TC-MON-01, TC-MON-03 |
+| Kết quả lần chạy 20261211-202029 | | TC-MON-01 PASS: 21 lần gọi trên 7 tiến trình đều 200 `UP`. TC-MON-03 PASS: Database dừng thì liveness 200, readiness 503; database chạy lại thì readiness 200 |
+
+## C4. Phòng không tồn tại trả 500 thay vì 404
+
+**Mô tả vấn đề.** Ở lần chạy 20261211-202029, TC-INT-02 gửi yêu cầu đăng ký với `roomId=999999`. Kết quả mong đợi là 404 `ROOM_NOT_FOUND`. Kết quả thực tế là **500 `INTERNAL_ERROR`**. Tổng số đăng ký không đổi (9 → 9) và Reservation chỉ gọi Room 1 lần, nên dữ liệu không sai; cái sai là mã lỗi trả cho client.
+
+**Phân loại.** Lỗi hệ thống, cụ thể là lỗi hồi quy (regression): Chức năng này chạy đúng ở TH6 (test I02 trong `integration/test-results.md`) và hỏng từ TH8.
+
+**Nguyên nhân.** Hai thay đổi đúng khi đứng riêng nhưng sai khi kết hợp:
+
+1. `RoomClient.getRoomById` có `@Retryable`. Khi Room trả 404, phương thức ném `RoomNotFoundException`. Spring Retry tìm một phương thức `@Recover` cho **mọi** ngoại lệ thoát ra khỏi phương thức `@Retryable`, kể cả ngoại lệ không thuộc diện retry. Phương thức `@Recover` duy nhất chỉ nhận `RestClientException`, nên Spring Retry không tìm thấy và bọc ngoại lệ gốc trong `ExhaustedRetryException("Cannot locate recovery method")`.
+2. Trước TH8, `GlobalExceptionHandler` không có handler cho `ExhaustedRetryException`, nên Spring MVC lần theo nguyên nhân gốc, gặp `RoomNotFoundException` và trả 404. Ở TH8, để lỗi 5xx không còn bị che thành 401, một handler bắt mọi `Exception` được thêm vào. Handler này khớp ngay với `ExhaustedRetryException`, nên Spring MVC không còn lần theo nguyên nhân gốc và trả 500.
+
+Kiểm thử của TH8 chỉ gồm các kịch bản dừng và khởi động lại dịch vụ, không chạy lại trường hợp 404, nên lỗi không lộ ra. Đây đúng là tình huống mà Regression Testing nhắm tới.
+
+**Ảnh hưởng.** Client nhận "lỗi hệ thống" cho một lỗi do chính dữ liệu của mình và không biết cần sửa `roomId`. Người vận hành thấy lỗi 500 trong log cho một tình huống hoàn toàn bình thường. Trường hợp không tìm được instance Room nào (ngoại lệ đã được chuyển thành `RoomServiceUnavailableException`) cũng đi cùng đường này và trả 500 thay vì 503.
+
+**Giải pháp.** Thêm vào `RoomClient` phương thức `@Recover` nhận `RuntimeException` và ném lại nguyên ngoại lệ. Spring Retry chọn phương thức có kiểu ngoại lệ gần nhất, nên mọi `RestClientException` vẫn vào phương thức cũ (trả 503 hoặc 504), còn ngoại lệ nghiệp vụ được trả nguyên vẹn cho `GlobalExceptionHandler`.
+
+```java
+@Recover
+public RoomResponse rethrowNonRetryableRoomFailure(RuntimeException exception, Long roomId) {
+    throw exception;
+}
+```
+
+**Code thay đổi.** `reservation-service/.../client/RoomClient.java`: Thêm hai phương thức `@Recover`, một cho `getRoomById` và một cho `findAvailableRooms`.
+
+**Kết quả kiểm thử trước và sau.**
+
+| | Trước (lần chạy 20261211-202029) | Sau |
+|---|---|---|
+| Request | `POST /api/v1/reservations`, `roomId=999999` | Như trước |
+| Kết quả mong đợi | 404 `ROOM_NOT_FOUND`, không lưu, không retry | Như trước |
+| Kết quả thực tế | 500 `INTERNAL_ERROR`; tổng số đăng ký 9 → 9; gọi Room 1 lần | TC-INT-02 của lần chạy sau khi sửa, ghi ở `results/run-history.md` |
+| Trạng thái | FAIL | Theo báo cáo của lần chạy đó |
+
+## C5. API Gateway không gọi được Room trong hơn 8 phút sau khi Room khởi động lại
+
+**Mô tả vấn đề.** Ở lần chạy 20261211-202029, sau khi TC-FAIL-01 dừng cả hai Room instance và khởi động lại, script chờ luồng nghiệp vụ sẵn sàng. Trong suốt thời gian chờ:
+
+| Lời gọi | Đường đi | Kết quả |
+|---|---|---|
+| Đăng nhập | Client → Gateway → Auth | 200 |
+| Danh sách phòng | Client → Gateway → **Room** | **500** |
+| Probe | Client → Gateway → Reservation → **Room** | 200 |
+
+Sau 180 giây script dừng TC-REC-01. Nhóm SLOW chờ thêm 180 giây vẫn nhận 500 nên không chạy được (TC-FAIL-02, TC-REC-02). Nhóm READINESS chờ thêm 149 giây thì luồng nghiệp vụ mới sẵn sàng. Như vậy API Gateway không gọi được Room trong ít nhất 509 giây kể từ khi hai container Room đã `healthy`, trong khi Reservation gọi Room bình thường ngay từ đầu.
+
+**Phân loại.** Lỗi cấu hình (Service Discovery), không phải lỗi mã nguồn và không phải lỗi dữ liệu.
+
+**Nguyên nhân.** Cùng một Provider nhưng hai Consumer cho kết quả khác nhau, nên vấn đề nằm ở cách Gateway tìm địa chỉ của Room:
+
+1. Các dịch vụ đăng ký vào Eureka bằng **hostname của container** vì chưa cấu hình `eureka.instance.prefer-ip-address`. Consumer phải hỏi DNS của Docker để đổi hostname thành IP.
+2. `docker compose stop` trả lại IP của container; `docker compose start` cấp lại IP. Khi hai Room instance được khởi động cùng lúc, IP của chúng có thể đổi chỗ cho nhau. Hai instance lắng nghe ở hai cổng khác nhau (8080 và 8084), nên gọi đúng hostname nhưng sai IP sẽ bị từ chối kết nối.
+3. DNS của Docker trả lời với thời gian sống (TTL) 600 giây. API Gateway dùng Reactor Netty, thư viện này giữ kết quả DNS theo TTL, nên Gateway tiếp tục gọi IP cũ. Reservation dùng bộ phân giải của JDK, chỉ giữ kết quả khoảng 30 giây, nên không bị ảnh hưởng.
+
+Điểm 1 được xác nhận từ cấu hình. Điểm 2 và 3 là cơ chế phù hợp với toàn bộ quan sát ở trên: Thời gian bị lỗi (509 giây) nằm trong TTL 600 giây, chỉ Gateway bị ảnh hưởng, và hiện tượng tự hết mà không cần khởi động lại gì. Từ lần chạy sau, nếu thời gian phục hồi vượt giới hạn, script ghi các dòng log từ chối kết nối của Gateway vào file minh chứng (`gatewayLogWhenRecoveryWasSlow`).
+
+**Ảnh hưởng.** Người dùng không xem được danh sách phòng qua Gateway trong nhiều phút dù mọi container đều `healthy`. Ở TH8, hiện tượng "container healthy nhưng nghiệp vụ chưa chạy" được giải thích bằng chu kỳ cập nhật của Eureka (30–90 giây); kiểm thử phục hồi lần này cho thấy còn một nguyên nhân thứ hai, kéo dài hơn nhiều và chỉ xảy ra khi IP của container thay đổi.
+
+**Giải pháp.** Cấu hình cả năm Eureka client (Auth, Room, Reservation, Audit, Gateway) đăng ký bằng địa chỉ IP:
+
+```properties
+eureka.instance.prefer-ip-address=true
+```
+
+Mỗi lần khởi động, dịch vụ đăng ký lại với IP hiện tại của nó. Consumer nhận IP trực tiếp từ Eureka và không cần hỏi DNS, nên không còn phụ thuộc vào kết quả DNS đã lưu. Thời gian phục hồi quay về mức của chu kỳ Eureka.
+
+**Code thay đổi.** `application.properties` của Auth, Room, Reservation, Audit và `application.yml` của Gateway.
+
+**Kết quả kiểm thử trước và sau.**
+
+| | Trước (lần chạy 20261211-202029) | Sau |
+|---|---|---|
+| Thao tác | Dừng rồi khởi động lại hai Room instance, chờ nghiệp vụ sẵn sàng | Như trước |
+| Kết quả mong đợi | Nghiệp vụ sẵn sàng trong vòng 120 giây sau khi container healthy; gửi lại request nhận 201 | Như trước |
+| Kết quả thực tế | Chưa sẵn sàng sau 180 giây (`login=200 rooms=500 probe=200`); tổng cộng ít nhất 509 giây | TC-REC-01 của lần chạy sau khi sửa: Trường `secondsFromHealthyToBusinessReady` trong `th910-failure-*.json` |
+| Trạng thái | FAIL; kéo theo TC-FAIL-02 và TC-REC-02 không chạy được | Theo báo cáo của lần chạy đó |
+
+Để đo được thay vì chỉ báo hết thời gian chờ, script nay chờ tối đa 660 giây, ghi lại thời gian thực tế và đánh FAIL nếu vượt 120 giây.
+
+## Phân tích các test case FAIL của lần chạy 20261211-202029
+
+| Test case | Kết quả thực tế | Nhóm nguyên nhân | Nguyên nhân | Xử lý |
+|---|---|---|---|---|
+| TC-INT-02 | 500 `INTERNAL_ERROR` thay vì 404 | Lỗi hệ thống (hồi quy) | Mục C4 | Đã sửa mã nguồn |
+| TC-REC-01 | Nghiệp vụ chưa sẵn sàng sau 180 giây | Lỗi cấu hình | Mục C5 | Đã sửa cấu hình |
+| TC-FAIL-02 | Không chạy được | Lỗi test setup (điều kiện đầu vào không đạt) | Hệ quả của C5: Script yêu cầu luồng nghiệp vụ sẵn sàng trước khi bật độ trễ | Hết khi C5 được sửa |
+| TC-REC-02 | Không chạy được | Lỗi test setup (điều kiện đầu vào không đạt) | Như TC-FAIL-02 | Hết khi C5 được sửa |
+| TC-PERF-01 | Script báo `Argument types do not match` | Lỗi test setup | Lỗi của script đo trên Windows PowerShell 5.1 ở phần tính thống kê; 20 request chưa được đánh giá. Không phải lỗi của hệ thống | Viết lại phần tính thống kê bằng mảng thường; script nay ghi kèm số dòng khi gặp lỗi |
+
+Ba trong năm test case FAIL không phản ánh lỗi của hệ thống. Hai test case còn lại (TC-INT-02, TC-REC-01) là lỗi thật mà các bài trước chưa phát hiện.
 
 ## Vấn đề phát hiện nhưng chưa cải tiến
 

@@ -41,16 +41,29 @@ public class RoomClient {
     )
     public RoomResponse getRoomById(Long roomId) {
         LOGGER.info("Calling Room Service to verify roomId={}", roomId);
+        long startedAt = System.nanoTime();
 
         try {
-            return roomRestClient.get()
+            RoomResponse room = roomRestClient.get()
                     .uri("/api/v1/rooms/{id}", roomId)
                     // Use a machine token issued to reservation-service; never forward the user's JWT.
                     .header("Authorization", "Bearer " + serviceTokenClient.roomServiceToken())
                     .retrieve()
                     .body(RoomResponse.class);
+            LOGGER.info("Room Service answered for roomId={} in {} ms", roomId, elapsedMs(startedAt));
+            return room;
         } catch (HttpClientErrorException.NotFound exception) {
+            LOGGER.info("Room Service answered 404 for roomId={} in {} ms", roomId, elapsedMs(startedAt));
             throw new RoomNotFoundException(roomId);
+        } catch (RestClientException exception) {
+            // TH9-10: one line per failed attempt (timeout, refused connection, 5xx)
+            // so the cost of every retry is visible. The exception is rethrown
+            // unchanged, so the retry policy above still decides what happens next.
+            LOGGER.warn(
+                    "Room Service call failed for roomId={} after {} ms: {}",
+                    roomId, elapsedMs(startedAt), exception.getClass().getSimpleName()
+            );
+            throw exception;
         } catch (IllegalStateException | IllegalArgumentException exception) {
             throw new RoomServiceUnavailableException(roomId, exception);
         }
@@ -119,6 +132,10 @@ public class RoomClient {
         } catch (IllegalStateException | IllegalArgumentException exception) {
             throw new RoomServiceUnavailableException("khám phá một Room Service instance", exception);
         }
+    }
+
+    private static long elapsedMs(long startedAtNanos) {
+        return (System.nanoTime() - startedAtNanos) / 1_000_000;
     }
 
     @Recover

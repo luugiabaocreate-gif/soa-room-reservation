@@ -59,7 +59,9 @@ public class SecurityConfig {
                                 "/error",
                                 "/swagger-ui/**",
                                 "/swagger-ui.html",
+                                // health + liveness/readiness groups (no details are shown)
                                 "/actuator/health",
+                                "/actuator/health/**",
                                 "/actuator/info",
                                 "/v3/api-docs/**",
                                 "/api/v1/reservations/hello",
@@ -75,6 +77,9 @@ public class SecurityConfig {
                                 "/api/v3/availability/**",
                                 "/api/v1/discovery/**")
                         .hasAnyRole("STUDENT", "ROOM_MANAGER", "ADMIN")
+                        // TH9-10: operational metrics are not public; ADMIN only.
+                        .requestMatchers("/actuator/metrics", "/actuator/metrics/**")
+                        .hasRole("ADMIN")
                         .anyRequest().denyAll())
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
                 .build();

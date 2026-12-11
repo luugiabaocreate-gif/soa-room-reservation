@@ -17,6 +17,7 @@ import vn.edu.reservationservice.reservation.persistence.ReservationRepository;
 import vn.edu.reservationservice.security.ReservationAccessPolicy;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.List;
 import java.util.Locale;
 
@@ -24,6 +25,12 @@ import java.util.Locale;
 public class ReservationService {
 
     private static final int MAX_PAGE_SIZE = 50;
+
+    /**
+     * Reservation times are local date-times without an offset. "Now" is taken
+     * in the campus time zone, not in the container's default zone (UTC).
+     */
+    private static final ZoneId CAMPUS_ZONE = ZoneId.of("Asia/Ho_Chi_Minh");
 
     private final RoomClient roomClient;
     private final ReservationEventPublisher reservationEventPublisher;
@@ -246,6 +253,14 @@ public class ReservationService {
     private void validateTimeRange(ReservationRequest request) {
         if (!request.startTime().isBefore(request.endTime())) {
             throw new InvalidReservationTimeException();
+        }
+
+        // TH9-10 improvement: a room cannot be reserved for a time that has
+        // already passed. Rejected before any Provider call or database write.
+        if (!request.startTime().isAfter(LocalDateTime.now(CAMPUS_ZONE))) {
+            throw new InvalidReservationTimeException(
+                    "Thời gian bắt đầu phải ở tương lai"
+            );
         }
     }
 

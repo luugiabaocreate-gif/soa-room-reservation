@@ -2,6 +2,7 @@ package vn.edu.reservationservice.messaging;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.slf4j.MDC;
 import org.springframework.amqp.AmqpException;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.stereotype.Service;
@@ -11,6 +12,8 @@ import vn.edu.reservationservice.reservation.Reservation;
 public class ReservationEventPublisher {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(ReservationEventPublisher.class);
+    private static final String CORRELATION_ID_HEADER = "X-Correlation-Id";
+    private static final String CORRELATION_ID_MDC_KEY = "correlationId";
 
     private final RabbitTemplate rabbitTemplate;
 
@@ -44,11 +47,22 @@ public class ReservationEventPublisher {
             Reservation reservation,
             String lifecycleAction
     ) {
+        // TH9-10: the asynchronous consumer (Audit Service) logs with the same
+        // Correlation ID as the HTTP request that produced this event.
+        String correlationId = MDC.get(CORRELATION_ID_MDC_KEY);
+
         try {
             rabbitTemplate.convertAndSend(
                     RabbitMqTopologyConfig.RESERVATION_EVENTS_EXCHANGE,
                     routingKey,
-                    event
+                    event,
+                    message -> {
+                        if (correlationId != null && !correlationId.isBlank()) {
+                            message.getMessageProperties()
+                                    .setHeader(CORRELATION_ID_HEADER, correlationId);
+                        }
+                        return message;
+                    }
             );
 
             LOGGER.info(

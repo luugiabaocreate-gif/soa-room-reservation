@@ -134,3 +134,45 @@ Nếu caller là `student01`, body identity bị normalized trước khi gọi P
 401 AUTHENTICATION_REQUIRED  → caller has no usable Bearer identity
 403 ACCESS_DENIED            → caller identity is valid but role/policy denies action
 ```
+
+## Bổ sung TH9-10
+
+### Thời gian đăng ký không hợp lệ
+
+Consumer từ chối trước khi gọi Provider khi `startTime` không trước `endTime`, hoặc khi `startTime` không ở tương lai (tính theo múi giờ `Asia/Ho_Chi_Minh`).
+
+```http
+400 Bad Request
+```
+
+```json
+{
+  "code": "INVALID_RESERVATION_TIME",
+  "status": 400
+}
+```
+
+Các ví dụ ở trên dùng ngày `2026-12-20` để minh họa định dạng; khi gọi thật, `startTime` phải là một thời điểm ở tương lai.
+
+### Correlation ID
+
+| Header | Chiều | Quy tắc |
+|---|---|---|
+| `X-Correlation-Id` | Request (tùy chọn) | Được chấp nhận khi khớp `[A-Za-z0-9._-]{8,64}`; giá trị khác bị bỏ qua và thay bằng UUID mới |
+| `X-Correlation-Id` | Response (luôn có) | ID của request, dùng để tìm trong log của các dịch vụ |
+| `X-Correlation-Id` | Reservation → Room, Reservation → Auth | Consumer gửi kèm ID của request đang xử lý |
+
+### Provider phản hồi chậm
+
+```http
+504 Gateway Timeout
+```
+
+```json
+{
+  "code": "ROOM_SERVICE_TIMEOUT",
+  "status": 504
+}
+```
+
+Trả về khi Room nhận kết nối nhưng không trả lời trong 3 giây ở cả 3 lần gọi. Không có Reservation nào được ghi.

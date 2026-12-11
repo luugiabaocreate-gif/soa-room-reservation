@@ -8,6 +8,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Primary;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.web.client.RestClient;
+import vn.edu.reservationservice.observability.CorrelationIdPropagationInterceptor;
 
 import java.net.URI;
 
@@ -52,6 +53,8 @@ public class RestClientConfig {
         return builderForLogicalServiceId(roomServiceBaseUrl, "ROOM-SERVICE", builder)
                 .baseUrl(roomServiceBaseUrl)
                 .requestFactory(requestFactory(connectTimeoutMs, readTimeoutMs))
+                // TH9-10: the Provider logs with the same Correlation ID as this Consumer.
+                .requestInterceptor(new CorrelationIdPropagationInterceptor())
                 .build();
     }
 
@@ -65,6 +68,8 @@ public class RestClientConfig {
         return builderForLogicalServiceId(authServiceBaseUrl, "AUTH-SERVICE", builder)
                 .baseUrl(authServiceBaseUrl)
                 .requestFactory(requestFactory(connectTimeoutMs, readTimeoutMs))
+                // TH9-10: the Provider logs with the same Correlation ID as this Consumer.
+                .requestInterceptor(new CorrelationIdPropagationInterceptor())
                 .build();
     }
 

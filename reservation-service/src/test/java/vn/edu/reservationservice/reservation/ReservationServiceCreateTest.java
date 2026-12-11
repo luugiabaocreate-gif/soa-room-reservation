@@ -17,6 +17,7 @@ import vn.edu.reservationservice.security.ReservationAccessPolicy;
 
 import java.time.LocalDateTime;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
@@ -34,8 +35,11 @@ import static org.mockito.Mockito.when;
 @ExtendWith(MockitoExtension.class)
 class ReservationServiceCreateTest {
 
-    private static final LocalDateTime START = LocalDateTime.of(2026, 12, 20, 9, 0);
-    private static final LocalDateTime END = LocalDateTime.of(2026, 12, 20, 11, 0);
+    // Relative to "now": since TH9-10 a start time in the past is rejected,
+    // so a fixed calendar date would make these tests fail once it has passed.
+    private static final LocalDateTime START = LocalDateTime.now()
+            .plusDays(30).withHour(9).withMinute(0).withSecond(0).withNano(0);
+    private static final LocalDateTime END = START.plusHours(2);
 
     @Mock
     private RoomClient roomClient;
@@ -77,6 +81,19 @@ class ReservationServiceCreateTest {
     void endBeforeStart_isRejectedBeforeCallingRoomService() {
         assertThrows(InvalidReservationTimeException.class,
                 () -> reservationService.createReservation(request(10, END, START)));
+        verifyNoInteractions(roomClient, reservationPersistenceService, reservationEventPublisher);
+    }
+
+    @Test
+    void startInThePast_isRejectedBeforeCallingRoomService() {
+        LocalDateTime yesterday = LocalDateTime.now().minusDays(1);
+
+        InvalidReservationTimeException exception = assertThrows(
+                InvalidReservationTimeException.class,
+                () -> reservationService.createReservation(
+                        request(10, yesterday, yesterday.plusHours(1))));
+
+        assertEquals("Thời gian bắt đầu phải ở tương lai", exception.getMessage());
         verifyNoInteractions(roomClient, reservationPersistenceService, reservationEventPublisher);
     }
 

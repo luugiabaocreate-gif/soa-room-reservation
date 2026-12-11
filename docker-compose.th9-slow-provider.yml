@@ -1,0 +1,21 @@
+# TH9-10 scenario 4 - TEST ONLY. Never use this file for a normal start.
+#
+# Makes both Room Service instances answer GET /api/v1/rooms/{id} after
+# 5 seconds, while Reservation Service (the Consumer) waits at most 3 seconds
+# per attempt. Used by tests/th9-10/Invoke-TH910Evidence.ps1:
+#
+#   docker compose -f docker-compose.yml -f docker-compose.th9-slow-provider.yml \
+#       up -d --no-deps room-service-1 room-service-2
+#
+# Back to normal (removes the delay):
+#
+#   docker compose up -d --no-deps room-service-1 room-service-2
+services:
+  room-service-1:
+    environment:
+      ROOM_TEST_DELAY_ENABLED: "true"
+      ROOM_TEST_DELAY_MS: "5000"
+  room-service-2:
+    environment:
+      ROOM_TEST_DELAY_ENABLED: "true"
+      ROOM_TEST_DELAY_MS: "5000"
